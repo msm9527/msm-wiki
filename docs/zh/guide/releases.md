@@ -13,54 +13,44 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.10" data-release-date="2026-11-29 00:03:58 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.10">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.11" data-release-date="2026-11-29 07:34:58 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.11">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.10</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.11</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.10" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.11" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>3 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>3 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-11-29 00:03:58 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-11-29 07:34:58 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkuLogREROUyDmnYPlqIHmoKHpqozooaXpvZAgVENQLzUzIOm7kea0numihOeul+S/neaKpOOAgTUzIOerr+WPo+WKq+aMgeefreacn+e8k+WtmOS4juWNleagiOeos+aAgeS4gOiHtOWMliAvIFByZXNlcnZlIERvSCBidWRnZXQgdW5kZXIgYmxhY2tob2xlZCBUQ1AvNTMsIGNhY2hlIHBvcnQtNTMgaW50ZXJjZXB0aW9uLCBhbmQgYWxpZ24gc2luZ2xlLXN0YWNrIHN0ZWFkeS1zdGF0ZSBjaGVjayIsIi0g5L+u5aSNIFVuaUZpIE9TIOWPjeS7o+WNj+iuruS4juivt+axguWktOWFvOWuuemXrumimOW5tuWQjOatpeaZuuiDvemihOiuvueKtuaAgSAvIEZpeCBVbmlGaSBPUyByZXZlcnNlLXByb3h5IEhUVFAvMS4xICYgaGVhZGVyIGNvbXBhdGliaWxpdHkgYW5kIHN5bmMgc21hcnQgcHJlc2V0IHN0YXRlIiwiLSDkv67lpI0gREROUyA1MyDnq6/lj6PooqvliqvmjIHml7bnmoTmnYPlqIHmoKHpqozlpLHotKXjgIHph43or5Xpo47mmrTkuI7or4rmlq3mir3lsYnlkIzmraXlj43ppogiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5Li6IERETlMg5p2D5aiB5qCh6aqM6KGl6b2QIFRDUC81MyDpu5HmtJ7pooTnrpfkv53miqTjgIE1MyDnq6/lj6PliqvmjIHnn63mnJ/nvJPlrZjkuI7ljZXmoIjnqLPmgIHkuIDoh7TljJYgLyBQcmVzZXJ2ZSBEb0ggYnVkZ2V0IHVuZGVyIGJsYWNraG9sZWQgVENQLzUzLCBjYWNoZSBwb3J0LTUzIGludGVyY2VwdGlvbiwgYW5kIGFsaWduIHNpbmdsZS1zdGFjayBzdGVhZHktc3RhdGUgY2hlY2siLCItIOS/ruWkjSBVbmlGaSBPUyDlj43ku6PljY/orq7kuI7or7fmsYLlpLTlhbzlrrnpl67popjlubblkIzmraXmmbrog73pooTorr7nirbmgIEgLyBGaXggVW5pRmkgT1MgcmV2ZXJzZS1wcm94eSBIVFRQLzEuMSAmIGhlYWRlciBjb21wYXRpYmlsaXR5IGFuZCBzeW5jIHNtYXJ0IHByZXNldCBzdGF0ZSIsIi0g5L+u5aSNIERETlMgNTMg56uv5Y+j6KKr5Yqr5oyB5pe255qE5p2D5aiB5qCh6aqM5aSx6LSl44CB6YeN6K+V6aOO5pq05LiO6K+K5pat5oq95bGJ5ZCM5q2l5Y+N6aaIIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTEtMjhUMDc6Mjc6MDBaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCA1IOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDph43mnoQgMjcg57uE57K+566A5Luj55CG5qih5p2/44CB5pSv5oyB5Zue5a62IFdpLUZpIFNTSUQg6Ieq5Yqo55u06L+e5LiO5Y+M5YaF572u5Zu+5qCH5rqQ5Y+KIEpTT04g5riF5Y2V6Kej5p6QIl0sIm1ham9yIjpbXSwiYWRkZWQiOlsiLSDph43mnoQgMjcg57uE57K+566A5Luj55CG5qih5p2/44CB5pSv5oyB5Zue5a62IFdpLUZpIFNTSUQg6Ieq5Yqo55u06L+e5LiO5Y+M5YaF572u5Zu+5qCH5rqQ5Y+KIEpTT04g5riF5Y2V6Kej5p6QIl0sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMS0yOFQxNjowOTowOFog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDMg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSIsIi0g6KeE5YiZ5pGY6KaB5pyq6YeH55So5Y+v6IO96YeN5pS+5Y6G5Y+y55qE5ZCI5bm25o+Q5Lqk6K+05piO77yb6L+Z6YOo5YiG5Y+Y5YyW6ZyA6KaB57uT5ZCI5Lik5Liq5Y+R5biD54mI5pys55qE5YeA5beu5byC5qC45a+5Il19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>为 DDNS 权威校验补齐 TCP/53 黑洞预算保护、53 端口劫持短期缓存与单栈稳态一致化 / Preserve DoH budget under blackholed TCP/53, cache port-53 interception, and align single-stack steady-state check</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>修复 UniFi OS 反代协议与请求头兼容问题并同步智能预设状态 / Fix UniFi OS reverse-proxy HTTP/1.1 &amp; header compatibility and sync smart preset state</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
-    <p>修复 DDNS 53 端口被劫持时的权威校验失败、重试风暴与诊断抽屉同步反馈</p>
+    <p>重构 27 组精简代理模板、支持回家 Wi-Fi SSID 自动直连与双内置图标源及 JSON 清单解析</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>3</span></a>
+  <a href="#release-added">🆕 新增功能 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--fixed">
+<section class="msm-release-section msm-release-section--added">
 
-### 🐛 问题修复 {#release-fixed}
+### 🆕 新增功能 {#release-added}
 
-- 为 DDNS 权威校验补齐 TCP/53 黑洞预算保护、53 端口劫持短期缓存与单栈稳态一致化 / Preserve DoH budget under blackholed TCP/53, cache port-53 interception, and align single-stack steady-state check
-- 修复 UniFi OS 反代协议与请求头兼容问题并同步智能预设状态 / Fix UniFi OS reverse-proxy HTTP/1.1 & header compatibility and sync smart preset state
-- 修复 DDNS 53 端口被劫持时的权威校验失败、重试风暴与诊断抽屉同步反馈
+- 重构 27 组精简代理模板、支持回家 Wi-Fi SSID 自动直连与双内置图标源及 JSON 清单解析
 
 </section>
 
@@ -68,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-11-28T07:27:00Z 之后的 1 个提交中整理（纳入当前合并分支的 5 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-11-28T16:09:08Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`ffe2242`](https://github.com/msm9527/msm/commit/ffe22420786d192dc0f444be475a5be3f35677a2)
-- **提交信息**：merge(release): 合并 MSM 2.9.10 至 main / Merge MSM 2.9.10 into main
+- **源提交**： [`e683179`](https://github.com/msm9527/msm/commit/e683179d7ed1082ad14f57eaf08abfc5b2dac26e)
+- **提交信息**：merge(release): 合并 MSM 2.9.11 至 main / Merge MSM 2.9.11 into main
 - **提交作者**：msm
-- **提交时间**：2026-11-29 00:03:58 CST
+- **提交时间**：2026-11-29 07:34:58 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -87,6 +77,29 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.9.10 · 2026-11-29 00:03 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.10" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 为 DDNS 权威校验补齐 TCP/53 黑洞预算保护、53 端口劫持短期缓存与单栈稳态一致化 / Preserve DoH budget under blackholed TCP/53, cache port-53 interception, and align single-stack steady-state check
+- 修复 UniFi OS 反代协议与请求头兼容问题并同步智能预设状态 / Fix UniFi OS reverse-proxy HTTP/1.1 & header compatibility and sync smart preset state
+- 修复 DDNS 53 端口被劫持时的权威校验失败、重试风暴与诊断抽屉同步反馈
+
+**🐛 问题修复**
+
+- 为 DDNS 权威校验补齐 TCP/53 黑洞预算保护、53 端口劫持短期缓存与单栈稳态一致化 / Preserve DoH budget under blackholed TCP/53, cache port-53 interception, and align single-stack steady-state check
+- 修复 UniFi OS 反代协议与请求头兼容问题并同步智能预设状态 / Fix UniFi OS reverse-proxy HTTP/1.1 & header compatibility and sync smart preset state
+- 修复 DDNS 53 端口被劫持时的权威校验失败、重试风暴与诊断抽屉同步反馈
+
+**📌 升级提醒**
+
+- 从 2026-11-28T07:27:00Z 之后的 1 个提交中整理（纳入当前合并分支的 5 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.9.9 · 2026-11-28 15:10 · 稳定版
 
