@@ -13,67 +13,44 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.13" data-release-date="2026-11-29 22:54:00 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.13">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.14" data-release-date="2026-11-30 03:14:44 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.14">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.13</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.14</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.13" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.14" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>4 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>4 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-11-29 22:54:00 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-11-30 03:14:44 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmlrDlop7ljp/nlJ8gRG9ja2VyIEVuZ2luZSBVbml4L1RDUCBTb2NrZXQg6L+e5o6l5rGg5a6i5oi356uv5LiO5rua5Yqo5beu5YC857uf6K6h6YeH5qC377yM5raI6Zmk54Ot6Lev5b6E5aSW6YOoIGRvY2tlciAvIGRvY2tlci1jb21wb3NlIENMSSDlrZDov5vnqIvmi4notbflvIDplIDkuI4gc3RhdHMgMiDnp5LnoazpmLvloZ4iLCItIOS8mOWMluWJjeerr+WuueWZqOWIl+ihqOS4juWQjuWPsOS7u+WKoei9ruivouWcqOmAlOWOu+mHjeWPiuepuumXsuiHqumAguW6lOmZjemike+8jOaWsOWinuS4u+WKqOWbnui/nuiKgueCueS4iue6v+enkue6p+iHquWKqOaEn+efpSIsIi0g6YeN5p6EIERvY2tlciDlrZAgQWdlbnQg5aSa6Lev5aSN55So5Y+N5ZCR6Zqn6YGT44CB5Y6f55Sf5byV5pOO5a6i5oi356uv5LiO6Zu2IFNRTGl0ZSDlrZjlgqgiLCItIOaWsOWiniBtc20tZG9ja2VyLXR1bm5lbC8yIOWPjOWQkeS/nea0u+Wkmui3r+WkjeeUqOWPjeWQkemap+mBk++8iOWQkeS4i+WFvOWuuSB2Me+8ie+8jOa2iOmZpCBIVFRQIEtlZXAtQWxpdmUg5Y2g5ruh6L+e5o6l5rGg5a+86Ie055qEIFdlYlNvY2tldCAxMHMgNTAyIOatu+mUgeS4jiBOQVQg6Z2Z6buY5pat6L+e5byV5Y+R55qEIDUwMyDnhpTmlq0iXSwibWFqb3IiOltdLCJhZGRlZCI6WyItIOaWsOWinuWOn+eUnyBEb2NrZXIgRW5naW5lIFVuaXgvVENQIFNvY2tldCDov57mjqXmsaDlrqLmiLfnq6/kuI7mu5rliqjlt67lgLznu5/orqHph4fmoLfvvIzmtojpmaTng63ot6/lvoTlpJbpg6ggZG9ja2VyIC8gZG9ja2VyLWNvbXBvc2UgQ0xJIOWtkOi/m+eoi+aLiei1t+W8gOmUgOS4jiBzdGF0cyAyIOenkuehrOmYu+WhniIsIi0g5paw5aKeIG1zbS1kb2NrZXItdHVubmVsLzIg5Y+M5ZCR5L+d5rS75aSa6Lev5aSN55So5Y+N5ZCR6Zqn6YGT77yI5ZCR5LiL5YW85a65IHYx77yJ77yM5raI6ZmkIEhUVFAgS2VlcC1BbGl2ZSDljaDmu6Hov57mjqXmsaDlr7zoh7TnmoQgV2ViU29ja2V0IDEwcyA1MDIg5q276ZSB5LiOIE5BVCDpnZnpu5jmlq3ov57lvJXlj5HnmoQgNTAzIOeGlOaWrSJdLCJjaGFuZ2VkIjpbIi0g5LyY5YyW5YmN56uv5a655Zmo5YiX6KGo5LiO5ZCO5Y+w5Lu75Yqh6L2u6K+i5Zyo6YCU5Y676YeN5Y+K56m66Zey6Ieq6YCC5bqU6ZmN6aKR77yM5paw5aKe5Li75Yqo5Zue6L+e6IqC54K55LiK57q/56eS57qn6Ieq5Yqo5oSf55+lIiwiLSDph43mnoQgRG9ja2VyIOWtkCBBZ2VudCDlpJrot6/lpI3nlKjlj43lkJHpmqfpgZPjgIHljp/nlJ/lvJXmk47lrqLmiLfnq6/kuI7pm7YgU1FMaXRlIOWtmOWCqCJdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMS0yOVQwMjo0NTowNlog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDMg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSIsIi0g6KeE5YiZ5pGY6KaB5pyq6YeH55So5Y+v6IO96YeN5pS+5Y6G5Y+y55qE5ZCI5bm25o+Q5Lqk6K+05piO77yb6L+Z6YOo5YiG5Y+Y5YyW6ZyA6KaB57uT5ZCI5Lik5Liq5Y+R5biD54mI5pys55qE5YeA5beu5byC5qC45a+5Il19fQ== -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3mjqfliLbnq6/nm7Tov57mqKHlvI/kuIvot6jov5vnqIvnlJ/miJDkuIDmrKHmgKfku6TniYzlkIzmraXlubbkvJjljJbnm7Tov57ov57mjqXmsaAgLyBGaXggY3Jvc3MtcHJvY2VzcyBvbmUtdGltZSBlbnJvbGxtZW50IHRva2VuIHN5bmMgYW5kIEhUVFAvMS4xIGNvbm5lY3Rpb24gcG9vbCBmb3IgZGlyZWN0LW1vZGUgRG9ja2VyIEFnZW50Il0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOS/ruWkjeaOp+WItuerr+ebtOi/nuaooeW8j+S4i+i3qOi/m+eoi+eUn+aIkOS4gOasoeaAp+S7pOeJjOWQjOatpeW5tuS8mOWMluebtOi/nui/nuaOpeaxoCAvIEZpeCBjcm9zcy1wcm9jZXNzIG9uZS10aW1lIGVucm9sbG1lbnQgdG9rZW4gc3luYyBhbmQgSFRUUC8xLjEgY29ubmVjdGlvbiBwb29sIGZvciBkaXJlY3QtbW9kZSBEb2NrZXIgQWdlbnQiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMS0yOVQxNDo1OToyOVog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDMg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSIsIi0g6KeE5YiZ5pGY6KaB5pyq6YeH55So5Y+v6IO96YeN5pS+5Y6G5Y+y55qE5ZCI5bm25o+Q5Lqk6K+05piO77yb6L+Z6YOo5YiG5Y+Y5YyW6ZyA6KaB57uT5ZCI5Lik5Liq5Y+R5biD54mI5pys55qE5YeA5beu5byC5qC45a+5Il19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>新增原生 Docker Engine Unix/TCP Socket 连接池客户端与滚动差值统计采样，消除热路径外部 docker / docker-compose CLI 子进程拉起开销与 stats 2 秒硬阻塞</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>优化前端容器列表与后台任务轮询在途去重及空闲自适应降频，新增主动回连节点上线秒级自动感知</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
-    <p>重构 Docker 子 Agent 多路复用反向隧道、原生引擎客户端与零 SQLite 存储</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
-    <p>新增 msm-docker-tunnel/2 双向保活多路复用反向隧道（向下兼容 v1），消除 HTTP Keep-Alive 占满连接池导致的 WebSocket 10s 502 死锁与 NAT 静默断连引发的 503 熔断</p>
+    <p>修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>2</span></a>
-  <a href="#release-changed">✨ 功能增强 <span>2</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--added">
+<section class="msm-release-section msm-release-section--fixed">
 
-### 🆕 新增功能 {#release-added}
+### 🐛 问题修复 {#release-fixed}
 
-- 新增原生 Docker Engine Unix/TCP Socket 连接池客户端与滚动差值统计采样，消除热路径外部 docker / docker-compose CLI 子进程拉起开销与 stats 2 秒硬阻塞
-- 新增 msm-docker-tunnel/2 双向保活多路复用反向隧道（向下兼容 v1），消除 HTTP Keep-Alive 占满连接池导致的 WebSocket 10s 502 死锁与 NAT 静默断连引发的 503 熔断
-
-</section>
-
-<section class="msm-release-section msm-release-section--changed">
-
-### ✨ 功能增强 {#release-changed}
-
-- 优化前端容器列表与后台任务轮询在途去重及空闲自适应降频，新增主动回连节点上线秒级自动感知
-- 重构 Docker 子 Agent 多路复用反向隧道、原生引擎客户端与零 SQLite 存储
+- 修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent
 
 </section>
 
@@ -81,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-11-29T02:45:06Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-11-29T14:59:29Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`0c92fe5`](https://github.com/msm9527/msm/commit/0c92fe516bd1b8d0918e11a2be3e9d8623dce4d6)
-- **提交信息**：merge(release): 合并 MSM 2.9.13 至 main / Merge MSM 2.9.13 into main
+- **源提交**： [`06ed578`](https://github.com/msm9527/msm/commit/06ed57852bbe9c8442869f759a6c89fb1a41f949)
+- **提交信息**：merge(release): 合并 MSM 2.9.14 至 main / Merge MSM 2.9.14 into main
 - **提交作者**：msm
-- **提交时间**：2026-11-29 22:54:00 CST
+- **提交时间**：2026-11-30 03:14:44 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -100,6 +77,34 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.9.13 · 2026-11-29 22:54 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.13" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 新增原生 Docker Engine Unix/TCP Socket 连接池客户端与滚动差值统计采样，消除热路径外部 docker / docker-compose CLI 子进程拉起开销与 stats 2 秒硬阻塞
+- 优化前端容器列表与后台任务轮询在途去重及空闲自适应降频，新增主动回连节点上线秒级自动感知
+- 重构 Docker 子 Agent 多路复用反向隧道、原生引擎客户端与零 SQLite 存储
+- 新增 msm-docker-tunnel/2 双向保活多路复用反向隧道（向下兼容 v1），消除 HTTP Keep-Alive 占满连接池导致的 WebSocket 10s 502 死锁与 NAT 静默断连引发的 503 熔断
+
+**🆕 新增功能**
+
+- 新增原生 Docker Engine Unix/TCP Socket 连接池客户端与滚动差值统计采样，消除热路径外部 docker / docker-compose CLI 子进程拉起开销与 stats 2 秒硬阻塞
+- 新增 msm-docker-tunnel/2 双向保活多路复用反向隧道（向下兼容 v1），消除 HTTP Keep-Alive 占满连接池导致的 WebSocket 10s 502 死锁与 NAT 静默断连引发的 503 熔断
+
+**✨ 功能增强**
+
+- 优化前端容器列表与后台任务轮询在途去重及空闲自适应降频，新增主动回连节点上线秒级自动感知
+- 重构 Docker 子 Agent 多路复用反向隧道、原生引擎客户端与零 SQLite 存储
+
+**📌 升级提醒**
+
+- 从 2026-11-29T02:45:06Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.9.12 · 2026-11-29 10:39 · 稳定版
 
