@@ -1,13 +1,13 @@
 {
-  "version": "2.3.0",
-  "agent_version": "2.3.0",
+  "version": "2.3.1",
+  "agent_version": "2.3.1",
   "channel": "stable",
-  "published_at": "2026-11-29T14:57:37Z",
-  "source_commit": "0c92fe5",
-  "source_commit_full": "0c92fe516bd1b8d0918e11a2be3e9d8623dce4d6",
+  "published_at": "2026-11-29T19:17:10Z",
+  "source_commit": "06ed578",
+  "source_commit_full": "06ed57852bbe9c8442869f759a6c89fb1a41f949",
   "docker": {
     "repository": "msmbox/msm-agent",
-    "version_tag": "msmbox/msm-agent:2.3.0",
+    "version_tag": "msmbox/msm-agent:2.3.1",
     "moving_tag": "msmbox/msm-agent:latest",
     "platforms": [
       "linux/amd64",
@@ -17,20 +17,20 @@
   },
   "binaries": {
     "mirror_synced": true,
-    "mirror_base_url": "https://msm.19930520.xyz/dl/docker-agent/2.3.0",
+    "mirror_base_url": "https://msm.19930520.xyz/dl/docker-agent/2.3.1",
     "checksums": "SHA256SUMS",
     "files": {
       "linux-amd64": {
-        "name": "msm-docker-agent-2.3.0-linux-amd64.tar.gz",
-        "sha256": "f5c49146816d8a113c0c4f41d1f8c5fe2a73275f95654f2b49612bd218519ba1"
+        "name": "msm-docker-agent-2.3.1-linux-amd64.tar.gz",
+        "sha256": "e1985fad36d03c906492c1984093eabde96bf55a7cbd0939c6c6645a6d821456"
       },
       "linux-arm64": {
-        "name": "msm-docker-agent-2.3.0-linux-arm64.tar.gz",
-        "sha256": "f9e8d7412b71d1f71f8f5ba10a8c8131be9fc50cd022c436548324d2f9a11eaf"
+        "name": "msm-docker-agent-2.3.1-linux-arm64.tar.gz",
+        "sha256": "941188c19ad995f22cf065f313d97798b41d14ec500c41cc993df7556a2600ee"
       },
       "linux-armv7": {
-        "name": "msm-docker-agent-2.3.0-linux-armv7.tar.gz",
-        "sha256": "e8b24884ac96299ffdaacd1561101bc75dccda550afc30d7d5db80ffe3a98ab5"
+        "name": "msm-docker-agent-2.3.1-linux-armv7.tar.gz",
+        "sha256": "ede382235668b3a9393112cdb7678685d026994b4a328db0bfdbe805208835e5"
       }
     }
   }
