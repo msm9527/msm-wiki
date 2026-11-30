@@ -13,44 +13,44 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.14" data-release-date="2026-11-30 03:14:44 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.14">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.15" data-release-date="2026-11-30 10:35:42 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.15">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.14</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.15</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.14" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.15" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-11-30 03:14:44 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-11-30 10:35:42 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3mjqfliLbnq6/nm7Tov57mqKHlvI/kuIvot6jov5vnqIvnlJ/miJDkuIDmrKHmgKfku6TniYzlkIzmraXlubbkvJjljJbnm7Tov57ov57mjqXmsaAgLyBGaXggY3Jvc3MtcHJvY2VzcyBvbmUtdGltZSBlbnJvbGxtZW50IHRva2VuIHN5bmMgYW5kIEhUVFAvMS4xIGNvbm5lY3Rpb24gcG9vbCBmb3IgZGlyZWN0LW1vZGUgRG9ja2VyIEFnZW50Il0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOS/ruWkjeaOp+WItuerr+ebtOi/nuaooeW8j+S4i+i3qOi/m+eoi+eUn+aIkOS4gOasoeaAp+S7pOeJjOWQjOatpeW5tuS8mOWMluebtOi/nui/nuaOpeaxoCAvIEZpeCBjcm9zcy1wcm9jZXNzIG9uZS10aW1lIGVucm9sbG1lbnQgdG9rZW4gc3luYyBhbmQgSFRUUC8xLjEgY29ubmVjdGlvbiBwb29sIGZvciBkaXJlY3QtbW9kZSBEb2NrZXIgQWdlbnQiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMS0yOVQxNDo1OToyOVog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDMg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSIsIi0g6KeE5YiZ5pGY6KaB5pyq6YeH55So5Y+v6IO96YeN5pS+5Y6G5Y+y55qE5ZCI5bm25o+Q5Lqk6K+05piO77yb6L+Z6YOo5YiG5Y+Y5YyW6ZyA6KaB57uT5ZCI5Lik5Liq5Y+R5biD54mI5pys55qE5YeA5beu5byC5qC45a+5Il19fQ== -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDpooTln4sgMy54IOi3qOWkp+eJiOacrOWNh+e6p+mXqOemgeS4jueJiOacrOWMluWkh+S7veWFvOWuueW8leaTjiJdLCJtYWpvciI6W10sImFkZGVkIjpbIi0g6aKE5Z+LIDMueCDot6jlpKfniYjmnKzljYfnuqfpl6jnpoHkuI7niYjmnKzljJblpIfku73lhbzlrrnlvJXmk44iXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOltdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTExLTI5VDE5OjIwOjQxWiDkuYvlkI7nmoQgMSDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMyDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIiwiLSDop4TliJnmkZjopoHmnKrph4fnlKjlj6/og73ph43mlL7ljoblj7LnmoTlkIjlubbmj5DkuqTor7TmmI7vvJvov5npg6jliIblj5jljJbpnIDopoHnu5PlkIjkuKTkuKrlj5HluIPniYjmnKznmoTlh4Dlt67lvILmoLjlr7kiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent</p>
+    <p>预埋 3.x 跨大版本升级门禁与版本化备份兼容引擎</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
+  <a href="#release-added">🆕 新增功能 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--fixed">
+<section class="msm-release-section msm-release-section--added">
 
-### 🐛 问题修复 {#release-fixed}
+### 🆕 新增功能 {#release-added}
 
-- 修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent
+- 预埋 3.x 跨大版本升级门禁与版本化备份兼容引擎
 
 </section>
 
@@ -58,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-11-29T14:59:29Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-11-29T19:20:41Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`06ed578`](https://github.com/msm9527/msm/commit/06ed57852bbe9c8442869f759a6c89fb1a41f949)
-- **提交信息**：merge(release): 合并 MSM 2.9.14 至 main / Merge MSM 2.9.14 into main
+- **源提交**： [`4970318`](https://github.com/msm9527/msm/commit/497031861d94f93828528a1d98c62abb0574a03c)
+- **提交信息**：merge(release): 合并 MSM 2.9.15 至 main / Merge MSM 2.9.15 into main
 - **提交作者**：msm
-- **提交时间**：2026-11-30 03:14:44 CST
+- **提交时间**：2026-11-30 10:35:42 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -77,6 +77,25 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.9.14 · 2026-11-30 03:14 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.14" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent
+
+**🐛 问题修复**
+
+- 修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent
+
+**📌 升级提醒**
+
+- 从 2026-11-29T14:59:29Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.9.13 · 2026-11-29 22:54 · 稳定版
 
