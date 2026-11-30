@@ -13,44 +13,44 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.9.14" data-release-date="2026-11-30 03:14:32 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.14">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.9.15" data-release-date="2026-11-30 10:35:33 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.15">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.9.14</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.9.15</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.14" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.15" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-11-30 03:14:32 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-11-30 10:35:33 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3mjqfliLbnq6/nm7Tov57mqKHlvI/kuIvot6jov5vnqIvnlJ/miJDkuIDmrKHmgKfku6TniYzlkIzmraXlubbkvJjljJbnm7Tov57ov57mjqXmsaAgLyBGaXggY3Jvc3MtcHJvY2VzcyBvbmUtdGltZSBlbnJvbGxtZW50IHRva2VuIHN5bmMgYW5kIEhUVFAvMS4xIGNvbm5lY3Rpb24gcG9vbCBmb3IgZGlyZWN0LW1vZGUgRG9ja2VyIEFnZW50Il0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOS/ruWkjeaOp+WItuerr+ebtOi/nuaooeW8j+S4i+i3qOi/m+eoi+eUn+aIkOS4gOasoeaAp+S7pOeJjOWQjOatpeW5tuS8mOWMluebtOi/nui/nuaOpeaxoCAvIEZpeCBjcm9zcy1wcm9jZXNzIG9uZS10aW1lIGVucm9sbG1lbnQgdG9rZW4gc3luYyBhbmQgSFRUUC8xLjEgY29ubmVjdGlvbiBwb29sIGZvciBkaXJlY3QtbW9kZSBEb2NrZXIgQWdlbnQiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMS0yOVQxNTowMToxM1og5LmL5ZCO55qEIDIg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDIg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDpooTln4sgMy54IOi3qOWkp+eJiOacrOWNh+e6p+mXqOemgeS4jueJiOacrOWMluWkh+S7veWFvOWuueW8leaTjiJdLCJtYWpvciI6W10sImFkZGVkIjpbIi0g6aKE5Z+LIDMueCDot6jlpKfniYjmnKzljYfnuqfpl6jnpoHkuI7niYjmnKzljJblpIfku73lhbzlrrnlvJXmk44iXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOltdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTExLTI5VDE5OjIyOjAwWiDkuYvlkI7nmoQgMiDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent</p>
+    <p>预埋 3.x 跨大版本升级门禁与版本化备份兼容引擎</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
+  <a href="#release-added">🆕 新增功能 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--fixed">
+<section class="msm-release-section msm-release-section--added">
 
-### 🐛 问题修复 {#release-fixed}
+### 🆕 新增功能 {#release-added}
 
-- 修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent
+- 预埋 3.x 跨大版本升级门禁与版本化备份兼容引擎
 
 </section>
 
@@ -58,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-11-29T15:01:13Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-11-29T19:22:00Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`262ba7f`](https://github.com/msm9527/msm/commit/262ba7f7f5fc89d04610f89fa7b983e9b2f5a1b7)
-- **提交信息**：chore(release): 升级版本至 2.9.14（Docker Agent 2.3.1）并同步 API 文档 / Bump version to 2.9.14 (Docker Agent 2.3.1) and sync OpenAPI docs
+- **源提交**： [`1bcd7e2`](https://github.com/msm9527/msm/commit/1bcd7e2b730082e5a576758d296619fdeceb1e5d)
+- **提交信息**：chore(release): 升级版本至 2.9.15 并同步 API 文档 / Bump version to 2.9.15 and sync OpenAPI docs
 - **提交作者**：msm
-- **提交时间**：2026-11-30 03:14:32 CST
+- **提交时间**：2026-11-30 10:35:33 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +76,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.9.14 · 2026-11-30 03:14 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.14" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent
+
+**🐛 问题修复**
+
+- 修复控制端直连模式下跨进程生成一次性令牌同步并优化直连连接池 / Fix cross-process one-time enrollment token sync and HTTP/1.1 connection pool for direct-mode Docker Agent
+
+**📌 升级提醒**
+
+- 从 2026-11-29T15:01:13Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.9.13 · 2026-11-29 22:53 · Beta 版
 
