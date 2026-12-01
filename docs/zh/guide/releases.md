@@ -13,57 +13,44 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.18" data-release-date="2026-12-01 12:00:13 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.18">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.19" data-release-date="2026-12-01 13:20:10 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.19">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.18</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.19</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.18" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.19" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>2 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>2 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 12:00:13 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 13:20:10 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmlrDlop7ku6PnkIboioLngrnmsaDlhajnga3lhrflkK/liqjlv6vpgJ/mgaLlpI3mnLrliLbvvIzmlK/mjIHlkK/liqjmnJ/pgIDpgb/lpI3mn6XkuI4gbmV0bGluayDot6/nlLHkuIrnur/ogZTliqjop6blj5HlgaXlurfmo4Dmn6XvvIzpgb/lhY3lpJbnvZHmmZrpgJrlkI7lgrvnrYkgMTgwIOenkuWRqOacnyIsIi0g5L+u5aSN6YeN5ZCv5pe25pys5ZywIEROUyDkvJjlhYjnuqfnq57kuonkuI7lpJbnvZHmmZrpgJroioLngrnmsaDlhrflkK/liqjmgaLlpI0iXSwibWFqb3IiOltdLCJhZGRlZCI6WyItIOaWsOWinuS7o+eQhuiKgueCueaxoOWFqOeBreWGt+WQr+WKqOW/q+mAn+aBouWkjeacuuWItu+8jOaUr+aMgeWQr+WKqOacn+mAgOmBv+WkjeafpeS4jiBuZXRsaW5rIOi3r+eUseS4iue6v+iBlOWKqOinpuWPkeWBpeW6t+ajgOafpe+8jOmBv+WFjeWklue9keaZmumAmuWQjuWCu+etiSAxODAg56eS5ZGo5pyfIl0sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN6YeN5ZCv5pe25pys5ZywIEROUyDkvJjlhYjnuqfnq57kuonkuI7lpJbnvZHmmZrpgJroioLngrnmsaDlhrflkK/liqjmgaLlpI0iXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wMVQwMDoxNjowNFog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDMg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSIsIi0g6KeE5YiZ5pGY6KaB5pyq6YeH55So5Y+v6IO96YeN5pS+5Y6G5Y+y55qE5ZCI5bm25o+Q5Lqk6K+05piO77yb6L+Z6YOo5YiG5Y+Y5YyW6ZyA6KaB57uT5ZCI5Lik5Liq5Y+R5biD54mI5pys55qE5YeA5beu5byC5qC45a+5Il19fQ== -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3liIbmtYHop4TliJnniLblrZDpga7olL3jgIHlvq7ova/mnI3liqHpu5jorqTotbDku6PnkIbkuI7nm7Tov57kuIvovb3nu5Xov4fmoIforrAiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN5YiG5rWB6KeE5YiZ54i25a2Q6YGu6JS944CB5b6u6L2v5pyN5Yqh6buY6K6k6LWw5Luj55CG5LiO55u06L+e5LiL6L2957uV6L+H5qCH6K6wIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDFUMDQ6MDc6MDNaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAzIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>新增代理节点池全灭冷启动快速恢复机制，支持启动期退避复查与 netlink 路由上线联动触发健康检查，避免外网晚通后傻等 180 秒周期</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>修复重启时本地 DNS 优先级竞争与外网晚通节点池冷启动恢复</p>
+    <p>修复分流规则父子遮蔽、微软服务默认走代理与直连下载绕过标记</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>1</span></a>
   <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
-
-<section class="msm-release-section msm-release-section--added">
-
-### 🆕 新增功能 {#release-added}
-
-- 新增代理节点池全灭冷启动快速恢复机制，支持启动期退避复查与 netlink 路由上线联动触发健康检查，避免外网晚通后傻等 180 秒周期
-
-</section>
 
 <section class="msm-release-section msm-release-section--fixed">
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复重启时本地 DNS 优先级竞争与外网晚通节点池冷启动恢复
+- 修复分流规则父子遮蔽、微软服务默认走代理与直连下载绕过标记
 
 </section>
 
@@ -71,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-01T00:16:04Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-01T04:07:03Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`5149f57`](https://github.com/msm9527/msm/commit/5149f575e84858b99df18c2b325e920601c4851e)
-- **提交信息**：merge(release): 合并 MSM 2.9.18 至 main / Merge MSM 2.9.18 into main
+- **源提交**： [`9210daa`](https://github.com/msm9527/msm/commit/9210daa9e910238265c3b9f10a1093492ceac449)
+- **提交信息**：chore(merge): 合并 dev 至 main 发布 2.9.19 / Merge branch 'dev' into main for 2.9.19
 - **提交作者**：msm
-- **提交时间**：2026-12-01 12:00:13 CST
+- **提交时间**：2026-12-01 13:20:10 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -90,6 +77,30 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.9.18 · 2026-12-01 12:00 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.18" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 新增代理节点池全灭冷启动快速恢复机制，支持启动期退避复查与 netlink 路由上线联动触发健康检查，避免外网晚通后傻等 180 秒周期
+- 修复重启时本地 DNS 优先级竞争与外网晚通节点池冷启动恢复
+
+**🆕 新增功能**
+
+- 新增代理节点池全灭冷启动快速恢复机制，支持启动期退避复查与 netlink 路由上线联动触发健康检查，避免外网晚通后傻等 180 秒周期
+
+**🐛 问题修复**
+
+- 修复重启时本地 DNS 优先级竞争与外网晚通节点池冷启动恢复
+
+**📌 升级提醒**
+
+- 从 2026-12-01T00:16:04Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.9.17 · 2026-12-01 08:09 · 稳定版
 
