@@ -13,49 +13,86 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.21" data-release-date="2026-12-01 15:35:00 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.21">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.22" data-release-date="2026-12-01 16:59:44 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.22">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.21</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.22</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.21" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.22" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>2 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>2 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 15:35:00 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>7 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>6 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 16:59:44 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3npoHnlKjorqLpmIXms6jph4rnvKnov5vooqsgeWFtbC52MyDmi43lubPlr7zoh7TnmoTnqbogdHlwZSDmrbvplIEgLyBQcmVzZXJ2ZSBkaXNhYmxlZCBwcm92aWRlciBjb21tZW50IGluZGVudCBhY3Jvc3MgeWFtbC52MyByb3VuZC10cmlwcyBhbmQgc2VsZi1oZWFsIGZsYXR0ZW5lZCBlbnRyaWVzIiwiLSDkv67lpI3mnKzlnLDku6PnkIbmjqLmtYvot6/lvoTjgIHmm7TmlrDmo4Dmn6Xlm57pgIDotoXml7bkuI7moYzpnaLnq6/liIbpobUiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN56aB55So6K6i6ZiF5rOo6YeK57yp6L+b6KKrIHlhbWwudjMg5ouN5bmz5a+86Ie055qE56m6IHR5cGUg5q276ZSBIC8gUHJlc2VydmUgZGlzYWJsZWQgcHJvdmlkZXIgY29tbWVudCBpbmRlbnQgYWNyb3NzIHlhbWwudjMgcm91bmQtdHJpcHMgYW5kIHNlbGYtaGVhbCBmbGF0dGVuZWQgZW50cmllcyIsIi0g5L+u5aSN5pys5Zyw5Luj55CG5o6i5rWL6Lev5b6E44CB5pu05paw5qOA5p+l5Zue6YCA6LaF5pe25LiO5qGM6Z2i56uv5YiG6aG1Il0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDFUMDY6MzQ6NDJaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCA0IOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmlK/mjIHmiYvmnLrphY3nva7oh6rlrprkuYkgRE5T44CB55u06L+eIFJlYWxJUOOAgeeLrOeriyBJUHY2L0Zha2VJUHY2IOW8gOWFs+S4juiHquWumuS5ieWbnuWutue7hOWQjSAvIEFkZCBjdXN0b20gbW9iaWxlIEROUywgZGlyZWN0IFJlYWxJUCBmaWx0ZXIsIGluZGVwZW5kZW50IElQdjYvRmFrZUlQdjYgdG9nZ2xlcywgYW5kIGN1c3RvbSBIb21lIGdyb3VwIG5hbWUgZm9yIGRldmljZSBkZWxpdmVyeSIsIi0g5ZCM5q2l5pyA5paw6Lev55SxIE9wZW5BUEkg5paH5qGj77yIODk2IOadoei3r+eUse+8iSAvIFN5bmMgT3BlbkFQSSBkb2NzIHdpdGggbGF0ZXN0IHJvdXRlcyAoODk2IHJvdXRlcykiLCItIOS8mOWFiOmAieaLqeacieaViOino+aekOaXpeW/l+W5tumBv+WFjeafpeivouexu+Wei+i/h+a7pOagh+etvuimhuebluWIhua1gee7k+aenCAvIFByaW9yaXRpemUgYWRkcmVzcyByb3V0aW5nIGxvZ3Mgb3ZlciBxdWVyeS10eXBlIGZpbHRlcnMgaW4gRE5TIGluc3BlY3QiLCItIOaUr+aMgSBETlMg5a6i5oi356uvIElQIOWcsOWdgOaute+8iENJRFLvvInnrqHnkIbkuI7pu5Hnmb3lkI3ljZXliIbmtYEiLCItIOWujOWWhCBFYXN5VGllciBESENQIOaPkOekuuOAgeiKgueCueWHuuWPo+WcsOWdgOWPiumdmeaAgeiKgueCueagoemqjCAvIFBvbGlzaCBFYXN5VGllciBESENQIGhpbnQsIGV4aXRfbm9kZXMgcnVudGltZSBJUCwgYW5kIHBlZXIgYWRkcmVzcyB2YWxpZGF0aW9uIiwiLSDkv53mjIEgQ2xhc2ggSVB2NiDkuI4gRE5TIEFBQUEg5byA5YWz54us56uL5bm25Zyo6YeN5ZCv5ZCO5oyB5LmF5YyWIC8gcGVyc2lzdCBDbGFzaCBJUHY2IHN0YXRlIGF0b21pY2FsbHkgYW5kIHByZXNlcnZlIGV4cGxpY2l0IGRucy5pcHY2IGFjcm9zcyByZWNvbmNpbGlhdGlvbiJdLCJtYWpvciI6W10sImFkZGVkIjpbIi0g5pSv5oyB5omL5py66YWN572u6Ieq5a6a5LmJIEROU+OAgeebtOi/niBSZWFsSVDjgIHni6znq4sgSVB2Ni9GYWtlSVB2NiDlvIDlhbPkuI7oh6rlrprkuYnlm57lrrbnu4TlkI0gLyBBZGQgY3VzdG9tIG1vYmlsZSBETlMsIGRpcmVjdCBSZWFsSVAgZmlsdGVyLCBpbmRlcGVuZGVudCBJUHY2L0Zha2VJUHY2IHRvZ2dsZXMsIGFuZCBjdXN0b20gSG9tZSBncm91cCBuYW1lIGZvciBkZXZpY2UgZGVsaXZlcnkiLCItIOaUr+aMgSBETlMg5a6i5oi356uvIElQIOWcsOWdgOaute+8iENJRFLvvInnrqHnkIbkuI7pu5Hnmb3lkI3ljZXliIbmtYEiXSwiY2hhbmdlZCI6WyItIOWQjOatpeacgOaWsOi3r+eUsSBPcGVuQVBJIOaWh+aho++8iDg5NiDmnaHot6/nlLHvvIkgLyBTeW5jIE9wZW5BUEkgZG9jcyB3aXRoIGxhdGVzdCByb3V0ZXMgKDg5NiByb3V0ZXMpIiwiLSDnp7vpmaQgc3luY01paG9tb0NvbmZpZ1RvU2V0dXAg5LiOIHBsYW5NaWhvbW9Db25maWdOZXR3b3JrIOWvuSBpcHY2ICYmIGRucy5pcHY2IOeahOmAu+i+keS4juaKmOWPoO+8jOS7pemhtuWxgiBpcHY2IOS4uuS7o+eQhuaguOW/gyBJUHY2IOadg+WogeWAvO+8jOS7heWcqOe8uuecgeaXtuWbnumAgOivu+WPliBkbnMuaXB2NiJdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5LyY5YWI6YCJ5oup5pyJ5pWI6Kej5p6Q5pel5b+X5bm26YG/5YWN5p+l6K+i57G75Z6L6L+H5ruk5qCH562+6KaG55uW5YiG5rWB57uT5p6cIC8gUHJpb3JpdGl6ZSBhZGRyZXNzIHJvdXRpbmcgbG9ncyBvdmVyIHF1ZXJ5LXR5cGUgZmlsdGVycyBpbiBETlMgaW5zcGVjdCIsIi0g5a6M5ZaEIEVhc3lUaWVyIERIQ1Ag5o+Q56S644CB6IqC54K55Ye65Y+j5Zyw5Z2A5Y+K6Z2Z5oCB6IqC54K55qCh6aqMIC8gUG9saXNoIEVhc3lUaWVyIERIQ1AgaGludCwgZXhpdF9ub2RlcyBydW50aW1lIElQLCBhbmQgcGVlciBhZGRyZXNzIHZhbGlkYXRpb24iLCItIOS/neaMgSBDbGFzaCBJUHY2IOS4jiBETlMgQUFBQSDlvIDlhbPni6znq4vlubblnKjph43lkK/lkI7mjIHkuYXljJYgLyBwZXJzaXN0IENsYXNoIElQdjYgc3RhdGUgYXRvbWljYWxseSBhbmQgcHJlc2VydmUgZXhwbGljaXQgZG5zLmlwdjYgYWNyb3NzIHJlY29uY2lsaWF0aW9uIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDFUMDc6Mzk6NTJaIOS5i+WQjueahCAyIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAxMCDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIiwiLSDop4TliJnmkZjopoHmnKrph4fnlKjlj6/og73ph43mlL7ljoblj7LnmoTlkIjlubbmj5DkuqTor7TmmI7vvJvov5npg6jliIblj5jljJbpnIDopoHnu5PlkIjkuKTkuKrlj5HluIPniYjmnKznmoTlh4Dlt67lvILmoLjlr7kiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复禁用订阅注释缩进被 yaml.v3 拍平导致的空 type 死锁 / Preserve disabled provider comment indent across yaml.v3 round-trips and self-heal flattened entries</p>
+    <p>支持手机配置自定义 DNS、直连 RealIP、独立 IPv6/FakeIPv6 开关与自定义回家组名 / Add custom mobile DNS, direct RealIP filter, independent IPv6/FakeIPv6 toggles, and custom Home group name for device delivery</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>修复本地代理探测路径、更新检查回退超时与桌面端分页</p>
+    <p>同步最新路由 OpenAPI 文档（896 条路由） / Sync OpenAPI docs with latest routes (896 routes)</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
+    <p>优先选择有效解析日志并避免查询类型过滤标签覆盖分流结果 / Prioritize address routing logs over query-type filters in DNS inspect</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
+    <p>支持 DNS 客户端 IP 地址段（CIDR）管理与黑白名单分流</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">05</span>
+    <p>完善 EasyTier DHCP 提示、节点出口地址及静态节点校验 / Polish EasyTier DHCP hint, exit_nodes runtime IP, and peer address validation</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">06</span>
+    <p>保持 Clash IPv6 与 DNS AAAA 开关独立并在重启后持久化 / persist Clash IPv6 state atomically and preserve explicit dns.ipv6 across reconciliation</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>2</span></a>
+  <a href="#release-added">🆕 新增功能 <span>2</span></a>
+  <a href="#release-changed">✨ 功能增强 <span>2</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>3</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
+
+<section class="msm-release-section msm-release-section--added">
+
+### 🆕 新增功能 {#release-added}
+
+- 支持手机配置自定义 DNS、直连 RealIP、独立 IPv6/FakeIPv6 开关与自定义回家组名 / Add custom mobile DNS, direct RealIP filter, independent IPv6/FakeIPv6 toggles, and custom Home group name for device delivery
+- 支持 DNS 客户端 IP 地址段（CIDR）管理与黑白名单分流
+
+</section>
+
+<section class="msm-release-section msm-release-section--changed">
+
+### ✨ 功能增强 {#release-changed}
+
+- 同步最新路由 OpenAPI 文档（896 条路由） / Sync OpenAPI docs with latest routes (896 routes)
+- 移除 syncMihomoConfigToSetup 与 planMihomoConfigNetwork 对 ipv6 && dns.ipv6 的逻辑与折叠，以顶层 ipv6 为代理核心 IPv6 权威值，仅在缺省时回退读取 dns.ipv6
+
+</section>
 
 <section class="msm-release-section msm-release-section--fixed">
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复禁用订阅注释缩进被 yaml.v3 拍平导致的空 type 死锁 / Preserve disabled provider comment indent across yaml.v3 round-trips and self-heal flattened entries
-- 修复本地代理探测路径、更新检查回退超时与桌面端分页
+- 优先选择有效解析日志并避免查询类型过滤标签覆盖分流结果 / Prioritize address routing logs over query-type filters in DNS inspect
+- 完善 EasyTier DHCP 提示、节点出口地址及静态节点校验 / Polish EasyTier DHCP hint, exit_nodes runtime IP, and peer address validation
+- 保持 Clash IPv6 与 DNS AAAA 开关独立并在重启后持久化 / persist Clash IPv6 state atomically and preserve explicit dns.ipv6 across reconciliation
 
 </section>
 
@@ -63,17 +100,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-01T06:34:42Z 之后的 1 个提交中整理（纳入当前合并分支的 4 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-01T07:39:52Z 之后的 2 个提交中整理（纳入当前合并分支的 10 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`c85807c`](https://github.com/msm9527/msm/commit/c85807cede3c30502f28aefa46f80f5ed1ed62ee)
-- **提交信息**：merge(release): 合并 dev 分支发布 2.9.21（更新检查与禁用订阅修复） / Merge dev for 2.9.21 release (update check and disabled provider fixes)
+- **源提交**： [`9dd538e`](https://github.com/msm9527/msm/commit/9dd538e86d884002f24c6661bd475d9e07a22b16)
+- **提交信息**：merge(release): 合并 dev 分支发布 2.9.22 / Merge dev for 2.9.22 release
 - **提交作者**：msm
-- **提交时间**：2026-12-01 15:35:00 CST
+- **提交时间**：2026-12-01 16:59:44 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -82,6 +119,27 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.9.21 · 2026-12-01 15:35 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.21" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复禁用订阅注释缩进被 yaml.v3 拍平导致的空 type 死锁 / Preserve disabled provider comment indent across yaml.v3 round-trips and self-heal flattened entries
+- 修复本地代理探测路径、更新检查回退超时与桌面端分页
+
+**🐛 问题修复**
+
+- 修复禁用订阅注释缩进被 yaml.v3 拍平导致的空 type 死锁 / Preserve disabled provider comment indent across yaml.v3 round-trips and self-heal flattened entries
+- 修复本地代理探测路径、更新检查回退超时与桌面端分页
+
+**📌 升级提醒**
+
+- 从 2026-12-01T06:34:42Z 之后的 1 个提交中整理（纳入当前合并分支的 4 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.9.20 · 2026-12-01 14:26 · 稳定版
 
