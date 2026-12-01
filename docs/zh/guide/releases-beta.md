@@ -13,36 +13,40 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.9.20" data-release-date="2026-12-01 14:26:24 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.20">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.9.21" data-release-date="2026-12-01 15:34:53 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.21">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.9.20</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.9.21</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.20" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.21" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 14:26:24 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>2 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>2 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 15:34:53 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkvJjljJbmm7TmlrDmo4Dmn6XliIbpobXkuI4gRVRhZyDnvJPlrZjlubbkv67lpI3pmZDmtYHlm57pgIAgLyBTcGVlZCB1cCB1cGRhdGUgY2hlY2tzIHdpdGggc21hbGxlciBwYWdlcywgRVRhZyAzMDQgY2FjaGUsIGRpcmVjdCBhY2NlbGVyYXRvciBmYWxsYmFjaywgYW5kIHJhdGUtbGltaXQgZXJyb3IgcHJlc2VydmF0aW9uIl0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOS8mOWMluabtOaWsOajgOafpeWIhumhteS4jiBFVGFnIOe8k+WtmOW5tuS/ruWkjemZkOa1geWbnumAgCAvIFNwZWVkIHVwIHVwZGF0ZSBjaGVja3Mgd2l0aCBzbWFsbGVyIHBhZ2VzLCBFVGFnIDMwNCBjYWNoZSwgZGlyZWN0IGFjY2VsZXJhdG9yIGZhbGxiYWNrLCBhbmQgcmF0ZS1saW1pdCBlcnJvciBwcmVzZXJ2YXRpb24iXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wMVQwNToyNjozN1og5LmL5ZCO55qEIDIg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDIg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3npoHnlKjorqLpmIXms6jph4rnvKnov5vooqsgeWFtbC52MyDmi43lubPlr7zoh7TnmoTnqbogdHlwZSDmrbvplIEgLyBQcmVzZXJ2ZSBkaXNhYmxlZCBwcm92aWRlciBjb21tZW50IGluZGVudCBhY3Jvc3MgeWFtbC52MyByb3VuZC10cmlwcyBhbmQgc2VsZi1oZWFsIGZsYXR0ZW5lZCBlbnRyaWVzIiwiLSDkv67lpI3mnKzlnLDku6PnkIbmjqLmtYvot6/lvoTjgIHmm7TmlrDmo4Dmn6Xlm57pgIDotoXml7bkuI7moYzpnaLnq6/liIbpobUiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN56aB55So6K6i6ZiF5rOo6YeK57yp6L+b6KKrIHlhbWwudjMg5ouN5bmz5a+86Ie055qE56m6IHR5cGUg5q276ZSBIC8gUHJlc2VydmUgZGlzYWJsZWQgcHJvdmlkZXIgY29tbWVudCBpbmRlbnQgYWNyb3NzIHlhbWwudjMgcm91bmQtdHJpcHMgYW5kIHNlbGYtaGVhbCBmbGF0dGVuZWQgZW50cmllcyIsIi0g5L+u5aSN5pys5Zyw5Luj55CG5o6i5rWL6Lev5b6E44CB5pu05paw5qOA5p+l5Zue6YCA6LaF5pe25LiO5qGM6Z2i56uv5YiG6aG1Il0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDFUMDY6MzI6NTdaIOS5i+WQjueahCAzIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAzIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>优化更新检查分页与 ETag 缓存并修复限流回退 / Speed up update checks with smaller pages, ETag 304 cache, direct accelerator fallback, and rate-limit error preservation</p>
+    <p>修复禁用订阅注释缩进被 yaml.v3 拍平导致的空 type 死锁 / Preserve disabled provider comment indent across yaml.v3 round-trips and self-heal flattened entries</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
+    <p>修复本地代理探测路径、更新检查回退超时与桌面端分页</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>2</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
@@ -50,7 +54,8 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 优化更新检查分页与 ETag 缓存并修复限流回退 / Speed up update checks with smaller pages, ETag 304 cache, direct accelerator fallback, and rate-limit error preservation
+- 修复禁用订阅注释缩进被 yaml.v3 拍平导致的空 type 死锁 / Preserve disabled provider comment indent across yaml.v3 round-trips and self-heal flattened entries
+- 修复本地代理探测路径、更新检查回退超时与桌面端分页
 
 </section>
 
@@ -58,16 +63,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-01T05:26:37Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-01T06:32:57Z 之后的 3 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`24dd745`](https://github.com/msm9527/msm/commit/24dd745e442672cbf8ffda6fd61f57d49d5d5bb3)
-- **提交信息**：chore(release): 升级版本至 2.9.20 并同步 API 文档 / Bump version to 2.9.20 and sync OpenAPI docs
+- **源提交**： [`81cb8c5`](https://github.com/msm9527/msm/commit/81cb8c5f68e22b73a640c549ee3b8e71331ea5d0)
+- **提交信息**：chore(release): 升级版本至 2.9.21 并同步 API 文档 / Bump version to 2.9.21 and sync OpenAPI docs
 - **提交作者**：msm
-- **提交时间**：2026-12-01 14:26:24 CST
+- **提交时间**：2026-12-01 15:34:53 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +81,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.9.20 · 2026-12-01 14:26 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.20" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 优化更新检查分页与 ETag 缓存并修复限流回退 / Speed up update checks with smaller pages, ETag 304 cache, direct accelerator fallback, and rate-limit error preservation
+
+**🐛 问题修复**
+
+- 优化更新检查分页与 ETag 缓存并修复限流回退 / Speed up update checks with smaller pages, ETag 304 cache, direct accelerator fallback, and rate-limit error preservation
+
+**📌 升级提醒**
+
+- 从 2026-12-01T05:26:37Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.9.19 · 2026-12-01 13:19 · Beta 版
 
