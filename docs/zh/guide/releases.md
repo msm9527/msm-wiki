@@ -13,67 +13,49 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.17" data-release-date="2026-12-01 08:09:36 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.17">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.18" data-release-date="2026-12-01 12:00:13 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.18">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.17</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.18</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.17" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.18" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>6 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>6 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 08:09:36 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>2 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>2 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 12:00:13 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkvJjljJbno4Hnm5jljaDnlKjjgIHpu5jorqTlvIDlkK/oh6rliqjnu7TmiqTlubbljYfnuqfliIbnuqfpgInmi6nmuIXnkIbkvZPpqowiLCItIOe7n+S4gOS4muWKoee8lui+keS4juivpuaDheaKveWxieS4uuWxheS4rSBNb2RhbERpYWxvZyDlubbkv67lpI3nhKbngrnjgIHmjpLniYjkuI7lj6DlsYLkuqTkupIiLCItIOaWsOWinuaJmOeuoeacjeWKoemHjeWQr+WJjeWuieWFqOa4heaXpeW/l+S4juWuiOaKpOi/m+eoi+WQr+WKqOa4heeQhuetlueVpe+8jOe7n+S4gOaUtue0p+WQhOacjeWKoeS4jiBFZGdlIOaXpeW/l+m7mOiupOS/neeVmemFjemine+8iDNNQsOXMS8z5aSp44CBRWRnZSAyTULDlzEvM+Wkqe+8ieW5tuiHquWKqOi/geenu+aXp+m7mOiupCIsIi0g5paw5aKe5YWx5LqrIE1vZGFsRGlhbG9nIOWOn+ivre+8iOmhtuagj+OAgeWQuOmhtiBzdWJIZWFkZXLjgIHni6znq4vmu5rliqjkuLvkvZPjgIHlupXmoI/kuI7nhKbngrnlronlhajvvInvvIzliqDlm7ogTW9kYWxQYW5lbC9Db25maXJtRGlhbG9nL0RyYXdlclBhbmVsIOW1jOWllyBFc2NhcGUg6YCA5qCI5LiO5Yid5aeL54Sm54K5562W55WlIiwiLSDkv67lpI0gRWRnZSDova7ovazml6Xlv5fkuI7ml6cgaGVscGVyIOS6jOi/m+WItuWIhuexu+ivr+WIpO+8jOiHquWKqOa4heeQhuaXp+eJiCBFZGdlL0NhZGR5IOe8k+WtmOOAgei/h+acn+WNh+e6p+WMheOAgeWOhuWPsuivgeS5puaXp+S7o+asoeOAgeWtpOeri+aXpeW/l+WPiuacquS9v+eUqCBDbGFzaCBVSSIsIi0g5L+u5aSN5Y+N5Luj56qE5bGP56ysIDQg5Liq5qCH562+6KKr5oiq5pat5LiO5rua5Yqo5ZC46aG244CBRWRnZSDlpJrliJfooajljZXlnoLnm7TplJnkvY3jgIFEb2NrZXIgU3RhY2sg56m65a2X5q615riy5p+TIHVuZGVmaW5lZOOAgeWuueWZqOe8lui+kemHjeWkjeaWh+ahiC/lj4zkuLvmjInpkq7ov53kvovlj4rlpIfku73lrZjlgqjnu7TmiqTlj4zmoIfpopjltYzlpZciXSwibWFqb3IiOltdLCJhZGRlZCI6WyItIOS8mOWMluejgeebmOWNoOeUqOOAgem7mOiupOW8gOWQr+iHquWKqOe7tOaKpOW5tuWNh+e6p+WIhue6p+mAieaLqea4heeQhuS9k+mqjCIsIi0g5paw5aKe5omY566h5pyN5Yqh6YeN5ZCv5YmN5a6J5YWo5riF5pel5b+X5LiO5a6I5oqk6L+b56iL5ZCv5Yqo5riF55CG562W55Wl77yM57uf5LiA5pS257Sn5ZCE5pyN5Yqh5LiOIEVkZ2Ug5pel5b+X6buY6K6k5L+d55WZ6YWN6aKd77yIM01Cw5cxLzPlpKnjgIFFZGdlIDJNQsOXMS8z5aSp77yJ5bm26Ieq5Yqo6L+B56e75pen6buY6K6kIiwiLSDmlrDlop7lhbHkuqsgTW9kYWxEaWFsb2cg5Y6f6K+t77yI6aG25qCP44CB5ZC46aG2IHN1YkhlYWRlcuOAgeeLrOeri+a7muWKqOS4u+S9k+OAgeW6leagj+S4jueEpueCueWuieWFqO+8ie+8jOWKoOWbuiBNb2RhbFBhbmVsL0NvbmZpcm1EaWFsb2cvRHJhd2VyUGFuZWwg5bWM5aWXIEVzY2FwZSDpgIDmoIjkuI7liJ3lp4vnhKbngrnnrZbnlaUiXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDnu5/kuIDkuJrliqHnvJbovpHkuI7or6bmg4Xmir3lsYnkuLrlsYXkuK0gTW9kYWxEaWFsb2cg5bm25L+u5aSN54Sm54K544CB5o6S54mI5LiO5Y+g5bGC5Lqk5LqSIiwiLSDkv67lpI0gRWRnZSDova7ovazml6Xlv5fkuI7ml6cgaGVscGVyIOS6jOi/m+WItuWIhuexu+ivr+WIpO+8jOiHquWKqOa4heeQhuaXp+eJiCBFZGdlL0NhZGR5IOe8k+WtmOOAgei/h+acn+WNh+e6p+WMheOAgeWOhuWPsuivgeS5puaXp+S7o+asoeOAgeWtpOeri+aXpeW/l+WPiuacquS9v+eUqCBDbGFzaCBVSSIsIi0g5L+u5aSN5Y+N5Luj56qE5bGP56ysIDQg5Liq5qCH562+6KKr5oiq5pat5LiO5rua5Yqo5ZC46aG244CBRWRnZSDlpJrliJfooajljZXlnoLnm7TplJnkvY3jgIFEb2NrZXIgU3RhY2sg56m65a2X5q615riy5p+TIHVuZGVmaW5lZOOAgeWuueWZqOe8lui+kemHjeWkjeaWh+ahiC/lj4zkuLvmjInpkq7ov53kvovlj4rlpIfku73lrZjlgqjnu7TmiqTlj4zmoIfpopjltYzlpZciXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDljYfnuqfliY3lkI7nq6/muIXnkIbkuqTkupLvvJrmlK/mjIHlronlhagv5rex5bqm5Lik5qGj5YiG57qn5LiO6YCQ6aG55Yu+6YCJ5omn6KGM44CB5YiG57G75Y2h54mH54K55Ye75LiL6ZK7IFRvcCAxMCDmlofku7bjgIHnu7TmiqTnirbmgIHmnaHjgIHpq5jmsLTkvY3ntKfmgKXmuIXnkIblkYrorabogZTliqjlj4ogRG9ja2VyIOWPr+WbnuaUtuaPkOekuiIsIi0g5LuOIDIwMjYtMTEtMzBUMTM6MDU6NTFaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCA0IOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmlrDlop7ku6PnkIboioLngrnmsaDlhajnga3lhrflkK/liqjlv6vpgJ/mgaLlpI3mnLrliLbvvIzmlK/mjIHlkK/liqjmnJ/pgIDpgb/lpI3mn6XkuI4gbmV0bGluayDot6/nlLHkuIrnur/ogZTliqjop6blj5HlgaXlurfmo4Dmn6XvvIzpgb/lhY3lpJbnvZHmmZrpgJrlkI7lgrvnrYkgMTgwIOenkuWRqOacnyIsIi0g5L+u5aSN6YeN5ZCv5pe25pys5ZywIEROUyDkvJjlhYjnuqfnq57kuonkuI7lpJbnvZHmmZrpgJroioLngrnmsaDlhrflkK/liqjmgaLlpI0iXSwibWFqb3IiOltdLCJhZGRlZCI6WyItIOaWsOWinuS7o+eQhuiKgueCueaxoOWFqOeBreWGt+WQr+WKqOW/q+mAn+aBouWkjeacuuWItu+8jOaUr+aMgeWQr+WKqOacn+mAgOmBv+WkjeafpeS4jiBuZXRsaW5rIOi3r+eUseS4iue6v+iBlOWKqOinpuWPkeWBpeW6t+ajgOafpe+8jOmBv+WFjeWklue9keaZmumAmuWQjuWCu+etiSAxODAg56eS5ZGo5pyfIl0sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN6YeN5ZCv5pe25pys5ZywIEROUyDkvJjlhYjnuqfnq57kuonkuI7lpJbnvZHmmZrpgJroioLngrnmsaDlhrflkK/liqjmgaLlpI0iXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wMVQwMDoxNjowNFog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDMg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSIsIi0g6KeE5YiZ5pGY6KaB5pyq6YeH55So5Y+v6IO96YeN5pS+5Y6G5Y+y55qE5ZCI5bm25o+Q5Lqk6K+05piO77yb6L+Z6YOo5YiG5Y+Y5YyW6ZyA6KaB57uT5ZCI5Lik5Liq5Y+R5biD54mI5pys55qE5YeA5beu5byC5qC45a+5Il19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>优化磁盘占用、默认开启自动维护并升级分级选择清理体验</p>
+    <p>新增代理节点池全灭冷启动快速恢复机制，支持启动期退避复查与 netlink 路由上线联动触发健康检查，避免外网晚通后傻等 180 秒周期</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>统一业务编辑与详情抽屉为居中 ModalDialog 并修复焦点、排版与叠层交互</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
-    <p>新增托管服务重启前安全清日志与守护进程启动清理策略，统一收紧各服务与 Edge 日志默认保留配额（3MB×1/3天、Edge 2MB×1/3天）并自动迁移旧默认</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
-    <p>新增共享 ModalDialog 原语（顶栏、吸顶 subHeader、独立滚动主体、底栏与焦点安全），加固 ModalPanel/ConfirmDialog/DrawerPanel 嵌套 Escape 退栈与初始焦点策略</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">05</span>
-    <p>修复 Edge 轮转日志与旧 helper 二进制分类误判，自动清理旧版 Edge/Caddy 缓存、过期升级包、历史证书旧代次、孤立日志及未使用 Clash UI</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">06</span>
-    <p>修复反代窄屏第 4 个标签被截断与滚动吸顶、Edge 多列表单垂直错位、Docker Stack 空字段渲染 undefined、容器编辑重复文案/双主按钮违例及备份存储维护双标题嵌套</p>
+    <p>修复重启时本地 DNS 优先级竞争与外网晚通节点池冷启动恢复</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>3</span></a>
-  <a href="#release-fixed">🐛 问题修复 <span>3</span></a>
-  <a href="#release-notes">📌 升级提醒 <span>3</span></a>
+  <a href="#release-added">🆕 新增功能 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
+  <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
 
 <section class="msm-release-section msm-release-section--added">
 
 ### 🆕 新增功能 {#release-added}
 
-- 优化磁盘占用、默认开启自动维护并升级分级选择清理体验
-- 新增托管服务重启前安全清日志与守护进程启动清理策略，统一收紧各服务与 Edge 日志默认保留配额（3MB×1/3天、Edge 2MB×1/3天）并自动迁移旧默认
-- 新增共享 ModalDialog 原语（顶栏、吸顶 subHeader、独立滚动主体、底栏与焦点安全），加固 ModalPanel/ConfirmDialog/DrawerPanel 嵌套 Escape 退栈与初始焦点策略
+- 新增代理节点池全灭冷启动快速恢复机制，支持启动期退避复查与 netlink 路由上线联动触发健康检查，避免外网晚通后傻等 180 秒周期
 
 </section>
 
@@ -81,9 +63,7 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 统一业务编辑与详情抽屉为居中 ModalDialog 并修复焦点、排版与叠层交互
-- 修复 Edge 轮转日志与旧 helper 二进制分类误判，自动清理旧版 Edge/Caddy 缓存、过期升级包、历史证书旧代次、孤立日志及未使用 Clash UI
-- 修复反代窄屏第 4 个标签被截断与滚动吸顶、Edge 多列表单垂直错位、Docker Stack 空字段渲染 undefined、容器编辑重复文案/双主按钮违例及备份存储维护双标题嵌套
+- 修复重启时本地 DNS 优先级竞争与外网晚通节点池冷启动恢复
 
 </section>
 
@@ -91,18 +71,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 升级前后端清理交互：支持安全/深度两档分级与逐项勾选执行、分类卡片点击下钻 Top 10 文件、维护状态条、高水位紧急清理告警联动及 Docker 可回收提示
-- 从 2026-11-30T13:05:51Z 之后的 1 个提交中整理（纳入当前合并分支的 4 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-01T00:16:04Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`eb1a662`](https://github.com/msm9527/msm/commit/eb1a662a4a6ded3e5267e0cd06bb1f46bdb7d03d)
-- **提交信息**：merge(release): 合并 MSM 2.9.17 至 main / Merge MSM 2.9.17 into main
+- **源提交**： [`5149f57`](https://github.com/msm9527/msm/commit/5149f575e84858b99df18c2b325e920601c4851e)
+- **提交信息**：merge(release): 合并 MSM 2.9.18 至 main / Merge MSM 2.9.18 into main
 - **提交作者**：msm
-- **提交时间**：2026-12-01 08:09:36 CST
+- **提交时间**：2026-12-01 12:00:13 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -111,6 +90,39 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.9.17 · 2026-12-01 08:09 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.17" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 优化磁盘占用、默认开启自动维护并升级分级选择清理体验
+- 统一业务编辑与详情抽屉为居中 ModalDialog 并修复焦点、排版与叠层交互
+- 新增托管服务重启前安全清日志与守护进程启动清理策略，统一收紧各服务与 Edge 日志默认保留配额（3MB×1/3天、Edge 2MB×1/3天）并自动迁移旧默认
+- 新增共享 ModalDialog 原语（顶栏、吸顶 subHeader、独立滚动主体、底栏与焦点安全），加固 ModalPanel/ConfirmDialog/DrawerPanel 嵌套 Escape 退栈与初始焦点策略
+- 修复 Edge 轮转日志与旧 helper 二进制分类误判，自动清理旧版 Edge/Caddy 缓存、过期升级包、历史证书旧代次、孤立日志及未使用 Clash UI
+- 修复反代窄屏第 4 个标签被截断与滚动吸顶、Edge 多列表单垂直错位、Docker Stack 空字段渲染 undefined、容器编辑重复文案/双主按钮违例及备份存储维护双标题嵌套
+
+**🆕 新增功能**
+
+- 优化磁盘占用、默认开启自动维护并升级分级选择清理体验
+- 新增托管服务重启前安全清日志与守护进程启动清理策略，统一收紧各服务与 Edge 日志默认保留配额（3MB×1/3天、Edge 2MB×1/3天）并自动迁移旧默认
+- 新增共享 ModalDialog 原语（顶栏、吸顶 subHeader、独立滚动主体、底栏与焦点安全），加固 ModalPanel/ConfirmDialog/DrawerPanel 嵌套 Escape 退栈与初始焦点策略
+
+**🐛 问题修复**
+
+- 统一业务编辑与详情抽屉为居中 ModalDialog 并修复焦点、排版与叠层交互
+- 修复 Edge 轮转日志与旧 helper 二进制分类误判，自动清理旧版 Edge/Caddy 缓存、过期升级包、历史证书旧代次、孤立日志及未使用 Clash UI
+- 修复反代窄屏第 4 个标签被截断与滚动吸顶、Edge 多列表单垂直错位、Docker Stack 空字段渲染 undefined、容器编辑重复文案/双主按钮违例及备份存储维护双标题嵌套
+
+**📌 升级提醒**
+
+- 升级前后端清理交互：支持安全/深度两档分级与逐项勾选执行、分类卡片点击下钻 Top 10 文件、维护状态条、高水位紧急清理告警联动及 Docker 可回收提示
+- 从 2026-11-30T13:05:51Z 之后的 1 个提交中整理（纳入当前合并分支的 4 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.9.16 · 2026-11-30 21:00 · 稳定版
 
