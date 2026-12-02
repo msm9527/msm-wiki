@@ -13,44 +13,84 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.23" data-release-date="2026-12-01 20:36:13 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.23">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.9.24" data-release-date="2026-12-02 16:44:00 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.9.24">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.23</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.9.24</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.23" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.24" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-01 20:36:13 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>13 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>6 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-02 16:44:00 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3orqLpmIXnm7Tov57mi4nlj5bjgIHnvJPlrZjlpLHmlYjjgIHng63ph43ovb3lhY3ph43lkK/lj4rkuqTkupLnirbmgIHnvLrpmbciXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN6K6i6ZiF55u06L+e5ouJ5Y+W44CB57yT5a2Y5aSx5pWI44CB54Ot6YeN6L295YWN6YeN5ZCv5Y+K5Lqk5LqS54q25oCB57y66Zm3Il0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDFUMDk6MTM6NTZaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAzIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDnu5/kuIAgQ2xhc2gg6aG25bGCIFlBTUwg5YiG5q615omr5o+P6L6555WM77yM5pSv5oyB5peg57yp6L+b5YiX6KGo44CB5q615YaF56ysIDAg5YiX5rOo6YeK5LiO6KO4ICctJyDoioLngrnpobnvvIzlubbkv53nlZnkuIvkuIDliIbmrrXliY3nva7ms6jph4oiLCItIOihpem9kOe9keWFs+WbnueoiyBJUHY2IFBEIOWJjee8gOiHquaEiOebkeWQrOOAgeS/ruWkjSBDbGFzaCDoioLngrnkuI7lpI3lkIjnrZbnlaXnu4TmtYvpgJ/lubbkvJjljJbku6PnkIblr7zlh7rlkb3ku6QgLyBBZGQgZ2F0ZXdheS1yZXR1cm4gSVB2NiBQRCBkcmlmdCBzZWxmLWhlYWxpbmcsIGZpeCBDbGFzaCBwcm92aWRlci9jb21wb3NpdGUgZ3JvdXAgZGVsYXkgdGVzdGluZywgYW5kIGltcHJvdmUgcHJveHkgZXhwb3J0IGNvbW1hbmRzIiwiLSDkuLrnirbmgIHnvJPlrZjlop7liqDku6PmrKHmoKHpqozpmLLmraLmjIfmoIfph4fmoLfmnJ/pl7TlhpnlhaXpmYjml6fnirbmgIHlv6vnhacgLyBHdWFyZCBwcm9jZXNzbWFuYWdlciBzdGF0dXMgY2FjaGUgd3JpdGVzIHdpdGggbW9ub3RvbmljIGVwb2NoIHRvIHByZXZlbnQgc3RhbGUgc25hcHNob3QgcG9pc29uaW5nIGR1cmluZyBjb25jdXJyZW50IHN0YXRlIHRyYW5zaXRpb25zIiwiLSDooaXpvZAgbWFjT1Mg5pqC5YGc5oCB6L+b56iL57uEIFNJR0NPTlQg6YGH5YiwIEVQRVJNIOaXtueahOaIkOWRmOWbnumAgOWPiuaFouWBnOatouWNlea1i+WQjOatpSIsIi0g5L+u5aSNIG1hY09TIFhOVSBrZXJuLnByb2MucGlkIOi/lOWbniBFSU8g5a+86Ie06L+b56iL5YGc5q2i5LiO6YeN5ZCv6K+v5oql5Y+K6Leo5bmz5Y+wIHZldCDlhbzlrrkgLyBNYXAgWE5VIGVtcHR5IGtlcm4ucHJvYy5waWQgRUlPIHRvIEVyclByb2Nlc3NOb3RSdW5uaW5nIG9uIG1hY09TIGFuZCBmaXggY3Jvc3MtcGxhdGZvcm0gZ28gdmV0IiwiLSDkv67lpI3ot6jns7vnu58gVFVOIOWIh+WbniBUUHJveHkg55qEIElQdjQg5oGi5aSN5LiO6YWN572u57yT5a2Y56ue5oCBIl0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbIi0g57uf5LiAIENsYXNoIOmhtuWxgiBZQU1MIOWIhuauteaJq+aPj+i+ueeVjO+8jOaUr+aMgeaXoOe8qei/m+WIl+ihqOOAgeauteWGheesrCAwIOWIl+azqOmHiuS4juijuCAnLScg6IqC54K56aG577yM5bm25L+d55WZ5LiL5LiA5YiG5q615YmN572u5rOo6YeKIl0sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDooaXpvZDnvZHlhbPlm57nqIsgSVB2NiBQRCDliY3nvIDoh6rmhIjnm5HlkKzjgIHkv67lpI0gQ2xhc2gg6IqC54K55LiO5aSN5ZCI562W55Wl57uE5rWL6YCf5bm25LyY5YyW5Luj55CG5a+85Ye65ZG95LukIC8gQWRkIGdhdGV3YXktcmV0dXJuIElQdjYgUEQgZHJpZnQgc2VsZi1oZWFsaW5nLCBmaXggQ2xhc2ggcHJvdmlkZXIvY29tcG9zaXRlIGdyb3VwIGRlbGF5IHRlc3RpbmcsIGFuZCBpbXByb3ZlIHByb3h5IGV4cG9ydCBjb21tYW5kcyIsIi0g5Li654q25oCB57yT5a2Y5aKe5Yqg5Luj5qyh5qCh6aqM6Ziy5q2i5oyH5qCH6YeH5qC35pyf6Ze05YaZ5YWl6ZmI5pen54q25oCB5b+r54WnIC8gR3VhcmQgcHJvY2Vzc21hbmFnZXIgc3RhdHVzIGNhY2hlIHdyaXRlcyB3aXRoIG1vbm90b25pYyBlcG9jaCB0byBwcmV2ZW50IHN0YWxlIHNuYXBzaG90IHBvaXNvbmluZyBkdXJpbmcgY29uY3VycmVudCBzdGF0ZSB0cmFuc2l0aW9ucyIsIi0g6KGl6b2QIG1hY09TIOaaguWBnOaAgei/m+eoi+e7hCBTSUdDT05UIOmBh+WIsCBFUEVSTSDml7bnmoTmiJDlkZjlm57pgIDlj4rmhaLlgZzmraLljZXmtYvlkIzmraUiLCItIOS/ruWkjSBtYWNPUyBYTlUga2Vybi5wcm9jLnBpZCDov5Tlm54gRUlPIOWvvOiHtOi/m+eoi+WBnOatouS4jumHjeWQr+ivr+aKpeWPiui3qOW5s+WPsCB2ZXQg5YW85a65IC8gTWFwIFhOVSBlbXB0eSBrZXJuLnByb2MucGlkIEVJTyB0byBFcnJQcm9jZXNzTm90UnVubmluZyBvbiBtYWNPUyBhbmQgZml4IGNyb3NzLXBsYXRmb3JtIGdvIHZldCIsIi0g5L+u5aSN6Leo57O757ufIFRVTiDliIflm54gVFByb3h5IOeahCBJUHY0IOaBouWkjeS4jumFjee9rue8k+WtmOernuaAgSIsIi0g6Ieq5Yqo6KGl6b2Q5a2Y6YePIG5ldHdvcmsueWFtbCDnvLrlpLHnmoQgbGlzdGVuX3BvcnQg5LiOIHRhYmxlIOm7mOiupOWAvOW5tuS/ruWkjeWKoOi9vee8k+WtmOe7lei/hyAvIEJhY2tmaWxsIG1pc3NpbmcgbGlzdGVuX3BvcnQgYW5kIHRhYmxlIGRlZmF1bHRzIGluIG5ldHdvcmsueWFtbCBhbmQgZml4IGxvYWQtY2FjaGUgbm9ybWFsaXphdGlvbiBieXBhc3MiLCItIOS/ruWkjeS7o+eQhuiKgueCueWIoOmZpOi+ueeVjOOAgVlBTUwg5YiG5q616Kej5p6Q5Y+K5YmN56uv5Yi35paw56ue5oCBIC8gSGFyZGVuIHByb3h5IGRlbGV0aW9uIFlBTUwgcGFyc2luZywgU2luZy1Cb3ggY2xlYXJpbmcsIGFuZCBmcm9udGVuZCByZWZyZXNoL3F1b3RhIGZsb3dzIiwiLSDkv67lpI3oioLngrnkuI7orqLpmIXliKDpmaTml7bnmoTlj5fnrqEgWUFNTCDop6PmnpDnvLrpmbfjgIHlgZzmraLmgIHlupTnlKjlj4rliY3nq6/lpLHotKXmgaLlpI0gLyBGaXggQ2xhc2ggbm9kZS9wcm92aWRlciBkZWxldGlvbiBtYW5hZ2VkIFlBTUwgcGFyc2luZywgc3RvcHBlZC1jb3JlIGFwcGx5IGhhbmRsaW5nLCBhbmQgZnJvbnRlbmQgZXJyb3IgcmVjb3ZlcnkiLCItIOmalOemu+e9keWFs+Wbnueoi+iHquaEiOmAgOmBv+eKtuaAgeOAgeeyvuWHhuWMuemFjSBJUHY2IFBEIOebkeWQrOe9keWNoeW5tuihpem9kOepuuaXpeW/l+mYsuaKpCAvIElzb2xhdGUgZ2F0ZXdheS1yZXR1cm4gcmVjb3ZlcnkgYmFja29mZiwgc2NvcGUgSVB2NiBQRCBhZGRyIG1vbml0b3IgdG8gdmlhX2dhdGV3YXkgaW50ZXJmYWNlLCBhbmQgZ3VhcmQgbmlsIGxvZ2dlciIsIi0g5L+u5aSNIG1hY09TIOWcqOe6v+abtOaWsOmHjeetvuinpuWPkeWQr+WKqOiHquagoemqjOWksei0peW5tuS9vyBNYWNoLU8g5b2S5LiA5YyW5YW85a65562+5ZCN5bC65a+45Y+Y5YyWIC8gUHJlc2VydmUgdmFsaWQgRGFyd2luIHNpZ25hdHVyZXMgZHVyaW5nIHNlbGYtdXBkYXRlL2xhdW5jaGQgaW5zdGFsbCBhbmQgbWFrZSBNYWNoLU8gc3RhcnR1cCBpbnRlZ3JpdHkgaW52YXJpYW50IHRvIGNvZGVzaWduIHNpemUgY2hhbmdlcyIsIi0g5L+u5aSNIG5ldHdvcmsuTWFuYWdlci5TYXZlKCkg55u05o6l57yT5a2Y5pyq6KeE6IyD5YyW6YWN572u5a+86Ie05ZCO57utIExvYWQoKSDot7Pov4foh6rmhIjpgLvovpHnmoTpmpDmgqPvvIzlubblnKggY2xvbmVOZXR3b3JrQ29uZmlnIOS4rea3seaLt+i0nSBIb3N0SVB2NiDmjIfpkogiLCItIOS/ruWkjSBzZXR1cCDmiZjnrqHnm7Tov57op6PmnpDlr7nmnKrliqDlvJXlj7fmkoflj7flj4rlhoXogZQgaGVhZGVyIOmUmueCuS/ms6jph4rnmoTlpITnkIYgLyBGaXggc2V0dXAgbWFuYWdlZC1kaXJlY3QgWUFNTCBzY2FubmVyIGZvciB1bnF1b3RlZCBhcG9zdHJvcGhlcyBhbmQgcHJlc2VydmUgaW5saW5lIGhlYWRlciBhbmNob3JzL2NvbW1lbnRzIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDFUMTI6NDU6MzdaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAxMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIiwiLSDop4TliJnmkZjopoHmnKrph4fnlKjlj6/og73ph43mlL7ljoblj7LnmoTlkIjlubbmj5DkuqTor7TmmI7vvJvov5npg6jliIblj5jljJbpnIDopoHnu5PlkIjkuKTkuKrlj5HluIPniYjmnKznmoTlh4Dlt67lvILmoLjlr7kiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复订阅直连拉取、缓存失效、热重载免重启及交互状态缺陷</p>
+    <p>统一 Clash 顶层 YAML 分段扫描边界，支持无缩进列表、段内第 0 列注释与裸 &#39;-&#39; 节点项，并保留下一分段前置注释</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
+    <p>补齐网关回程 IPv6 PD 前缀自愈监听、修复 Clash 节点与复合策略组测速并优化代理导出命令 / Add gateway-return IPv6 PD drift self-healing, fix Clash provider/composite group delay testing, and improve proxy export commands</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
+    <p>为状态缓存增加代次校验防止指标采样期间写入陈旧状态快照 / Guard processmanager status cache writes with monotonic epoch to prevent stale snapshot poisoning during concurrent state transitions</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
+    <p>补齐 macOS 暂停态进程组 SIGCONT 遇到 EPERM 时的成员回退及慢停止单测同步</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">05</span>
+    <p>修复 macOS XNU kern.proc.pid 返回 EIO 导致进程停止与重启误报及跨平台 vet 兼容 / Map XNU empty kern.proc.pid EIO to ErrProcessNotRunning on macOS and fix cross-platform go vet</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">06</span>
+    <p>修复跨系统 TUN 切回 TProxy 的 IPv4 恢复与配置缓存竞态</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
+  <a href="#release-changed">✨ 功能增强 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>12</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
+
+<section class="msm-release-section msm-release-section--changed">
+
+### ✨ 功能增强 {#release-changed}
+
+- 统一 Clash 顶层 YAML 分段扫描边界，支持无缩进列表、段内第 0 列注释与裸 '-' 节点项，并保留下一分段前置注释
+
+</section>
 
 <section class="msm-release-section msm-release-section--fixed">
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复订阅直连拉取、缓存失效、热重载免重启及交互状态缺陷
+- 补齐网关回程 IPv6 PD 前缀自愈监听、修复 Clash 节点与复合策略组测速并优化代理导出命令 / Add gateway-return IPv6 PD drift self-healing, fix Clash provider/composite group delay testing, and improve proxy export commands
+- 为状态缓存增加代次校验防止指标采样期间写入陈旧状态快照 / Guard processmanager status cache writes with monotonic epoch to prevent stale snapshot poisoning during concurrent state transitions
+- 补齐 macOS 暂停态进程组 SIGCONT 遇到 EPERM 时的成员回退及慢停止单测同步
+- 修复 macOS XNU kern.proc.pid 返回 EIO 导致进程停止与重启误报及跨平台 vet 兼容 / Map XNU empty kern.proc.pid EIO to ErrProcessNotRunning on macOS and fix cross-platform go vet
+- 修复跨系统 TUN 切回 TProxy 的 IPv4 恢复与配置缓存竞态
+- 自动补齐存量 network.yaml 缺失的 listen_port 与 table 默认值并修复加载缓存绕过 / Backfill missing listen_port and table defaults in network.yaml and fix load-cache normalization bypass
+- 修复代理节点删除边界、YAML 分段解析及前端刷新竞态 / Harden proxy deletion YAML parsing, Sing-Box clearing, and frontend refresh/quota flows
+- 修复节点与订阅删除时的受管 YAML 解析缺陷、停止态应用及前端失败恢复 / Fix Clash node/provider deletion managed YAML parsing, stopped-core apply handling, and frontend error recovery
+- 隔离网关回程自愈退避状态、精准匹配 IPv6 PD 监听网卡并补齐空日志防护 / Isolate gateway-return recovery backoff, scope IPv6 PD addr monitor to via_gateway interface, and guard nil logger
+- 修复 macOS 在线更新重签触发启动自校验失败并使 Mach-O 归一化兼容签名尺寸变化 / Preserve valid Darwin signatures during self-update/launchd install and make Mach-O startup integrity invariant to codesign size changes
+- 修复 network.Manager.Save() 直接缓存未规范化配置导致后续 Load() 跳过自愈逻辑的隐患，并在 cloneNetworkConfig 中深拷贝 HostIPv6 指针
+- 修复 setup 托管直连解析对未加引号撇号及内联 header 锚点/注释的处理 / Fix setup managed-direct YAML scanner for unquoted apostrophes and preserve inline header anchors/comments
 
 </section>
 
@@ -58,17 +98,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-01T09:13:56Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-01T12:45:37Z 之后的 1 个提交中整理（纳入当前合并分支的 12 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`78b05e7`](https://github.com/msm9527/msm/commit/78b05e708f972023ef62eddc5444e5741e07ac93)
-- **提交信息**：merge(release): 合并 dev 分支发布 2.9.23 / Merge dev for 2.9.23 release
+- **源提交**： [`1e22476`](https://github.com/msm9527/msm/commit/1e22476cd23d2f45c3d08fa7b281a93c62aea302)
+- **提交信息**：merge(release): 合并 dev 分支发布 2.9.24 / Merge dev for 2.9.24 release
 - **提交作者**：msm
-- **提交时间**：2026-12-01 20:36:13 CST
+- **提交时间**：2026-12-02 16:44:00 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -77,6 +117,25 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.9.23 · 2026-12-01 20:36 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.9.23" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复订阅直连拉取、缓存失效、热重载免重启及交互状态缺陷
+
+**🐛 问题修复**
+
+- 修复订阅直连拉取、缓存失效、热重载免重启及交互状态缺陷
+
+**📌 升级提醒**
+
+- 从 2026-12-01T09:13:56Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.9.22 · 2026-12-01 16:59 · 稳定版
 
