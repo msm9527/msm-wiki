@@ -13,49 +13,79 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.9.25" data-release-date="2026-12-02 18:28:25 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.25">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.1" data-release-date="2026-12-02 22:36:59 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.1">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.9.25</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.1</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.25" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.1" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>2 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>2 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-02 18:28:25 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>8 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>6 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-02 22:36:59 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDliKDpmaTlj4rph43lu7ogSFRUUCDorqLpmIXml7bmuIXnkIbmrovnlZnnvJPlrZjmlofku7YgLyBDbGVhbiB1cCBzdGFsZSBIVFRQIHByb3ZpZGVyIGNhY2hlIGZpbGVzIG9uIGRlbGV0ZSBhbmQgcmVjcmVhdGUiLCItIOWcqOe6v+iuoumYheWinuWKoOacrOWcsOe8k+WtmOWbnumAgOW5tuWJjee9ruWbnuWutuWNj+iuruagoemqjCJdLCJtYWpvciI6W10sImFkZGVkIjpbXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDliKDpmaTlj4rph43lu7ogSFRUUCDorqLpmIXml7bmuIXnkIbmrovnlZnnvJPlrZjmlofku7YgLyBDbGVhbiB1cCBzdGFsZSBIVFRQIHByb3ZpZGVyIGNhY2hlIGZpbGVzIG9uIGRlbGV0ZSBhbmQgcmVjcmVhdGUiLCItIOWcqOe6v+iuoumYheWinuWKoOacrOWcsOe8k+WtmOWbnumAgOW5tuWJjee9ruWbnuWutuWNj+iuruagoemqjCJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTAyVDA4OjUzOjA3WiDkuYvlkI7nmoQgMyDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMyDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlkIzmraXov4fmnJ/mtYvor5XvvIhjbG91ZGZsYXJlZCDlkK/liqjliY3muIXml6Xlv5fjgIHmoLjlv4Ppu5jorqTkv53nlZkgMiDniYjmnKzvvInlubbliqDlm7ogbWFjT1MgVW5peCBzb2NrZXQg6Lev5b6E6ZW/5bqm5LiO6auY5bm25Y+R5rWL6K+V6LaF5pe2L1NRTGl0ZSDov57mjqXmsaDphY3nva4iLCItIOenu+mZpCBtYWNPUyBDR09fRU5BQkxFRD0wIOS4i+eahCBnb3BzdXRpbCDov5vnqIvmjqLmtYvkvp3otZblubblrozlloTnvZHlhbPor4bliKsgLyBSZXBsYWNlIGdvcHN1dGlsIHByb2Nlc3MgcHJvYmVzIHdpdGggemVyby1mb3JrIHN5c3Byb2MgZm9yIENHT19FTkFCTEVEPTAgbWFjT1MgYnVpbGRzIGFuZCBpbXByb3ZlIE5BVC1QTVAgZ2F0ZXdheSBkZXRlY3Rpb24iLCItIOS/ruWkjSBtYWNPUyDnq6/lj6PmjqLmtYvlm57pgIDjgIFTVFVOIOWBnOatouernuaAgeWPiui3qOW5s+WPsOa1i+ivlemXrumimCIsIi0g5L+u5aSNIG5ldHdvcmtkaWFnbm9zdGljcyDmtYvor5Xor6/lvJXnlKggQ0dPIHNxbGl0ZSDpqbHliqjlr7zoh7QgQ0dPX0VOQUJMRUQ9MCDmtYvor5XlpLHotKXnmoTpl67popgiLCItIOS/ruWkjSBob21lYWNjZXNzIOS4jiBDbGFzaCDnq6/lj6PlvZLlsZ7mjqLmtYvlnKjpnZ4gTGludXgg5bmz5Y+w6YGH5YiwIHN5c3Byb2MuRXJyVW5zdXBwb3J0ZWQg5pe25pyq5Zue6YCAIGxzb2Yg55qE6Zeu6aKYIiwiLSDkv67lpI0gZWRnZXN0dW4uRW5naW5lLlN0b3AoKSDmnKrnrYnlvoXlnKjpgJTlvILmraXnirbmgIHlm57osIPlrozmiJDljbPov5Tlm57nmoTpl67popgiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOlsiLSDlkIzmraXov4fmnJ/mtYvor5XvvIhjbG91ZGZsYXJlZCDlkK/liqjliY3muIXml6Xlv5fjgIHmoLjlv4Ppu5jorqTkv53nlZkgMiDniYjmnKzvvInlubbliqDlm7ogbWFjT1MgVW5peCBzb2NrZXQg6Lev5b6E6ZW/5bqm5LiO6auY5bm25Y+R5rWL6K+V6LaF5pe2L1NRTGl0ZSDov57mjqXmsaDphY3nva4iXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOenu+mZpCBtYWNPUyBDR09fRU5BQkxFRD0wIOS4i+eahCBnb3BzdXRpbCDov5vnqIvmjqLmtYvkvp3otZblubblrozlloTnvZHlhbPor4bliKsgLyBSZXBsYWNlIGdvcHN1dGlsIHByb2Nlc3MgcHJvYmVzIHdpdGggemVyby1mb3JrIHN5c3Byb2MgZm9yIENHT19FTkFCTEVEPTAgbWFjT1MgYnVpbGRzIGFuZCBpbXByb3ZlIE5BVC1QTVAgZ2F0ZXdheSBkZXRlY3Rpb24iLCItIOS/ruWkjSBtYWNPUyDnq6/lj6PmjqLmtYvlm57pgIDjgIFTVFVOIOWBnOatouernuaAgeWPiui3qOW5s+WPsOa1i+ivlemXrumimCIsIi0g5L+u5aSNIG5ldHdvcmtkaWFnbm9zdGljcyDmtYvor5Xor6/lvJXnlKggQ0dPIHNxbGl0ZSDpqbHliqjlr7zoh7QgQ0dPX0VOQUJMRUQ9MCDmtYvor5XlpLHotKXnmoTpl67popgiLCItIOS/ruWkjSBob21lYWNjZXNzIOS4jiBDbGFzaCDnq6/lj6PlvZLlsZ7mjqLmtYvlnKjpnZ4gTGludXgg5bmz5Y+w6YGH5YiwIHN5c3Byb2MuRXJyVW5zdXBwb3J0ZWQg5pe25pyq5Zue6YCAIGxzb2Yg55qE6Zeu6aKYIiwiLSDkv67lpI0gZWRnZXN0dW4uRW5naW5lLlN0b3AoKSDmnKrnrYnlvoXlnKjpgJTlvILmraXnirbmgIHlm57osIPlrozmiJDljbPov5Tlm57nmoTpl67popgiLCItIOS/ruWkjeWkh+S7vemDqOWIhuaBouWkjeacquWQkSBzeW5jUmVzdG9yZWRQcm94eUZpbGVzIOmAj+S8oCBob3N0LkdPT1Mg55qE6Zeu6aKY77yM5bm26KGl6b2QIG1hY09TIOaBouWkjeWNlea1iyIsIi0g5L+u5aSNIFNpbmctQm94IOaXp+eJiOacrOS/neeVmeaJq+aPj+WcqCBtYWNPUyDlubblj5HpgIDlh7rov5vnqIvml7bmvI/lpITnkIYgRUlPL0VOT01FTS9wcm9jX3BpZHBhdGg9MCDlr7zoh7Tot7Pov4fmuIXnkIbnmoTpl67popgiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wMlQxMDo0NTo0MFog5LmL5ZCO55qEIDQg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDQg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>删除及重建 HTTP 订阅时清理残留缓存文件 / Clean up stale HTTP provider cache files on delete and recreate</p>
+    <p>同步过期测试（cloudflared 启动前清日志、核心默认保留 2 版本）并加固 macOS Unix socket 路径长度与高并发测试超时/SQLite 连接池配置</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>在线订阅增加本地缓存回退并前置回家协议校验</p>
+    <p>移除 macOS CGO_ENABLED=0 下的 gopsutil 进程探测依赖并完善网关识别 / Replace gopsutil process probes with zero-fork sysproc for CGO_ENABLED=0 macOS builds and improve NAT-PMP gateway detection</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
+    <p>修复 macOS 端口探测回退、STUN 停止竞态及跨平台测试问题</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
+    <p>修复 networkdiagnostics 测试误引用 CGO sqlite 驱动导致 CGO_ENABLED=0 测试失败的问题</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">05</span>
+    <p>修复 homeaccess 与 Clash 端口归属探测在非 Linux 平台遇到 sysproc.ErrUnsupported 时未回退 lsof 的问题</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">06</span>
+    <p>修复 edgestun.Engine.Stop() 未等待在途异步状态回调完成即返回的问题</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>2</span></a>
+  <a href="#release-changed">✨ 功能增强 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>7</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
+
+<section class="msm-release-section msm-release-section--changed">
+
+### ✨ 功能增强 {#release-changed}
+
+- 同步过期测试（cloudflared 启动前清日志、核心默认保留 2 版本）并加固 macOS Unix socket 路径长度与高并发测试超时/SQLite 连接池配置
+
+</section>
 
 <section class="msm-release-section msm-release-section--fixed">
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 删除及重建 HTTP 订阅时清理残留缓存文件 / Clean up stale HTTP provider cache files on delete and recreate
-- 在线订阅增加本地缓存回退并前置回家协议校验
+- 移除 macOS CGO_ENABLED=0 下的 gopsutil 进程探测依赖并完善网关识别 / Replace gopsutil process probes with zero-fork sysproc for CGO_ENABLED=0 macOS builds and improve NAT-PMP gateway detection
+- 修复 macOS 端口探测回退、STUN 停止竞态及跨平台测试问题
+- 修复 networkdiagnostics 测试误引用 CGO sqlite 驱动导致 CGO_ENABLED=0 测试失败的问题
+- 修复 homeaccess 与 Clash 端口归属探测在非 Linux 平台遇到 sysproc.ErrUnsupported 时未回退 lsof 的问题
+- 修复 edgestun.Engine.Stop() 未等待在途异步状态回调完成即返回的问题
+- 修复备份部分恢复未向 syncRestoredProxyFiles 透传 host.GOOS 的问题，并补齐 macOS 恢复单测
+- 修复 Sing-Box 旧版本保留扫描在 macOS 并发退出进程时漏处理 EIO/ENOMEM/proc_pidpath=0 导致跳过清理的问题
 
 </section>
 
@@ -63,16 +93,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-02T08:53:07Z 之后的 3 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-02T10:45:40Z 之后的 4 个提交中整理（纳入当前合并分支的 4 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`f6bb9c0`](https://github.com/msm9527/msm/commit/f6bb9c078fe1fcb317cec9f65f8f3c5fd24f8ad8)
-- **提交信息**：fix(Clash): 删除及重建 HTTP 订阅时清理残留缓存文件 / Clean up stale HTTP provider cache files on delete and recreate
+- **源提交**： [`d53f877`](https://github.com/msm9527/msm/commit/d53f8770d818f3c7140617c6fe86e40640b5fbcb)
+- **提交信息**：chore(release): 升级版本至 2.10.1 并同步 API 文档 / Bump version to 2.10.1 and sync OpenAPI docs
 - **提交作者**：msm
-- **提交时间**：2026-12-02 18:28:25 CST
+- **提交时间**：2026-12-02 22:36:59 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -81,6 +111,26 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.9.25 · 2026-12-02 18:28 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.9.25" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 删除及重建 HTTP 订阅时清理残留缓存文件 / Clean up stale HTTP provider cache files on delete and recreate
+- 在线订阅增加本地缓存回退并前置回家协议校验
+
+**🐛 问题修复**
+
+- 删除及重建 HTTP 订阅时清理残留缓存文件 / Clean up stale HTTP provider cache files on delete and recreate
+- 在线订阅增加本地缓存回退并前置回家协议校验
+
+**📌 升级提醒**
+
+- 从 2026-12-02T08:53:07Z 之后的 3 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.9.24 · 2026-12-02 16:43 · Beta 版
 
