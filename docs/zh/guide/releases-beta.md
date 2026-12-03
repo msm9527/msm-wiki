@@ -13,29 +13,29 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.5" data-release-date="2026-12-03 22:58:00 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.5">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.6" data-release-date="2026-12-03 23:18:36 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.6">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.5</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.6</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.5" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.6" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-03 22:58:00 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-03 23:18:36 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3ot6jkuLvmnLrmoLjlv4PkuI3kuIDoh7TmgaLlpI3lubbmlrDlop7liJ3lp4vljJbpmLbmrrXkuIrkvKDmgaLlpI3kuI4gUHJvIOiHqumAguW6lOmZjee6pyAvIEZpeCBjcm9zcy1ob3N0IGNvcmUtbWlzbWF0Y2ggYmFja3VwIHJlc3RvcmUgYW5kIGFkZCBTZXR1cCBiYWNrdXAgdXBsb2FkL3Jlc3RvcmUgd2l0aCBQcm8tYXdhcmUgYWRhcHRhdGlvbiJdLCJtYWpvciI6W10sImFkZGVkIjpbXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDkv67lpI3ot6jkuLvmnLrmoLjlv4PkuI3kuIDoh7TmgaLlpI3lubbmlrDlop7liJ3lp4vljJbpmLbmrrXkuIrkvKDmgaLlpI3kuI4gUHJvIOiHqumAguW6lOmZjee6pyAvIEZpeCBjcm9zcy1ob3N0IGNvcmUtbWlzbWF0Y2ggYmFja3VwIHJlc3RvcmUgYW5kIGFkZCBTZXR1cCBiYWNrdXAgdXBsb2FkL3Jlc3RvcmUgd2l0aCBQcm8tYXdhcmUgYWRhcHRhdGlvbiJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTAzVDA2OjQzOjM4WiDkuYvlkI7nmoQgMiDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3ku6PnkIbnu4Tpl6rnlLXmtYvpgJ/ml6Dlk43lupTjgIFTbWFydCDnu4TlhoXlpJblu7bov5/kuI3lkIzmraXkuI7nm7Tov57or6/miqXotoXml7bpl67popgiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN5Luj55CG57uE6Zeq55S15rWL6YCf5peg5ZON5bqU44CBU21hcnQg57uE5YaF5aSW5bu26L+f5LiN5ZCM5q2l5LiO55u06L+e6K+v5oql6LaF5pe26Zeu6aKYIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDNUMTU6MTA6MjBaIOS5i+WQjueahCAyIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAyIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复跨主机核心不一致恢复并新增初始化阶段上传恢复与 Pro 自适应降级 / Fix cross-host core-mismatch backup restore and add Setup backup upload/restore with Pro-aware adaptation</p>
+    <p>修复代理组闪电测速无响应、Smart 组内外延迟不同步与直连误报超时问题</p>
   </li>
 </ol>
 
@@ -50,7 +50,7 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复跨主机核心不一致恢复并新增初始化阶段上传恢复与 Pro 自适应降级 / Fix cross-host core-mismatch backup restore and add Setup backup upload/restore with Pro-aware adaptation
+- 修复代理组闪电测速无响应、Smart 组内外延迟不同步与直连误报超时问题
 
 </section>
 
@@ -58,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-03T06:43:38Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-03T15:10:20Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`a545419`](https://github.com/msm9527/msm/commit/a545419e463025430931b999036742ed08de68e1)
-- **提交信息**：chore(release): 升级版本至 2.10.5 并同步 API 文档 / Bump version to 2.10.5 and sync OpenAPI docs
+- **源提交**： [`f998da1`](https://github.com/msm9527/msm/commit/f998da170ec018a5ea6300309a5c59e8a197a098)
+- **提交信息**：chore(release): 升级版本至 2.10.6 并同步 API 文档 / Bump version to 2.10.6 and sync OpenAPI docs
 - **提交作者**：msm
-- **提交时间**：2026-12-03 22:58:00 CST
+- **提交时间**：2026-12-03 23:18:36 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +76,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.10.5 · 2026-12-03 22:58 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.5" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复跨主机核心不一致恢复并新增初始化阶段上传恢复与 Pro 自适应降级 / Fix cross-host core-mismatch backup restore and add Setup backup upload/restore with Pro-aware adaptation
+
+**🐛 问题修复**
+
+- 修复跨主机核心不一致恢复并新增初始化阶段上传恢复与 Pro 自适应降级 / Fix cross-host core-mismatch backup restore and add Setup backup upload/restore with Pro-aware adaptation
+
+**📌 升级提醒**
+
+- 从 2026-12-03T06:43:38Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.10.4 · 2026-12-03 14:36 · Beta 版
 
