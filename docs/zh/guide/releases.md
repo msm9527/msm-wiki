@@ -231,7 +231,7 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 **✨ 功能增强**
 
 - 同步最新路由 OpenAPI 文档（896 条路由） / Sync OpenAPI docs with latest routes (896 routes)
-- 移除 syncMihomoConfigToSetup 与 planMihomoConfigNetwork 对 ipv6 && dns.ipv6 的逻辑与折叠，以顶层 ipv6 为代理核心 IPv6 权威值，仅在缺省时回退读取 dns.ipv6
+- 移除 Clash 配置同步与网络规划中对 ipv6 && dns.ipv6 的逻辑与折叠，以顶层 ipv6 为代理核心 IPv6 权威值，仅在缺省时回退读取 dns.ipv6
 
 **🐛 问题修复**
 
