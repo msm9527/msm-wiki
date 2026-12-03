@@ -13,44 +13,44 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.4" data-release-date="2026-12-03 14:36:15 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.4">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.5" data-release-date="2026-12-03 22:58:00 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.5">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.4</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.5</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.4" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.5" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-03 14:36:15 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-03 22:58:00 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmlK/mjIEgT3BlbldydCDljp/nlJ8gQVBLL0lQSyDova/ku7bljIXlnKjnur/mm7TmlrDlj4rphY3lpZcgTHVDSSDlkIzmraXljYfnuqcgLyBTdXBwb3J0IG5hdGl2ZSBPcGVuV3J0IEFQSy9JUEsgb25saW5lIHNlbGYtdXBkYXRlIHdpdGggY29tcGFuaW9uIEx1Q0kgc3luYyAobXNtOTUyNy9tc20td2lraSMxMDIpIl0sIm1ham9yIjpbXSwiYWRkZWQiOlsiLSDmlK/mjIEgT3BlbldydCDljp/nlJ8gQVBLL0lQSyDova/ku7bljIXlnKjnur/mm7TmlrDlj4rphY3lpZcgTHVDSSDlkIzmraXljYfnuqcgLyBTdXBwb3J0IG5hdGl2ZSBPcGVuV3J0IEFQSy9JUEsgb25saW5lIHNlbGYtdXBkYXRlIHdpdGggY29tcGFuaW9uIEx1Q0kgc3luYyAobXNtOTUyNy9tc20td2lraSMxMDIpIl0sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wM1QwMzoxMjoxNlog5LmL5ZCO55qEIDIg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDIg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3ot6jkuLvmnLrmoLjlv4PkuI3kuIDoh7TmgaLlpI3lubbmlrDlop7liJ3lp4vljJbpmLbmrrXkuIrkvKDmgaLlpI3kuI4gUHJvIOiHqumAguW6lOmZjee6pyAvIEZpeCBjcm9zcy1ob3N0IGNvcmUtbWlzbWF0Y2ggYmFja3VwIHJlc3RvcmUgYW5kIGFkZCBTZXR1cCBiYWNrdXAgdXBsb2FkL3Jlc3RvcmUgd2l0aCBQcm8tYXdhcmUgYWRhcHRhdGlvbiJdLCJtYWpvciI6W10sImFkZGVkIjpbXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDkv67lpI3ot6jkuLvmnLrmoLjlv4PkuI3kuIDoh7TmgaLlpI3lubbmlrDlop7liJ3lp4vljJbpmLbmrrXkuIrkvKDmgaLlpI3kuI4gUHJvIOiHqumAguW6lOmZjee6pyAvIEZpeCBjcm9zcy1ob3N0IGNvcmUtbWlzbWF0Y2ggYmFja3VwIHJlc3RvcmUgYW5kIGFkZCBTZXR1cCBiYWNrdXAgdXBsb2FkL3Jlc3RvcmUgd2l0aCBQcm8tYXdhcmUgYWRhcHRhdGlvbiJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTAzVDA2OjQzOjM4WiDkuYvlkI7nmoQgMiDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>支持 OpenWrt 原生 APK/IPK 软件包在线更新及配套 LuCI 同步升级 / Support native OpenWrt APK/IPK online self-update with companion LuCI sync (msm9527/msm-wiki#102)</p>
+    <p>修复跨主机核心不一致恢复并新增初始化阶段上传恢复与 Pro 自适应降级 / Fix cross-host core-mismatch backup restore and add Setup backup upload/restore with Pro-aware adaptation</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--added">
+<section class="msm-release-section msm-release-section--fixed">
 
-### 🆕 新增功能 {#release-added}
+### 🐛 问题修复 {#release-fixed}
 
-- 支持 OpenWrt 原生 APK/IPK 软件包在线更新及配套 LuCI 同步升级 / Support native OpenWrt APK/IPK online self-update with companion LuCI sync (msm9527/msm-wiki#102)
+- 修复跨主机核心不一致恢复并新增初始化阶段上传恢复与 Pro 自适应降级 / Fix cross-host core-mismatch backup restore and add Setup backup upload/restore with Pro-aware adaptation
 
 </section>
 
@@ -58,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-03T03:12:16Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-03T06:43:38Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`9f1a76f`](https://github.com/msm9527/msm/commit/9f1a76f780412090f93fa961b411ea6063248e6c)
-- **提交信息**：chore(release): 升级版本至 2.10.4 并同步 API 文档 / Bump version to 2.10.4 and sync OpenAPI docs
+- **源提交**： [`a545419`](https://github.com/msm9527/msm/commit/a545419e463025430931b999036742ed08de68e1)
+- **提交信息**：chore(release): 升级版本至 2.10.5 并同步 API 文档 / Bump version to 2.10.5 and sync OpenAPI docs
 - **提交作者**：msm
-- **提交时间**：2026-12-03 14:36:15 CST
+- **提交时间**：2026-12-03 22:58:00 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +76,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.10.4 · 2026-12-03 14:36 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.4" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 支持 OpenWrt 原生 APK/IPK 软件包在线更新及配套 LuCI 同步升级 / Support native OpenWrt APK/IPK online self-update with companion LuCI sync (msm9527/msm-wiki#102)
+
+**🆕 新增功能**
+
+- 支持 OpenWrt 原生 APK/IPK 软件包在线更新及配套 LuCI 同步升级 / Support native OpenWrt APK/IPK online self-update with companion LuCI sync (msm9527/msm-wiki#102)
+
+**📌 升级提醒**
+
+- 从 2026-12-03T03:12:16Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.10.3 · 2026-12-03 10:59 · Beta 版
 
