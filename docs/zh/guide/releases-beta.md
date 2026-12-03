@@ -13,29 +13,29 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.2" data-release-date="2026-12-03 08:19:50 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.2">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.3" data-release-date="2026-12-03 10:59:38 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.3">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.2</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.3</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.2" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.3" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-03 08:19:50 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-03 10:59:38 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3ku6PnkIbnq6/lj6Pln5/lkI3or7fmsYLot7Pov4cgQ2hpbmFJUCDnm7Tov57nmoTpl67popjlubbkv53nlZnpgI/mmI7ku6PnkIbpm7bpop3lpJbop6PmnpAiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN5Luj55CG56uv5Y+j5Z+f5ZCN6K+35rGC6Lez6L+HIENoaW5hSVAg55u06L+e55qE6Zeu6aKY5bm25L+d55WZ6YCP5piO5Luj55CG6Zu26aKd5aSW6Kej5p6QIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDJUMTU6Mjc6MThaIOS5i+WQjueahCAzIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAzIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmjIHkuYXljJbku6rooajnm5jplJnor6/mqKrluYXlhbPpl63nirbmgIHlubbooaXpvZDku7vliqHlkIzmraXkuI7nm7Tovr7lhaXlj6MgLyBQZXJzaXN0IGRhc2hib2FyZCBoZWFsdGggYmFubmVyIGRpc21pc3NhbHMgYW5kIHN5bmMgdGFzayByZWZyZXNoL25hdmlnYXRpb24iXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5oyB5LmF5YyW5Luq6KGo55uY6ZSZ6K+v5qiq5bmF5YWz6Zet54q25oCB5bm26KGl6b2Q5Lu75Yqh5ZCM5q2l5LiO55u06L6+5YWl5Y+jIC8gUGVyc2lzdCBkYXNoYm9hcmQgaGVhbHRoIGJhbm5lciBkaXNtaXNzYWxzIGFuZCBzeW5jIHRhc2sgcmVmcmVzaC9uYXZpZ2F0aW9uIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDNUMDA6Mjk6MzJaIOS5i+WQjueahCAyIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAyIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复代理端口域名请求跳过 ChinaIP 直连的问题并保留透明代理零额外解析</p>
+    <p>持久化仪表盘错误横幅关闭状态并补齐任务同步与直达入口 / Persist dashboard health banner dismissals and sync task refresh/navigation</p>
   </li>
 </ol>
 
@@ -50,7 +50,7 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复代理端口域名请求跳过 ChinaIP 直连的问题并保留透明代理零额外解析
+- 持久化仪表盘错误横幅关闭状态并补齐任务同步与直达入口 / Persist dashboard health banner dismissals and sync task refresh/navigation
 
 </section>
 
@@ -58,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-02T15:27:18Z 之后的 3 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-03T00:29:32Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`fb4a30c`](https://github.com/msm9527/msm/commit/fb4a30ca4bb6df50701101c506aceace7cb94c6d)
-- **提交信息**：chore(release): 升级版本至 2.10.2 并同步 API 文档 / Bump version to 2.10.2 and sync OpenAPI docs
+- **源提交**： [`08e42de`](https://github.com/msm9527/msm/commit/08e42def1828590999c4d139b4f8ecb3b0244710)
+- **提交信息**：chore(release): 升级版本至 2.10.3 并同步 API 文档 / Bump version to 2.10.3 and sync OpenAPI docs
 - **提交作者**：msm
-- **提交时间**：2026-12-03 08:19:50 CST
+- **提交时间**：2026-12-03 10:59:38 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +76,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.10.2 · 2026-12-03 08:19 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.2" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复代理端口域名请求跳过 ChinaIP 直连的问题并保留透明代理零额外解析
+
+**🐛 问题修复**
+
+- 修复代理端口域名请求跳过 ChinaIP 直连的问题并保留透明代理零额外解析
+
+**📌 升级提醒**
+
+- 从 2026-12-02T15:27:18Z 之后的 3 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.10.1 · 2026-12-02 22:36 · Beta 版
 
