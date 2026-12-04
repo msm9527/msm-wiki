@@ -266,3 +266,54 @@ test('logs discard only the byte-window fragment and preserve complete UTF-8 rec
   fs.writeFileSync(log, 'older\n' + exact);
   assert.deepEqual(f.run('logs').lines, exact.split('\n'));
 });
+
+test('rpcd works without an external timeout binary (stock OpenWrt 24.10 fallback)', t => {
+  const f = fixture(t);
+  // Build a stripped bin directory containing standard tools except `timeout`.
+  const noTimeoutBin = path.join(f.dir, 'no-timeout-bin');
+  fs.mkdirSync(noTimeoutBin, { recursive: true });
+  for (const name of fs.readdirSync(path.join(f.dir, 'commands'))) {
+    if (name === 'timeout') continue;
+    fs.copyFileSync(path.join(f.dir, 'commands', name), path.join(noTimeoutBin, name));
+    fs.chmodSync(path.join(noTimeoutBin, name), 0o755);
+  }
+  const hostBinDirs = (process.env.PATH || '/usr/bin:/bin').split(':').filter(Boolean);
+  for (const tool of ['sh', 'env', 'node', 'awk', 'sed', 'tr', 'head', 'tail', 'grep', 'sleep', 'kill', 'cat', 'rm', 'basename', 'dirname']) {
+    if (fs.existsSync(path.join(noTimeoutBin, tool))) continue;
+    for (const dir of hostBinDirs) {
+      const candidate = path.join(dir, tool);
+      if (fs.existsSync(candidate)) {
+        fs.symlinkSync(candidate, path.join(noTimeoutBin, tool));
+        break;
+      }
+    }
+  }
+  const helperPath = path.join(f.dir, 'helper');
+  const patched = fs.readFileSync(helperPath, 'utf8').replace(/^PATH=.*$/m, 'PATH=' + quote(noTimeoutBin));
+  fs.writeFileSync(helperPath, patched, { mode: 0o755 });
+
+  // status & action must succeed even with no `timeout` executable on PATH.
+  const status = f.run('status');
+  assert.equal(status.running, true);
+  assert.equal(status.pid, 123);
+  assert.deepEqual(f.run('action', { action: 'restart' }), { ok: true });
+
+  // logs must succeed without `timeout`.
+  fs.writeFileSync(path.join(f.configDir, 'logs/msm.log'), 'line-a\nline-b\n');
+  assert.deepEqual(f.run('logs', { lines: 2 }), { lines: ['line-a', 'line-b'], source: 'msm.log' });
+
+  // Verify the pure-shell fallback kills a hanging command within the bounded window.
+  fs.writeFileSync(
+    f.init,
+    '#!/bin/sh\nsleep 30\n',
+    { mode: 0o755 }
+  );
+  const fastTimeoutHelper = fs.readFileSync(helperPath, 'utf8').replace('run_with_timeout 8 "$MSM_INIT"', 'run_with_timeout 1 "$MSM_INIT"');
+  fs.writeFileSync(helperPath, fastTimeoutHelper, { mode: 0o755 });
+  const startedAt = Date.now();
+  const timedOut = f.run('action', { action: 'restart' });
+  const elapsedMs = Date.now() - startedAt;
+  assert.equal(timedOut.ok, false);
+  assert.equal(timedOut.error_code, 'action_timeout');
+  assert.ok(elapsedMs < 8000, `expected bounded fallback timeout, got ${elapsedMs}ms`);
+});

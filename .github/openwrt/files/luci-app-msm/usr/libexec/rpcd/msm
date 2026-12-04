@@ -17,6 +17,32 @@ APK_DATABASE=/lib/apk/db/installed
 OPKG_DATABASE=/usr/lib/opkg/status
 RUNTIME_LOG_DIR=/tmp/msm/logs
 
+run_with_timeout() {
+	local secs="$1" cmd_pid watcher_pid rc
+	shift
+	if command -v timeout >/dev/null 2>&1; then
+		timeout "$secs" "$@"
+		return $?
+	fi
+	"$@" &
+	cmd_pid=$!
+	(
+		sleep "$secs" &
+		spid=$!
+		trap 'kill "$spid" 2>/dev/null || true; exit 0' TERM INT
+		wait "$spid" 2>/dev/null || exit 0
+		kill -TERM "$cmd_pid" 2>/dev/null || true
+		sleep 1
+		kill -KILL "$cmd_pid" 2>/dev/null || true
+	) </dev/null >/dev/null 2>&1 &
+	watcher_pid=$!
+	wait "$cmd_pid" 2>/dev/null
+	rc=$?
+	kill "$watcher_pid" 2>/dev/null || true
+	wait "$watcher_pid" 2>/dev/null || true
+	return "$rc"
+}
+
 reply_error() {
 	json_init
 	if [ "$method" = logs ]; then
@@ -72,7 +98,7 @@ status() {
 	[ -x "$MSM_BINARY" ] && [ -x "$MSM_INIT" ] && installed=1
 	version="$(package_version)"
 	version="$(printf '%s' "$version" | head -c 128)"
-	services="$(timeout 2 ubus call service list '{"name":"msm"}' 2>/dev/null)" || {
+	services="$(run_with_timeout 2 ubus call service list '{"name":"msm"}' 2>/dev/null)" || {
 		# An unavailable procd query does not mean that MSM has stopped.
 		reply_error status_unavailable 'The MSM service status could not be queried.'; return
 	}
@@ -101,7 +127,7 @@ status() {
 	if [ "$config_valid" = 1 ]; then
 		storage_dir="$config_dir"
 		while [ ! -d "$storage_dir" ] && [ "$storage_dir" != / ]; do storage_dir="$(dirname "$storage_dir")"; done
-		storage="$(timeout 2 df -Pk "$storage_dir" 2>/dev/null | awk 'NR == 2 { printf "%.0f %.0f", $2 * 1024, $4 * 1024 }')"
+		storage="$(run_with_timeout 2 df -Pk "$storage_dir" 2>/dev/null | awk 'NR == 2 { printf "%.0f %.0f", $2 * 1024, $4 * 1024 }')"
 		total="${storage%% *}"
 		available="${storage#* }"
 	fi
@@ -137,7 +163,7 @@ action() {
 	esac
 	if [ ! -x "$MSM_INIT" ]; then reply_error not_installed 'The MSM service is not installed.'; return; fi
 	# Do not run uci commit/apply, reload_config, or commands for other services.
-	timeout 8 "$MSM_INIT" "$requested_action" >/dev/null 2>&1
+	run_with_timeout 8 "$MSM_INIT" "$requested_action" >/dev/null 2>&1
 	result=$?
 	case "$result" in
 		0) json_init; json_add_boolean ok 1; json_dump ;;
@@ -162,7 +188,7 @@ logs() {
 	esac
 	# One look-behind byte detects a cut first line. The sentinel preserves
 	# trailing newlines so the byte count stays exact, even at the 32 KiB limit.
-	text="$(timeout 2 tail -c 32769 "$resolved" 2>/dev/null && printf '.')" || {
+	text="$(run_with_timeout 2 tail -c 32769 "$resolved" 2>/dev/null && printf '.')" || {
 		reply_error log_read_failed 'The MSM runtime log could not be read in time.'; return
 	}
 	text="${text%.}"
