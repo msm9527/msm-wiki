@@ -13,36 +13,56 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.6" data-release-date="2026-12-03 23:18:36 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.6">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.7" data-release-date="2026-12-05 01:51:50 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.7">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.6</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.7</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.6" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.7" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-03 23:18:36 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>14 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>6 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-05 01:51:50 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3ku6PnkIbnu4Tpl6rnlLXmtYvpgJ/ml6Dlk43lupTjgIFTbWFydCDnu4TlhoXlpJblu7bov5/kuI3lkIzmraXkuI7nm7Tov57or6/miqXotoXml7bpl67popgiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN5Luj55CG57uE6Zeq55S15rWL6YCf5peg5ZON5bqU44CBU21hcnQg57uE5YaF5aSW5bu26L+f5LiN5ZCM5q2l5LiO55u06L+e6K+v5oql6LaF5pe26Zeu6aKYIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDNUMTU6MTA6MjBaIOS5i+WQjueahCAyIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAyIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI0gT3BlbldydCDljp/nlJ/ljIXmm7TmlrDjgIFFZGdlIOatu+mUgeS4jui/nuaOpei/vei4quOAgeaOiOadg+WQr+WKqOiHquaEiOernuaAgeWPiuetlueVpeWQjOatpemXrumimCAvIEZpeCBPcGVuV3J0IG5hdGl2ZSBwYWNrYWdlIHNlbGYtdXBkYXRlLCBFZGdlIHNjaGVkdWxlciBkZWFkbG9jayBhbmQgbXVsdGktcmVsb2FkIGNvbm4gdHJhY2tpbmcsIGxpY2Vuc2Ugc3RhcnR1cC9iYWNrdXAgcmFjZXMsIGFuZCBETlMvcHJveHkgcG9saWN5IHN5bmMiLCItIOS/ruWkjeWIneWni+WMluWkh+S7veWuieWFqOOAgU9wZW5XcnQg6YWN5aWX6YeN6K+V44CBREROUyDop6blj5Hnq57mgIHjgIHlj43lkJHlkIzmraXliIbnsbvlj4rmtYvor5Xnq57kuonpl67popggLyBIYXJkZW4gc2V0dXAgYmFja3VwIHByZWZsaWdodC9pbXBvcnQsIHByZXNlcnZlIE9wZW5XcnQgY29tcGFuaW9uIG1ldGFkYXRhLCBmaXggREROUyBUcmlnZ2VyTm93IHJhY2UsIGFsaWduIHJldmVyc2UgcG9saWN5IHN5bmMsIGFuZCBmaXggbWFjT1MgdGVzdCAmIHJhY2UgZmFpbHVyZXMiLCItIOihpeWFheWKoOWbuiBETlMg5Z+f5ZCN5ZCM5q2l6KeE5YiZ6aG65bqP44CBQ2xhc2gg6KeE5YiZ5qCh6aqM54q25oCB56CB5LiOIFlBTUwg54m55q6K5a2X56ym6L2s5LmJIC8gSGFyZGVuIEROUyBkb21haW4gc3luYyBydWxlIHByZWNlZGVuY2UgYmVmb3JlIENoaW5hSVAsIENsYXNoIHJ1bGUgdmFsaWRhdGlvbiA0MDAgZXJyb3IgZXh0cmFjdGlvbiwgYW5kIFlBTUwgc2NhbGFyIHF1b3RpbmcgKG1zbTk1MjcvbXNtLXdpa2kjMTA1KSIsIi0g5Y2H57qn5LiO5qC45b+D6L+B56e75pe25L+d55WZIENsYXNoIOW3suaYvuW8j+iuvue9rueahCBkbnMuaXB2NiDlvIDlhbMgLyBQcmVzZXJ2ZSBleHBsaWNpdCBDbGFzaCBkbnMuaXB2NiBhY3Jvc3MgdmVyc2lvbiB1cGdyYWRlcywgY29yZSBtaWdyYXRpb25zLCBhbmQgY29yZSByZXBsYXlzIChtc205NTI3L21zbS13aWtpIzEwNikiLCItIOWKqOaAgeino+aekOS7o+eQhuetlueVpee7hOS7peS/ruWkjSBETlMg5Luj55CG5Z+f5ZCN5ZCM5q2l5YiwIENsYXNoL1NpbmctQm94IOWksei0peW5tuS/ruWkjeWkmuihjOezu+e7n+aXpeW/l+aIquaWrSAvIFJlc29sdmUgcmVhbCBwcm94eSBzZWxlY3RvciBncm91cCBmb3IgRE5TIHByb3h5IGRvbWFpbiBzeW5jIHRvIENsYXNoL1NpbmctQm94IGFuZCBwcmVzZXJ2ZSBtdWx0aWxpbmUgc3RydWN0dXJlZCBNU00gbG9ncyAobXNtOTUyNy9tc20td2lraSMxMDUpIiwiLSDkv67lpI3mjojmnYPmnZDmlpnmlq3nlLXoh6rmhIjjgIHlkK/liqjmnJ/nq57mgIHjgIFTbWFydCDlhrflkK/liqjpooTng63kuI7pnZ4gVFVOIOWuueWZqOivr+aKpSJdLCJtYWpvciI6W10sImFkZGVkIjpbXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDkv67lpI0gT3BlbldydCDljp/nlJ/ljIXmm7TmlrDjgIFFZGdlIOatu+mUgeS4jui/nuaOpei/vei4quOAgeaOiOadg+WQr+WKqOiHquaEiOernuaAgeWPiuetlueVpeWQjOatpemXrumimCAvIEZpeCBPcGVuV3J0IG5hdGl2ZSBwYWNrYWdlIHNlbGYtdXBkYXRlLCBFZGdlIHNjaGVkdWxlciBkZWFkbG9jayBhbmQgbXVsdGktcmVsb2FkIGNvbm4gdHJhY2tpbmcsIGxpY2Vuc2Ugc3RhcnR1cC9iYWNrdXAgcmFjZXMsIGFuZCBETlMvcHJveHkgcG9saWN5IHN5bmMiLCItIOS/ruWkjeWIneWni+WMluWkh+S7veWuieWFqOOAgU9wZW5XcnQg6YWN5aWX6YeN6K+V44CBREROUyDop6blj5Hnq57mgIHjgIHlj43lkJHlkIzmraXliIbnsbvlj4rmtYvor5Xnq57kuonpl67popggLyBIYXJkZW4gc2V0dXAgYmFja3VwIHByZWZsaWdodC9pbXBvcnQsIHByZXNlcnZlIE9wZW5XcnQgY29tcGFuaW9uIG1ldGFkYXRhLCBmaXggREROUyBUcmlnZ2VyTm93IHJhY2UsIGFsaWduIHJldmVyc2UgcG9saWN5IHN5bmMsIGFuZCBmaXggbWFjT1MgdGVzdCAmIHJhY2UgZmFpbHVyZXMiLCItIOihpeWFheWKoOWbuiBETlMg5Z+f5ZCN5ZCM5q2l6KeE5YiZ6aG65bqP44CBQ2xhc2gg6KeE5YiZ5qCh6aqM54q25oCB56CB5LiOIFlBTUwg54m55q6K5a2X56ym6L2s5LmJIC8gSGFyZGVuIEROUyBkb21haW4gc3luYyBydWxlIHByZWNlZGVuY2UgYmVmb3JlIENoaW5hSVAsIENsYXNoIHJ1bGUgdmFsaWRhdGlvbiA0MDAgZXJyb3IgZXh0cmFjdGlvbiwgYW5kIFlBTUwgc2NhbGFyIHF1b3RpbmcgKG1zbTk1MjcvbXNtLXdpa2kjMTA1KSIsIi0g5Y2H57qn5LiO5qC45b+D6L+B56e75pe25L+d55WZIENsYXNoIOW3suaYvuW8j+iuvue9rueahCBkbnMuaXB2NiDlvIDlhbMgLyBQcmVzZXJ2ZSBleHBsaWNpdCBDbGFzaCBkbnMuaXB2NiBhY3Jvc3MgdmVyc2lvbiB1cGdyYWRlcywgY29yZSBtaWdyYXRpb25zLCBhbmQgY29yZSByZXBsYXlzIChtc205NTI3L21zbS13aWtpIzEwNikiLCItIOWKqOaAgeino+aekOS7o+eQhuetlueVpee7hOS7peS/ruWkjSBETlMg5Luj55CG5Z+f5ZCN5ZCM5q2l5YiwIENsYXNoL1NpbmctQm94IOWksei0peW5tuS/ruWkjeWkmuihjOezu+e7n+aXpeW/l+aIquaWrSAvIFJlc29sdmUgcmVhbCBwcm94eSBzZWxlY3RvciBncm91cCBmb3IgRE5TIHByb3h5IGRvbWFpbiBzeW5jIHRvIENsYXNoL1NpbmctQm94IGFuZCBwcmVzZXJ2ZSBtdWx0aWxpbmUgc3RydWN0dXJlZCBNU00gbG9ncyAobXNtOTUyNy9tc20td2lraSMxMDUpIiwiLSDkv67lpI3mjojmnYPmnZDmlpnmlq3nlLXoh6rmhIjjgIHlkK/liqjmnJ/nq57mgIHjgIFTbWFydCDlhrflkK/liqjpooTng63kuI7pnZ4gVFVOIOWuueWZqOivr+aKpSIsIi0g5L+u5aSN5Yid5aeL5YyW5oGi5aSN6Ieq5Yqo6KOF5qC444CB55m75b2V6Lez6L2s44CB5oGi5aSN5ZCOIERETlMvSVB2NiDlkIzmraXkuI7lj43ku6PmjaLnq6/lj6Pml6fnq6/lj6PlpLHmlYggLyBGaXggU2V0dXAgYmFja3VwIHJlc3RvcmUgY29yZSBhdXRvLWluc3RhbGwsIGxvZ2luIHJlZGlyZWN0LCBwb3N0LXJlc3RvcmUgREROUy9JUHY2IHN5bmMsIGFuZCByZXZlcnNlIHByb3h5IHBvcnQtY2hhbmdlIGludmFsaWRhdGlvbiIsIi0g5L+u5aSN5Y+N5Luj5by556qX5oql6ZSZ6YGu5oyh44CB56uv5Y+j5Yay56qB5qOA5rWL5a6e5pe25oCn5LiO5pys5py6L0RvY2tlcuacjeWKoeWPkeeOsOWHhuehruaApyAvIEZpeCBFZGdlIG1vZGFsIHBpbm5lZCBlcnJvcnMsIHJlYWwtdGltZSBwb3J0IGNvbmZsaWN0IHN5bmMsIGFuZCBsb2NhbC9Eb2NrZXIgdXBzdHJlYW0gZGlzY292ZXJ5IiwiLSDkv67lpI0gRWRnZSBTY2hlZHVsZXIuVHJpZ2dlck5vdygpIOS4juWcqOmAlCBSdW5PbmNlIOernuS6iSBkZG5zTXUuVHJ5TG9jaygpIOaXtuS4ouW8g+aBouWkjeWQjueri+WNs+WQjOatpeeahOmXrumimO+8jOihpeWFhSBkZG5zVHJpZ2dlclBlbmRpbmcg6KGl5YG/6YeN6LeR5LiO5a6a5pe25Zmo6YeN572uIiwiLSDkv67lpI0gT3BlbldydCDmm7TmlrDlnKjphY3lpZcgbHVjaS1hcHAtbXNtIOS4i+i9veWksei0pemHjeivleaIluS4ouW8g+WuieijheWMheWQjuWIoOmZpOa4heWNleWvvOiHtOa8j+WNhyBMdUNJIOeahOmXrumimO+8jOS7hea4heeQhuW3suS4i+i9vei9veiNt+W5tuS/neeVmea4heWNleWFg+aVsOaNriIsIi0g5L+u5aSNIG1hY09TIOS4iyBVbml4IFNvY2tldCDmtYvor5Xot6/lvoTotoXlh7ogc3VuX3BhdGgg5LiK6ZmQ55qE5b+F546w5aSx6LSl77yM5pS25pWbIFNlcnZpY2VIYW5kbGVyIOS4jua1i+ivlSBwcm9jZXNzbWFuYWdlciDlkI7lj7DljY/nqIvnlJ/lkb3lkajmnJ/lubbmtojpmaQgLXJhY2Ug5pWw5o2u56ue5LqJIiwiLSDkv67lpI3lkK/liqjljYfnuqfpmLbmrrXlnKggTW9zRE5TIOWQr+WKqOWJjeivr+a4hSBGYWtlSVAg57yT5a2Y5byV5Y+R55qEIGNvbm5lY3Rpb24gcmVmdXNlZCDlkYrorabvvIzlu7bplb/lhrflkK/liqggTW9zRE5TIOWwsee7quetieW+heiHsyAxNXPvvIzlubblnKjku6PnkIbmoLjlv4PkuI7oioLngrnmsaDmgaLlpI3lkI7nq4vljbPop6blj5HmjojmnYPliLfmlrDkuI7lkK/liqjnnqzml7blpLHotKXnn63lkajmnJ/ph43or5UiLCItIOS/ruWkjSBFZGdlIOWPjeS7o+WPmOabtOerr+WPo+WQjuaXp+err+WPo+S7jeWPr+mAmui/h+WQjOWfn+mAmumFjeespuivgeS5puaIluWtmOmHj+mVv+i/nuaOpS9XZWJTb2NrZXQg6K6/6Zeu55qE6Zeu6aKY77yM5oyJ55uR5ZCs5Zmo6ZqU56a75YWz6Zet5bu26L+f5bm25Zyo6Lev55Sx6L+B5Ye65pe25Lil5qC85ouS57udIFNOSSDkuJTkuLvliqjmlq3lvIDlnKjpgJTov57mjqUiLCItIOS/ruWkjSBTZXR1cCDmgaLlpI3lrozmiJDlkI7mnKrlkIzmraUgaXNJbml0aWFsaXplZCDlr7zoh7Tor6/lvLnlm54gL3NldHVwIOW5tuaPkOekuuadg+mZkOS4jei2s+eahOmXrumimO+8jOaBouWkjeWujOaIkOWQjuiHquWKqOi3s+i9rOeZu+W9lemhtSJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTAzVDE1OjI5OjM1WiDkuYvlkI7nmoQgOSDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgOSDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复代理组闪电测速无响应、Smart 组内外延迟不同步与直连误报超时问题</p>
+    <p>修复 OpenWrt 原生包更新、Edge 死锁与连接追踪、授权启动自愈竞态及策略同步问题 / Fix OpenWrt native package self-update, Edge scheduler deadlock and multi-reload conn tracking, license startup/backup races, and DNS/proxy policy sync</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
+    <p>修复初始化备份安全、OpenWrt 配套重试、DDNS 触发竞态、反向同步分类及测试竞争问题 / Harden setup backup preflight/import, preserve OpenWrt companion metadata, fix DDNS TriggerNow race, align reverse policy sync, and fix macOS test &amp; race failures</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
+    <p>补充加固 DNS 域名同步规则顺序、Clash 规则校验状态码与 YAML 特殊字符转义 / Harden DNS domain sync rule precedence before ChinaIP, Clash rule validation 400 error extraction, and YAML scalar quoting (msm9527/msm-wiki#105)</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
+    <p>升级与核心迁移时保留 Clash 已显式设置的 dns.ipv6 开关 / Preserve explicit Clash dns.ipv6 across version upgrades, core migrations, and core replays (msm9527/msm-wiki#106)</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">05</span>
+    <p>动态解析代理策略组以修复 DNS 代理域名同步到 Clash/Sing-Box 失败并修复多行系统日志截断 / Resolve real proxy selector group for DNS proxy domain sync to Clash/Sing-Box and preserve multiline structured MSM logs (msm9527/msm-wiki#105)</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">06</span>
+    <p>修复授权材料断电自愈、启动期竞态、Smart 冷启动预热与非 TUN 容器误报</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>14</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
@@ -50,7 +70,20 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复代理组闪电测速无响应、Smart 组内外延迟不同步与直连误报超时问题
+- 修复 OpenWrt 原生包更新、Edge 死锁与连接追踪、授权启动自愈竞态及策略同步问题 / Fix OpenWrt native package self-update, Edge scheduler deadlock and multi-reload conn tracking, license startup/backup races, and DNS/proxy policy sync
+- 修复初始化备份安全、OpenWrt 配套重试、DDNS 触发竞态、反向同步分类及测试竞争问题 / Harden setup backup preflight/import, preserve OpenWrt companion metadata, fix DDNS TriggerNow race, align reverse policy sync, and fix macOS test & race failures
+- 补充加固 DNS 域名同步规则顺序、Clash 规则校验状态码与 YAML 特殊字符转义 / Harden DNS domain sync rule precedence before ChinaIP, Clash rule validation 400 error extraction, and YAML scalar quoting (msm9527/msm-wiki#105)
+- 升级与核心迁移时保留 Clash 已显式设置的 dns.ipv6 开关 / Preserve explicit Clash dns.ipv6 across version upgrades, core migrations, and core replays (msm9527/msm-wiki#106)
+- 动态解析代理策略组以修复 DNS 代理域名同步到 Clash/Sing-Box 失败并修复多行系统日志截断 / Resolve real proxy selector group for DNS proxy domain sync to Clash/Sing-Box and preserve multiline structured MSM logs (msm9527/msm-wiki#105)
+- 修复授权材料断电自愈、启动期竞态、Smart 冷启动预热与非 TUN 容器误报
+- 修复初始化恢复自动装核、登录跳转、恢复后 DDNS/IPv6 同步与反代换端口旧端口失效 / Fix Setup backup restore core auto-install, login redirect, post-restore DDNS/IPv6 sync, and reverse proxy port-change invalidation
+- 修复反代弹窗报错遮挡、端口冲突检测实时性与本机/Docker服务发现准确性 / Fix Edge modal pinned errors, real-time port conflict sync, and local/Docker upstream discovery
+- 修复 Edge Scheduler.TriggerNow() 与在途 RunOnce 竞争 ddnsMu.TryLock() 时丢弃恢复后立即同步的问题，补充 ddnsTriggerPending 补偿重跑与定时器重置
+- 修复 OpenWrt 更新在配套 luci-app-msm 下载失败重试或丢弃安装包后删除清单导致漏升 LuCI 的问题，仅清理已下载载荷并保留清单元数据
+- 修复 macOS 下 Unix Socket 测试路径超出 sun_path 上限的必现失败，收敛 ServiceHandler 与测试 processmanager 后台协程生命周期并消除 -race 数据竞争
+- 修复启动升级阶段在 MosDNS 启动前误清 FakeIP 缓存引发的 connection refused 告警，延长冷启动 MosDNS 就绪等待至 15s，并在代理核心与节点池恢复后立即触发授权刷新与启动瞬时失败短周期重试
+- 修复 Edge 反代变更端口后旧端口仍可通过同域通配符证书或存量长连接/WebSocket 访问的问题，按监听器隔离关闭延迟并在路由迁出时严格拒绝 SNI 且主动断开在途连接
+- 修复 Setup 恢复完成后未同步 isInitialized 导致误弹回 /setup 并提示权限不足的问题，恢复完成后自动跳转登录页
 
 </section>
 
@@ -58,16 +91,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-03T15:10:20Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-03T15:29:35Z 之后的 9 个提交中整理（纳入当前合并分支的 9 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`f998da1`](https://github.com/msm9527/msm/commit/f998da170ec018a5ea6300309a5c59e8a197a098)
-- **提交信息**：chore(release): 升级版本至 2.10.6 并同步 API 文档 / Bump version to 2.10.6 and sync OpenAPI docs
+- **源提交**： [`5155515`](https://github.com/msm9527/msm/commit/51555159f763d4832f9947577f5ac3299dd61ac2)
+- **提交信息**：chore(release): 升级版本至 2.10.7 并同步 API 文档 / Bump version to 2.10.7 and sync OpenAPI docs
 - **提交作者**：msm
-- **提交时间**：2026-12-03 23:18:36 CST
+- **提交时间**：2026-12-05 01:51:50 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +109,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.10.6 · 2026-12-03 23:18 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.6" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复代理组闪电测速无响应、Smart 组内外延迟不同步与直连误报超时问题
+
+**🐛 问题修复**
+
+- 修复代理组闪电测速无响应、Smart 组内外延迟不同步与直连误报超时问题
+
+**📌 升级提醒**
+
+- 从 2026-12-03T15:10:20Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.10.5 · 2026-12-03 22:58 · Beta 版
 
