@@ -13,29 +13,29 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.10.10" data-release-date="2026-12-05 13:08:37 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.10.10">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.10.11" data-release-date="2026-12-05 15:26:03 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.10.11">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.10.10</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.10.11</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.10" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.11" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-05 13:08:37 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-05 15:26:03 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI0gU21hcnQg5Ya35ZCv5Yqo5a+85rWB5YmN6aKE54Ot5LiO6YeN5ZCv5p2D6YeN6JC955uY5bm25Yqg5Zu656m65qC86IqC54K55rWL6YCfIC8gUHJlLXdhcm0gU21hcnQgZ3JvdXBzIHdpdGggZXhhY3QgdGVzdFVybCBiZWZvcmUgdHJhZmZpYywgZmx1c2ggd2VpZ2h0cyBlYXJseSBvbiBzaHV0ZG93biwgYW5kIGhhcmRlbiBzcGFjZS1uYW1lZCBwcm94eSBkZWxheSBsb29rdXAiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSNIFNtYXJ0IOWGt+WQr+WKqOWvvOa1geWJjemihOeDreS4jumHjeWQr+adg+mHjeiQveebmOW5tuWKoOWbuuepuuagvOiKgueCuea1i+mAnyAvIFByZS13YXJtIFNtYXJ0IGdyb3VwcyB3aXRoIGV4YWN0IHRlc3RVcmwgYmVmb3JlIHRyYWZmaWMsIGZsdXNoIHdlaWdodHMgZWFybHkgb24gc2h1dGRvd24sIGFuZCBoYXJkZW4gc3BhY2UtbmFtZWQgcHJveHkgZGVsYXkgbG9va3VwIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDVUMDM6MDk6MTBaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAzIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlrozlloQgU21hcnQg5YWo55Sf5ZG95ZGo5pyf5Ya35ZCv5Yqo6aKE54Ot44CB5p2D6YeN6JC955uY5LiO56m65qC857uE5rWL6YCf5YW85a65IC8gQ29tcGxldGUgU21hcnQgbGlmZWN5Y2xlIHByZS10cmFmZmljIHdhcm11cCwgd2VpZ2h0IHBlcnNpc3RlbmNlLCBjYWNoZS5kYiB2aXNpYmlsaXR5LCBhbmQgc3BhY2UtbmFtZWQgZ3JvdXAgZGVsYXkgZmFsbGJhY2siXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5a6M5ZaEIFNtYXJ0IOWFqOeUn+WRveWRqOacn+WGt+WQr+WKqOmihOeDreOAgeadg+mHjeiQveebmOS4juepuuagvOe7hOa1i+mAn+WFvOWuuSAvIENvbXBsZXRlIFNtYXJ0IGxpZmVjeWNsZSBwcmUtdHJhZmZpYyB3YXJtdXAsIHdlaWdodCBwZXJzaXN0ZW5jZSwgY2FjaGUuZGIgdmlzaWJpbGl0eSwgYW5kIHNwYWNlLW5hbWVkIGdyb3VwIGRlbGF5IGZhbGxiYWNrIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDVUMDU6MTk6MTZaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAzIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复 Smart 冷启动导流前预热与重启权重落盘并加固空格节点测速 / Pre-warm Smart groups with exact testUrl before traffic, flush weights early on shutdown, and harden space-named proxy delay lookup</p>
+    <p>完善 Smart 全生命周期冷启动预热、权重落盘与空格组测速兼容 / Complete Smart lifecycle pre-traffic warmup, weight persistence, cache.db visibility, and space-named group delay fallback</p>
   </li>
 </ol>
 
@@ -50,7 +50,7 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复 Smart 冷启动导流前预热与重启权重落盘并加固空格节点测速 / Pre-warm Smart groups with exact testUrl before traffic, flush weights early on shutdown, and harden space-named proxy delay lookup
+- 完善 Smart 全生命周期冷启动预热、权重落盘与空格组测速兼容 / Complete Smart lifecycle pre-traffic warmup, weight persistence, cache.db visibility, and space-named group delay fallback
 
 </section>
 
@@ -58,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-05T03:09:10Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-05T05:19:16Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`f031c19`](https://github.com/msm9527/msm/commit/f031c19518301a3b1d4df5c25265d1744d79a23d)
-- **提交信息**：merge(release): 合并 dev 至 main 发布 2.10.10 / Merge dev into main for 2.10.10 release
+- **源提交**： [`67f54fa`](https://github.com/msm9527/msm/commit/67f54fad89a9d4a20b1a9b503fb1b2e4b54249c0)
+- **提交信息**：merge(release): 合并 dev 至 main 发布 2.10.11 / Merge dev into main for 2.10.11 release
 - **提交作者**：msm
-- **提交时间**：2026-12-05 13:08:37 CST
+- **提交时间**：2026-12-05 15:26:03 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -77,6 +77,25 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.10.10 · 2026-12-05 13:08 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.10" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复 Smart 冷启动导流前预热与重启权重落盘并加固空格节点测速 / Pre-warm Smart groups with exact testUrl before traffic, flush weights early on shutdown, and harden space-named proxy delay lookup
+
+**🐛 问题修复**
+
+- 修复 Smart 冷启动导流前预热与重启权重落盘并加固空格节点测速 / Pre-warm Smart groups with exact testUrl before traffic, flush weights early on shutdown, and harden space-named proxy delay lookup
+
+**📌 升级提醒**
+
+- 从 2026-12-05T03:09:10Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.10.9 · 2026-12-05 11:02 · 稳定版
 
