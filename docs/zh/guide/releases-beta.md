@@ -13,44 +13,44 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.8" data-release-date="2026-12-05 08:51:52 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.8">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.9" data-release-date="2026-12-05 11:02:04 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.9">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.8</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.9</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.8" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.9" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-05 08:51:52 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-05 11:02:04 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkvJjljJblhoXnva4gRWRnZSDnvZHlhbPmnrbmnoTvvIjnirbmgIHljZXmupDjgIHkuLvlr4bpkqXov4Hnp7vjgIHlhbHkuqvor4Hkuabop6PogKbjgIHnu5/kuIDljY/osIPlmajjgIHmlbDmja7pnaLmiqTmoI/kuI7lubPmu5EgRkQg5Lqk5o6l77yJIl0sIm1ham9yIjpbXSwiYWRkZWQiOlsiLSDkvJjljJblhoXnva4gRWRnZSDnvZHlhbPmnrbmnoTvvIjnirbmgIHljZXmupDjgIHkuLvlr4bpkqXov4Hnp7vjgIHlhbHkuqvor4Hkuabop6PogKbjgIHnu5/kuIDljY/osIPlmajjgIHmlbDmja7pnaLmiqTmoI/kuI7lubPmu5EgRkQg5Lqk5o6l77yJIl0sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wNFQxODowMTozOFog5LmL5ZCO55qEIDIg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDIg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDooaXlhYXljp/lnLDph43lkK/ml6Xlv5fjgIHmuIXnkIbmrovnlZnmm7TmlrDljIXlubblnKjml6AgRG9ja2VyIOS4u+acuuWBnOatoui9ruivoiAvIExvZyBpbi1wbGFjZSByZS1leGVjLCBjbGVhbiBvcnBoYW4gdXBkYXRlIGFyY2hpdmVzLCBhbmQgc3RvcCBwb2xsaW5nIHdoZW4gRG9ja2VyIGlzIHVuYXZhaWxhYmxlIl0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOihpeWFheWOn+WcsOmHjeWQr+aXpeW/l+OAgea4heeQhuaui+eVmeabtOaWsOWMheW5tuWcqOaXoCBEb2NrZXIg5Li75py65YGc5q2i6L2u6K+iIC8gTG9nIGluLXBsYWNlIHJlLWV4ZWMsIGNsZWFuIG9ycGhhbiB1cGRhdGUgYXJjaGl2ZXMsIGFuZCBzdG9wIHBvbGxpbmcgd2hlbiBEb2NrZXIgaXMgdW5hdmFpbGFibGUiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wNVQwMTowMDo0NFog5LmL5ZCO55qEIDIg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDIg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>优化内置 Edge 网关架构（状态单源、主密钥迁移、共享证书解耦、统一协调器、数据面护栏与平滑 FD 交接）</p>
+    <p>补充原地重启日志、清理残留更新包并在无 Docker 主机停止轮询 / Log in-place re-exec, clean orphan update archives, and stop polling when Docker is unavailable</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--added">
+<section class="msm-release-section msm-release-section--fixed">
 
-### 🆕 新增功能 {#release-added}
+### 🐛 问题修复 {#release-fixed}
 
-- 优化内置 Edge 网关架构（状态单源、主密钥迁移、共享证书解耦、统一协调器、数据面护栏与平滑 FD 交接）
+- 补充原地重启日志、清理残留更新包并在无 Docker 主机停止轮询 / Log in-place re-exec, clean orphan update archives, and stop polling when Docker is unavailable
 
 </section>
 
@@ -58,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-04T18:01:38Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-05T01:00:44Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`44fd036`](https://github.com/msm9527/msm/commit/44fd036f6c7b12c9776a6dc42eb9975f757d7702)
-- **提交信息**：chore(release): 升级版本至 2.10.8 并同步 API 文档 / Bump version to 2.10.8 and sync OpenAPI docs
-- **提交作者**：msm
-- **提交时间**：2026-12-05 08:51:52 CST
+- **源提交**： [`a7c7de5`](https://github.com/msm9527/msm/commit/a7c7de5c21ca2179872b180c2f6923bc180a0f1c)
+- **提交信息**：chore(release): 升级版本至 2.10.9 并同步 API 文档 / Bump version to 2.10.9 and sync OpenAPI docs
+- **提交作者**：msm9527
+- **提交时间**：2026-12-05 11:02:04 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +76,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.10.8 · 2026-12-05 08:51 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.8" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 优化内置 Edge 网关架构（状态单源、主密钥迁移、共享证书解耦、统一协调器、数据面护栏与平滑 FD 交接）
+
+**🆕 新增功能**
+
+- 优化内置 Edge 网关架构（状态单源、主密钥迁移、共享证书解耦、统一协调器、数据面护栏与平滑 FD 交接）
+
+**📌 升级提醒**
+
+- 从 2026-12-04T18:01:38Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.10.7 · 2026-12-05 01:51 · Beta 版
 
