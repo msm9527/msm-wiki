@@ -13,67 +13,57 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.15" data-release-date="2026-12-06 23:19:39 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.15">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.16" data-release-date="2026-12-07 00:30:21 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.16">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.15</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.16</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.15" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.16" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>4 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>4 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-06 23:19:39 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>2 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>2 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 00:30:21 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDph43mnoTlrZDoioLngrnpmqfpgZPkv53mtLvjgIFEb2NrZXIg6YeH5qC357yT5a2Y5LiOIEFnZW50IENQVS/lhoXlrZjnoazpmZDmtYEgKHYyLjEwLjE1IC8gYWdlbnQgdjIuNC4wKSIsIi0g5L+u5aSN5YmN56uv5a2Q6IqC54K56L2u6K+i6aOO5pq05LiO5a6J6KOF5qih5p2/6YWN6aKd77ya56e76ZmkIERvY2tlclJvdXRlTGF5b3V0IOS4remaj+iKgueCueWIl+ihqOWIt+aWsOWPjeWkjeinpuWPkeeahOe6p+iBlCBvdmVydmlldyDor7fmsYLlubblnKjlkI7lj7Dnnqzml7bplJnor6/ml7bkv53nlZnlt7LmiZPlvIDlt6XkvZzljLrvvJvlrrnlmajliJfooajml6DmtLvot4Plrrnlmajot7Pov4flkI7lj7Agc3RhdHMg5bm25pSv5oyB6ZSZ6K+v6YCA6YG/77yb5Li75Yqo5Zue6L+e6IqC54K55LiK57q/5oiW5Luk54mM6L+H5pyf6Ieq5Yqo5YGc5q2i6auY6aKR6L2u6K+i77yb5omA5pyJ5a6J6KOF5ZG95Luk5LiOIENvbXBvc2Ug5qih5p2/6buY6K6k5Yqg5YWlIC0tY3B1cz0wLjUw44CBLS1tZW1vcnk9MTI4beOAgS0tcGlkcy1saW1pdD0xMjgg5LiOIC0tc3RvcC10aW1lb3V0IDEwIiwiLSDkv67lpI0gdHVubmVsbXV4L3Nlc3Npb24uZ28g5L+d5rS75b+D6LezIFRPQ1RPVSDnq57mgIHvvIjlj5HpgIEgZnJhbWVQaW5nIOWJjeWOn+WtkOmHh+agtyByZWN2U2VxIOW5tuWKoOWFpSBwb25nTm90aWZ5IOWNs+aXtuWUpOmGku+8ie+8jOa2iOmZpOS9juW7tui/n+WxgOWfn+e9kS9MWEMg5LiL5q+P57qmIDI3cyDor6/liKTotoXml7boh6rmr4Hlj4rlvJXlj5HnmoQgR2V0IGh0dHA6Ly9kb2NrZXIvdmVyc2lvbjogY29udGV4dCBjYW5jZWxlZCDmiqXplJnvvJvlsI/mjqfliLbluKfmlLnnlKjmoIjnvJPlhrLpgb/lhY3msaDnq57kuokiLCItIHJlZmFjdG9yIHR1bm5lbG11eCBrZWVwYWxpdmUsIERvY2tlciBzYW1wbGluZyBjYWNoZXMsIGFuZCBoYXJkIENQVS9tZW1vcnkgY2FwcyAodjIuMTAuMTUgLyBhZ2VudCB2Mi40LjApIl0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOlsiLSDph43mnoTlrZDoioLngrnpmqfpgZPkv53mtLvjgIFEb2NrZXIg6YeH5qC357yT5a2Y5LiOIEFnZW50IENQVS/lhoXlrZjnoazpmZDmtYEgKHYyLjEwLjE1IC8gYWdlbnQgdjIuNC4wKSIsIi0gcmVmYWN0b3IgdHVubmVsbXV4IGtlZXBhbGl2ZSwgRG9ja2VyIHNhbXBsaW5nIGNhY2hlcywgYW5kIGhhcmQgQ1BVL21lbW9yeSBjYXBzICh2Mi4xMC4xNSAvIGFnZW50IHYyLjQuMCkiXSwiZml4ZWQiOlsiLSDkv67lpI3liY3nq6/lrZDoioLngrnova7or6Lpo47mmrTkuI7lronoo4XmqKHmnb/phY3pop3vvJrnp7vpmaQgRG9ja2VyUm91dGVMYXlvdXQg5Lit6ZqP6IqC54K55YiX6KGo5Yi35paw5Y+N5aSN6Kem5Y+R55qE57qn6IGUIG92ZXJ2aWV3IOivt+axguW5tuWcqOWQjuWPsOeerOaXtumUmeivr+aXtuS/neeVmeW3suaJk+W8gOW3peS9nOWMuu+8m+WuueWZqOWIl+ihqOaXoOa0u+i3g+WuueWZqOi3s+i/h+WQjuWPsCBzdGF0cyDlubbmlK/mjIHplJnor6/pgIDpgb/vvJvkuLvliqjlm57ov57oioLngrnkuIrnur/miJbku6TniYzov4fmnJ/oh6rliqjlgZzmraLpq5jpopHova7or6LvvJvmiYDmnInlronoo4Xlkb3ku6TkuI4gQ29tcG9zZSDmqKHmnb/pu5jorqTliqDlhaUgLS1jcHVzPTAuNTDjgIEtLW1lbW9yeT0xMjht44CBLS1waWRzLWxpbWl0PTEyOCDkuI4gLS1zdG9wLXRpbWVvdXQgMTAiLCItIOS/ruWkjSB0dW5uZWxtdXgvc2Vzc2lvbi5nbyDkv53mtLvlv4Pot7MgVE9DVE9VIOernuaAge+8iOWPkemAgSBmcmFtZVBpbmcg5YmN5Y6f5a2Q6YeH5qC3IHJlY3ZTZXEg5bm25Yqg5YWlIHBvbmdOb3RpZnkg5Y2z5pe25ZSk6YaS77yJ77yM5raI6Zmk5L2O5bu26L+f5bGA5Z+f572RL0xYQyDkuIvmr4/nuqYgMjdzIOivr+WIpOi2heaXtuiHquavgeWPiuW8leWPkeeahCBHZXQgaHR0cDovL2RvY2tlci92ZXJzaW9uOiBjb250ZXh0IGNhbmNlbGVkIOaKpemUme+8m+Wwj+aOp+WItuW4p+aUueeUqOagiOe8k+WGsumBv+WFjeaxoOernuS6iSJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTA2VDAwOjM4OjUzWiDkuYvlkI7nmoQgMSDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMSDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlkIzmraXlrozlloQgRG9ja2VyIOeuoeeQhiBVSeOAgeWtkOiKgueCueWHreaNrui9ruaNouS4jiBBZ2VudCDniYjmnKzpgI/kvKAgKHYyLjEwLjE2IC8gQWdlbnQgdjIuNC4xKSIsIi0g5ZCM5q2l5LuT5bqTIERvY2tlciAvIEFnZW50IC8g5byA5Y+R5oyH5Y2X5paH5qGj77yM5Y2H57qn5Li754mI5pys6IezIDIuMTAuMTbjgIHni6znq4sgQWdlbnQg54mI5pys6IezIDIuNC4xIl0sIm1ham9yIjpbXSwiYWRkZWQiOlsiLSDlkIzmraXlrozlloQgRG9ja2VyIOeuoeeQhiBVSeOAgeWtkOiKgueCueWHreaNrui9ruaNouS4jiBBZ2VudCDniYjmnKzpgI/kvKAgKHYyLjEwLjE2IC8gQWdlbnQgdjIuNC4xKSJdLCJjaGFuZ2VkIjpbIi0g5ZCM5q2l5LuT5bqTIERvY2tlciAvIEFnZW50IC8g5byA5Y+R5oyH5Y2X5paH5qGj77yM5Y2H57qn5Li754mI5pys6IezIDIuMTAuMTbjgIHni6znq4sgQWdlbnQg54mI5pys6IezIDIuNC4xIl0sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOltdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTA2VDE1OjMxOjMwWiDkuYvlkI7nmoQgMSDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMSDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>重构子节点隧道保活、Docker 采样缓存与 Agent CPU/内存硬限流 (v2.10.15 / agent v2.4.0)</p>
+    <p>同步完善 Docker 管理 UI、子节点凭据轮换与 Agent 版本透传 (v2.10.16 / Agent v2.4.1)</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>修复前端子节点轮询风暴与安装模板配额：移除 DockerRouteLayout 中随节点列表刷新反复触发的级联 overview 请求并在后台瞬时错误时保留已打开工作区；容器列表无活跃容器跳过后台 stats 并支持错误退避；主动回连节点上线或令牌过期自动停止高频轮询；所有安装命令与 Compose 模板默认加入 --cpus=0.50、--memory=128m、--pids-limit=128 与 --stop-timeout 10</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
-    <p>修复 tunnelmux/session.go 保活心跳 TOCTOU 竞态（发送 framePing 前原子采样 recvSeq 并加入 pongNotify 即时唤醒），消除低延迟局域网/LXC 下每约 27s 误判超时自毁及引发的 Get http://docker/version: context canceled 报错；小控制帧改用栈缓冲避免池竞争</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
-    <p>refactor tunnelmux keepalive, Docker sampling caches, and hard CPU/memory caps (v2.10.15 / agent v2.4.0)</p>
+    <p>同步仓库 Docker / Agent / 开发指南文档，升级主版本至 2.10.16、独立 Agent 版本至 2.4.1</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-performance">⚡ 性能优化 <span>2</span></a>
-  <a href="#release-fixed">🐛 问题修复 <span>2</span></a>
+  <a href="#release-added">🆕 新增功能 <span>1</span></a>
+  <a href="#release-changed">✨ 功能增强 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--performance">
+<section class="msm-release-section msm-release-section--added">
 
-### ⚡ 性能优化 {#release-performance}
+### 🆕 新增功能 {#release-added}
 
-- 重构子节点隧道保活、Docker 采样缓存与 Agent CPU/内存硬限流 (v2.10.15 / agent v2.4.0)
-- refactor tunnelmux keepalive, Docker sampling caches, and hard CPU/memory caps (v2.10.15 / agent v2.4.0)
+- 同步完善 Docker 管理 UI、子节点凭据轮换与 Agent 版本透传 (v2.10.16 / Agent v2.4.1)
 
 </section>
 
-<section class="msm-release-section msm-release-section--fixed">
+<section class="msm-release-section msm-release-section--changed">
 
-### 🐛 问题修复 {#release-fixed}
+### ✨ 功能增强 {#release-changed}
 
-- 修复前端子节点轮询风暴与安装模板配额：移除 DockerRouteLayout 中随节点列表刷新反复触发的级联 overview 请求并在后台瞬时错误时保留已打开工作区；容器列表无活跃容器跳过后台 stats 并支持错误退避；主动回连节点上线或令牌过期自动停止高频轮询；所有安装命令与 Compose 模板默认加入 --cpus=0.50、--memory=128m、--pids-limit=128 与 --stop-timeout 10
-- 修复 tunnelmux/session.go 保活心跳 TOCTOU 竞态（发送 framePing 前原子采样 recvSeq 并加入 pongNotify 即时唤醒），消除低延迟局域网/LXC 下每约 27s 误判超时自毁及引发的 Get http://docker/version: context canceled 报错；小控制帧改用栈缓冲避免池竞争
+- 同步仓库 Docker / Agent / 开发指南文档，升级主版本至 2.10.16、独立 Agent 版本至 2.4.1
 
 </section>
 
@@ -81,16 +71,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-06T00:38:53Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-06T15:31:30Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`af4da9e`](https://github.com/msm9527/msm/commit/af4da9ee5e1ec73955d5e52c9ee8cf2342a7aeb3)
-- **提交信息**：perf(docker): 重构子节点隧道保活、Docker 采样缓存与 Agent CPU/内存硬限流 (v2.10.15 / agent v2.4.0)
+- **源提交**： [`83c0904`](https://github.com/msm9527/msm/commit/83c0904fbd1d19c9e67607876487cd4fda1a3ce7)
+- **提交信息**：feat(docker): 同步完善 Docker 管理 UI、子节点凭据轮换与 Agent 版本透传 (v2.10.16 / Agent v2.4.1)
 - **提交作者**：msm
-- **提交时间**：2026-12-06 23:19:39 CST
+- **提交时间**：2026-12-07 00:30:21 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -99,6 +89,33 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.10.15 · 2026-12-06 23:19 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.15" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 重构子节点隧道保活、Docker 采样缓存与 Agent CPU/内存硬限流 (v2.10.15 / agent v2.4.0)
+- 修复前端子节点轮询风暴与安装模板配额：移除 DockerRouteLayout 中随节点列表刷新反复触发的级联 overview 请求并在后台瞬时错误时保留已打开工作区；容器列表无活跃容器跳过后台 stats 并支持错误退避；主动回连节点上线或令牌过期自动停止高频轮询；所有安装命令与 Compose 模板默认加入 --cpus=0.50、--memory=128m、--pids-limit=128 与 --stop-timeout 10
+- 修复 tunnelmux/session.go 保活心跳 TOCTOU 竞态（发送 framePing 前原子采样 recvSeq 并加入 pongNotify 即时唤醒），消除低延迟局域网/LXC 下每约 27s 误判超时自毁及引发的 Get http://docker/version: context canceled 报错；小控制帧改用栈缓冲避免池竞争
+- refactor tunnelmux keepalive, Docker sampling caches, and hard CPU/memory caps (v2.10.15 / agent v2.4.0)
+
+**⚡ 性能优化**
+
+- 重构子节点隧道保活、Docker 采样缓存与 Agent CPU/内存硬限流 (v2.10.15 / agent v2.4.0)
+- refactor tunnelmux keepalive, Docker sampling caches, and hard CPU/memory caps (v2.10.15 / agent v2.4.0)
+
+**🐛 问题修复**
+
+- 修复前端子节点轮询风暴与安装模板配额：移除 DockerRouteLayout 中随节点列表刷新反复触发的级联 overview 请求并在后台瞬时错误时保留已打开工作区；容器列表无活跃容器跳过后台 stats 并支持错误退避；主动回连节点上线或令牌过期自动停止高频轮询；所有安装命令与 Compose 模板默认加入 --cpus=0.50、--memory=128m、--pids-limit=128 与 --stop-timeout 10
+- 修复 tunnelmux/session.go 保活心跳 TOCTOU 竞态（发送 framePing 前原子采样 recvSeq 并加入 pongNotify 即时唤醒），消除低延迟局域网/LXC 下每约 27s 误判超时自毁及引发的 Get http://docker/version: context canceled 报错；小控制帧改用栈缓冲避免池竞争
+
+**📌 升级提醒**
+
+- 从 2026-12-06T00:38:53Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.10.14 · 2026-12-06 08:24 · Beta 版
 
