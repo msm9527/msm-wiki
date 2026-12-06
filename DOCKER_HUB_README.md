@@ -11,7 +11,7 @@ MSM 是面向家庭网络与自托管环境的统一管理平台，集成 MosDNS
 | 镜像 | 支持平台 | 说明 |
 | --- | --- | --- |
 | `msmbox/msm` | `linux/amd64`、`linux/arm64`、`linux/arm/v7` | 主管理平台（Debian 13 运行基线，内置 Docker CLI、Compose 插件、nftables、WireGuard 与网络工具） |
-| `msmbox/msm-agent` | `linux/amd64`、`linux/arm64`、`linux/arm/v7` | 独立轻量子节点 Agent（Alpine 3.23 基线，仅用于 Docker Center 远程节点管理） |
+| `msmbox/msm-agent` | `linux/amd64`、`linux/arm64`、`linux/arm/v7` | 独立轻量子节点 Agent（Alpine 3.23 基线，内置 ≤0.5 CPU / 128 MiB 低耗保护与多路复用回连隧道，专用于 Docker Center 远程节点管理） |
 
 - `latest` / `<x.y.z>`：正式稳定版
 - `beta-latest` / `beta-<x.y.z>`：Beta 预览版

@@ -49,13 +49,13 @@ services:
     volumes:
       - ${MSM_DATA_DIR:-./data}:/opt/msm
       # 如需通过本机 Docker 管理宿主机容器，按需取消下方注释（仅在可信环境使用）：
-      # - /var/run/docker.sock:/var/run/docker.sock
+      # - /var/run/docker.sock:/var/run/docker.sock:ro
 ```
 
-创建 `.env`（生产环境推荐固定不可变版本标签，如 `msmbox/msm:2.2.8`）：
+创建 `.env`（生产环境推荐固定不可变版本标签，如 `msmbox/msm:2.10.16`）：
 
 ```dotenv
-MSM_IMAGE=msmbox/msm:2.2.8
+MSM_IMAGE=msmbox/msm:2.10.16
 JWT_SECRET=替换为至少32个随机字符
 MSM_DATA_DIR=./data
 MSM_WEB_PORT=7777

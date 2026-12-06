@@ -79,7 +79,7 @@ sudo msm service recover-dns
 
 ## 6. Docker 管理与独立 Agent 子节点离线
 
-- **本机引擎不可用**：确认 `dockerd` 已启动、运行用户可读写 `/var/run/docker.sock`（Docker 部署需挂载且不要加 `:ro`）。
+- **本机引擎不可用**：确认已在 **Docker 管理 → 节点** 添加本机入口、`dockerd` 已启动，且运行用户（或容器 `group_add` 组）具备访问 `/var/run/docker.sock` 的权限（Docker 部署建议挂载 `/var/run/docker.sock:/var/run/docker.sock:ro`）。
 - **独立 Agent 节点离线**：
   ```bash
   # 检查 Agent 自身健康状态（自动忽略 HTTP_PROXY）
@@ -88,7 +88,7 @@ sudo msm service recover-dns
   # 查看重连日志（分享排障信息前请脱敏，切勿泄露 controller.json）
   docker logs --tail=100 msm-docker-agent
   ```
-  - 主动回连模式：确认子节点能解析并访问控制端 URL，且证书受系统 CA 或 `MSM_AGENT_CONTROLLER_CA` 信任；不要把控制端 URL 写成 `127.0.0.1`。
+  - 主动回连模式：确认子节点能解析并访问控制端 URL（不能填写 `127.0.0.1` / `localhost`），且证书受系统 CA 或 `MSM_AGENT_CONTROLLER_CA` 信任；局域网使用 HTTP 时需显式开启 `MSM_AGENT_ALLOW_INSECURE_CONTROLLER_HTTP=true`。
   - HTTPS 直连模式：确认控制端可访问子节点 `7788` 端口且 TLS 证书匹配。
 
 ## 7. macOS 桌面应用或 CLI 被系统拦截
