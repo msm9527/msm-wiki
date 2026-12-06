@@ -13,29 +13,29 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.10.13" data-release-date="2026-12-05 18:52:11 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.10.13">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.10.14" data-release-date="2026-12-06 08:27:38 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.10.14">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.10.13</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.10.14</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.13" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.14" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-05 18:52:11 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-06 08:27:38 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3lhajnkIPnm7Tov57or6/miqXotoXml7bkuI7lhrflkK/liqjlpLHmlYjlj4rliY3nq6/lu7bov5/opobnm5bpl67popgiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN5YWo55CD55u06L+e6K+v5oql6LaF5pe25LiO5Ya35ZCv5Yqo5aSx5pWI5Y+K5YmN56uv5bu26L+f6KaG55uW6Zeu6aKYIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDVUMDk6NDE6MjFaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAzIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3lrqHorqHlupPljovnvKnmkp7plIHjgIHlkK/liqjnq57mgIHkuI7oh6rlrprkuYnnm67lvZXmqKrluYXmmL7npLogLyBQcmV2ZW50IGxpdmUgTW9zRE5TIFNRTGl0ZSBsb2NrL3ZhY3V1bSBhbXBsaWZpY2F0aW9uLCBlbGltaW5hdGUgbGljZW5zZSAmIENsYXNoIHN0YXJ0dXAgcmFjZXMsIGFuZCBmaXggLWMgYmFubmVyIHBhdGgiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN5a6h6K6h5bqT5Y6L57yp5pKe6ZSB44CB5ZCv5Yqo56ue5oCB5LiO6Ieq5a6a5LmJ55uu5b2V5qiq5bmF5pi+56S6IC8gUHJldmVudCBsaXZlIE1vc0ROUyBTUUxpdGUgbG9jay92YWN1dW0gYW1wbGlmaWNhdGlvbiwgZWxpbWluYXRlIGxpY2Vuc2UgJiBDbGFzaCBzdGFydHVwIHJhY2VzLCBhbmQgZml4IC1jIGJhbm5lciBwYXRoIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDVUMTE6MDM6MzBaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAzIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复全球直连误报超时与冷启动失效及前端延迟覆盖问题</p>
+    <p>修复审计库压缩撞锁、启动竞态与自定义目录横幅显示 / Prevent live MosDNS SQLite lock/vacuum amplification, eliminate license &amp; Clash startup races, and fix -c banner path</p>
   </li>
 </ol>
 
@@ -50,7 +50,7 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复全球直连误报超时与冷启动失效及前端延迟覆盖问题
+- 修复审计库压缩撞锁、启动竞态与自定义目录横幅显示 / Prevent live MosDNS SQLite lock/vacuum amplification, eliminate license & Clash startup races, and fix -c banner path
 
 </section>
 
@@ -58,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-05T09:41:21Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-05T11:03:30Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`abf3125`](https://github.com/msm9527/msm/commit/abf3125e59171b6c7ec7066d7c60bcbac64e0744)
-- **提交信息**：merge(release): 合并 dev 至 main 发布 2.10.13 / Merge dev into main for 2.10.13 release
+- **源提交**： [`bfbaf9e`](https://github.com/msm9527/msm/commit/bfbaf9e034118cf27c6bd074023cfd45edda57dd)
+- **提交信息**：merge(release): 合并 dev 至 main 发布 2.10.14 / Merge dev into main for 2.10.14 release
 - **提交作者**：msm
-- **提交时间**：2026-12-05 18:52:11 CST
+- **提交时间**：2026-12-06 08:27:38 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -77,6 +77,25 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.10.13 · 2026-12-05 18:52 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.13" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复全球直连误报超时与冷启动失效及前端延迟覆盖问题
+
+**🐛 问题修复**
+
+- 修复全球直连误报超时与冷启动失效及前端延迟覆盖问题
+
+**📌 升级提醒**
+
+- 从 2026-12-05T09:41:21Z 之后的 1 个提交中整理（纳入当前合并分支的 3 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.10.12 · 2026-12-05 17:32 · 稳定版
 
