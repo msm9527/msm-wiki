@@ -1,13 +1,13 @@
 {
-  "version": "2.3.1",
-  "agent_version": "2.3.1",
+  "version": "2.4.0",
+  "agent_version": "2.4.0",
   "channel": "stable",
-  "published_at": "2026-11-29T19:17:10Z",
-  "source_commit": "06ed578",
-  "source_commit_full": "06ed57852bbe9c8442869f759a6c89fb1a41f949",
+  "published_at": "2026-12-06T15:25:37Z",
+  "source_commit": "214c490",
+  "source_commit_full": "214c490631e0a2001651ce403488ebf4cf2a07e3",
   "docker": {
     "repository": "msmbox/msm-agent",
-    "version_tag": "msmbox/msm-agent:2.3.1",
+    "version_tag": "msmbox/msm-agent:2.4.0",
     "moving_tag": "msmbox/msm-agent:latest",
     "platforms": [
       "linux/amd64",
@@ -17,20 +17,20 @@
   },
   "binaries": {
     "mirror_synced": true,
-    "mirror_base_url": "https://msm.19930520.xyz/dl/docker-agent/2.3.1",
+    "mirror_base_url": "https://msm.19930520.xyz/dl/docker-agent/2.4.0",
     "checksums": "SHA256SUMS",
     "files": {
       "linux-amd64": {
-        "name": "msm-docker-agent-2.3.1-linux-amd64.tar.gz",
-        "sha256": "e1985fad36d03c906492c1984093eabde96bf55a7cbd0939c6c6645a6d821456"
+        "name": "msm-docker-agent-2.4.0-linux-amd64.tar.gz",
+        "sha256": "68abff21990b397edd5e66a2b4fa29960c239c7fbbadb33875c7b16c6fd71812"
       },
       "linux-arm64": {
-        "name": "msm-docker-agent-2.3.1-linux-arm64.tar.gz",
-        "sha256": "941188c19ad995f22cf065f313d97798b41d14ec500c41cc993df7556a2600ee"
+        "name": "msm-docker-agent-2.4.0-linux-arm64.tar.gz",
+        "sha256": "a23746bd797be4fb67433f3c92eb5d27575ac97aface68906a01b9e189e5fdb3"
       },
       "linux-armv7": {
-        "name": "msm-docker-agent-2.3.1-linux-armv7.tar.gz",
-        "sha256": "ede382235668b3a9393112cdb7678685d026994b4a328db0bfdbe805208835e5"
+        "name": "msm-docker-agent-2.4.0-linux-armv7.tar.gz",
+        "sha256": "4fd2ea91e88eff09153d02844234f3a661c349e623c96510f0fe0cb4d644e3bb"
       }
     }
   }
