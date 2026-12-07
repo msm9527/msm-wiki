@@ -13,72 +13,44 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.11.0" data-release-date="2026-12-07 20:50:45 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.11.0">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.11.1" data-release-date="2026-12-07 22:14:49 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.11.1">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.11.0</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.11.1</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.11.0" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.11.1" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>5 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>5 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 20:50:45 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 22:14:49 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlrp7njrAgRG9ja2VyIOWuueWZqOWcqOe6v+iHquWNh+e6p+S4jiBNU00g5a6a5pe26Ieq5Yqo5pu05pawIC8gSW1wbGVtZW50IERvY2tlciBjb250YWluZXIgb25saW5lIHNlbGYtdXBncmFkZSBhbmQgc2NoZWR1bGVkIE1TTSBhdXRvLXVwZGF0ZSIsIi0g5L+u5aSN572R57uc5bel5YW35YWo5qCI57y66Zm35bm25a6M5oiQIDE4IOmhueW3peWFtyBVSSDop4bop4nkuI7kuqTkupLph43mnoQgLyBGaXggZnVsbC1zdGFjayBuZXR3b3JrIHRvb2xzIGJ1Z3MgYW5kIHJlZmFjdG9yIFVJL1VYIGFjcm9zcyBhbGwgMTggdG9vbHMiLCItIOS/ruWkjSBkYXJ3aW4g6Leo5bmz5Y+w57yW6K+R5paH5Lu25ZCN57qm5p2f5bm25Y2H57qn54mI5pys6IezIHYyLjExLjAiLCItIOihpem9kCBMaW51eCBDbGFzaCBUVU4g5Zub5p2h5YWs5YWxIEROUyDot6/nlLHlubbml6DmjZ/kv53nlZnoh6rlrprkuYkgVFVOIOe9keautSAodjIuMTAuMjEpIC8gQ292ZXIgYWxsIDQgcHVibGljIEROUyAvMzIgcm91dGVzIGluIExpbnV4IFRVTiwgYWxpZ24gZG5zLWhpamFjayB3aXRoIHJvdXRlLWFkZHJlc3MsIGFuZCBwcmVzZXJ2ZSBjdXN0b20gVFVOIHJvdXRlcyAodjIuMTAuMjEpIiwiLSDkv67lpI0gU1NMIOivgeS5pumTvuagoemqjOOAgVdIT0lTIFJEQVAg56ue5oCB44CB5Y+MIFNUVU4gTkFUIOexu+Wei+WIpOWumuOAgVJGQyA3MDUwIEROUzY0L05BVDY0IOWQiOaIkOajgOa1i+OAgUROUyBQVFIvU1JWL0NBQS9FRE5TMOOAgei3r+eUseaOoua1i+S4suWMheWPiuWFg+aVsOaNruebtOi/niBTU1JGIOS7o+eQhue7lei/hyJdLCJtYWpvciI6W10sImFkZGVkIjpbIi0g5a6e546wIERvY2tlciDlrrnlmajlnKjnur/oh6rljYfnuqfkuI4gTVNNIOWumuaXtuiHquWKqOabtOaWsCAvIEltcGxlbWVudCBEb2NrZXIgY29udGFpbmVyIG9ubGluZSBzZWxmLXVwZ3JhZGUgYW5kIHNjaGVkdWxlZCBNU00gYXV0by11cGRhdGUiXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDkv67lpI3nvZHnu5zlt6XlhbflhajmoIjnvLrpmbflubblrozmiJAgMTgg6aG55bel5YW3IFVJIOinhuinieS4juS6pOS6kumHjeaehCAvIEZpeCBmdWxsLXN0YWNrIG5ldHdvcmsgdG9vbHMgYnVncyBhbmQgcmVmYWN0b3IgVUkvVVggYWNyb3NzIGFsbCAxOCB0b29scyIsIi0g5L+u5aSNIGRhcndpbiDot6jlubPlj7DnvJbor5Hmlofku7blkI3nuqbmnZ/lubbljYfnuqfniYjmnKzoh7MgdjIuMTEuMCIsIi0g6KGl6b2QIExpbnV4IENsYXNoIFRVTiDlm5vmnaHlhazlhbEgRE5TIOi3r+eUseW5tuaXoOaNn+S/neeVmeiHquWumuS5iSBUVU4g572R5q61ICh2Mi4xMC4yMSkgLyBDb3ZlciBhbGwgNCBwdWJsaWMgRE5TIC8zMiByb3V0ZXMgaW4gTGludXggVFVOLCBhbGlnbiBkbnMtaGlqYWNrIHdpdGggcm91dGUtYWRkcmVzcywgYW5kIHByZXNlcnZlIGN1c3RvbSBUVU4gcm91dGVzICh2Mi4xMC4yMSkiLCItIOS/ruWkjSBTU0wg6K+B5Lmm6ZO+5qCh6aqM44CBV0hPSVMgUkRBUCDnq57mgIHjgIHlj4wgU1RVTiBOQVQg57G75Z6L5Yik5a6a44CBUkZDIDcwNTAgRE5TNjQvTkFUNjQg5ZCI5oiQ5qOA5rWL44CBRE5TIFBUUi9TUlYvQ0FBL0VETlMw44CB6Lev55Sx5o6i5rWL5Liy5YyF5Y+K5YWD5pWw5o2u55u06L+eIFNTUkYg5Luj55CG57uV6L+HIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDdUMDg6NDY6MTRaIOS5i+WQjueahCAyIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCA2IOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiLCItIOinhOWImeaRmOimgeacqumHh+eUqOWPr+iDvemHjeaUvuWOhuWPsueahOWQiOW5tuaPkOS6pOivtOaYju+8m+i/memDqOWIhuWPmOWMlumcgOimgee7k+WQiOS4pOS4quWPkeW4g+eJiOacrOeahOWHgOW3ruW8guaguOWvuSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDnrZbnlaXnu4TkuI7oioLngrnliKDpmaQv6YeN5ZG95ZCN5pe25Y6f5a2Q5riF55CG5YiG5rWB6KeE5YiZ5Y+K5YWz6IGU5byV55So5bm25Y2H57qn6IezIHYyLjExLjEgLyBBdG9taWNhbGx5IGNsZWFuIHJ1bGVzIGFuZCBncm91cCByZWZlcmVuY2VzIG9uIHN0cmF0ZWd5IGdyb3VwIG9yIHByb3h5IGRlbGV0ZS9yZW5hbWUgKHYyLjExLjEpIl0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOetlueVpee7hOS4juiKgueCueWIoOmZpC/ph43lkb3lkI3ml7bljp/lrZDmuIXnkIbliIbmtYHop4TliJnlj4rlhbPogZTlvJXnlKjlubbljYfnuqfoh7MgdjIuMTEuMSAvIEF0b21pY2FsbHkgY2xlYW4gcnVsZXMgYW5kIGdyb3VwIHJlZmVyZW5jZXMgb24gc3RyYXRlZ3kgZ3JvdXAgb3IgcHJveHkgZGVsZXRlL3JlbmFtZSAodjIuMTEuMSkiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wN1QxMzowMToxOFog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDIg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSIsIi0g6KeE5YiZ5pGY6KaB5pyq6YeH55So5Y+v6IO96YeN5pS+5Y6G5Y+y55qE5ZCI5bm25o+Q5Lqk6K+05piO77yb6L+Z6YOo5YiG5Y+Y5YyW6ZyA6KaB57uT5ZCI5Lik5Liq5Y+R5biD54mI5pys55qE5YeA5beu5byC5qC45a+5Il19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>实现 Docker 容器在线自升级与 MSM 定时自动更新 / Implement Docker container online self-upgrade and scheduled MSM auto-update</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>修复网络工具全栈缺陷并完成 18 项工具 UI 视觉与交互重构 / Fix full-stack network tools bugs and refactor UI/UX across all 18 tools</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
-    <p>修复 darwin 跨平台编译文件名约束并升级版本至 v2.11.0</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
-    <p>补齐 Linux Clash TUN 四条公共 DNS 路由并无损保留自定义 TUN 网段 (v2.10.21) / Cover all 4 public DNS /32 routes in Linux TUN, align dns-hijack with route-address, and preserve custom TUN routes (v2.10.21)</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">05</span>
-    <p>修复 SSL 证书链校验、WHOIS RDAP 竞态、双 STUN NAT 类型判定、RFC 7050 DNS64/NAT64 合成检测、DNS PTR/SRV/CAA/EDNS0、路由探测串包及元数据直连 SSRF 代理绕过</p>
+    <p>策略组与节点删除/重命名时原子清理分流规则及关联引用并升级至 v2.11.1 / Atomically clean rules and group references on strategy group or proxy delete/rename (v2.11.1)</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>1</span></a>
-  <a href="#release-fixed">🐛 问题修复 <span>4</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
-
-<section class="msm-release-section msm-release-section--added">
-
-### 🆕 新增功能 {#release-added}
-
-- 实现 Docker 容器在线自升级与 MSM 定时自动更新 / Implement Docker container online self-upgrade and scheduled MSM auto-update
-
-</section>
 
 <section class="msm-release-section msm-release-section--fixed">
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复网络工具全栈缺陷并完成 18 项工具 UI 视觉与交互重构 / Fix full-stack network tools bugs and refactor UI/UX across all 18 tools
-- 修复 darwin 跨平台编译文件名约束并升级版本至 v2.11.0
-- 补齐 Linux Clash TUN 四条公共 DNS 路由并无损保留自定义 TUN 网段 (v2.10.21) / Cover all 4 public DNS /32 routes in Linux TUN, align dns-hijack with route-address, and preserve custom TUN routes (v2.10.21)
-- 修复 SSL 证书链校验、WHOIS RDAP 竞态、双 STUN NAT 类型判定、RFC 7050 DNS64/NAT64 合成检测、DNS PTR/SRV/CAA/EDNS0、路由探测串包及元数据直连 SSRF 代理绕过
+- 策略组与节点删除/重命名时原子清理分流规则及关联引用并升级至 v2.11.1 / Atomically clean rules and group references on strategy group or proxy delete/rename (v2.11.1)
 
 </section>
 
@@ -86,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-07T08:46:14Z 之后的 2 个提交中整理（纳入当前合并分支的 6 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-07T13:01:18Z 之后的 1 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`4de6223`](https://github.com/msm9527/msm/commit/4de6223fe092c993010f08027f118fcc7cbba161)
-- **提交信息**：chore(release): 合并 dev 发布 v2.11.0 / Merge branch 'dev' into main for v2.11.0
+- **源提交**： [`b600558`](https://github.com/msm9527/msm/commit/b600558efdfd152d3acba619c3828642822e60a9)
+- **提交信息**：chore(release): 合并 dev 发布 v2.11.1 / Merge branch 'dev' into main for v2.11.1
 - **提交作者**：msm
-- **提交时间**：2026-12-07 20:50:45 CST
+- **提交时间**：2026-12-07 22:14:49 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -105,6 +77,36 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.11.0 · 2026-12-07 20:50 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.11.0" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 实现 Docker 容器在线自升级与 MSM 定时自动更新 / Implement Docker container online self-upgrade and scheduled MSM auto-update
+- 修复网络工具全栈缺陷并完成 18 项工具 UI 视觉与交互重构 / Fix full-stack network tools bugs and refactor UI/UX across all 18 tools
+- 修复 darwin 跨平台编译文件名约束并升级版本至 v2.11.0
+- 补齐 Linux Clash TUN 四条公共 DNS 路由并无损保留自定义 TUN 网段 (v2.10.21) / Cover all 4 public DNS /32 routes in Linux TUN, align dns-hijack with route-address, and preserve custom TUN routes (v2.10.21)
+- 修复 SSL 证书链校验、WHOIS RDAP 竞态、双 STUN NAT 类型判定、RFC 7050 DNS64/NAT64 合成检测、DNS PTR/SRV/CAA/EDNS0、路由探测串包及元数据直连 SSRF 代理绕过
+
+**🆕 新增功能**
+
+- 实现 Docker 容器在线自升级与 MSM 定时自动更新 / Implement Docker container online self-upgrade and scheduled MSM auto-update
+
+**🐛 问题修复**
+
+- 修复网络工具全栈缺陷并完成 18 项工具 UI 视觉与交互重构 / Fix full-stack network tools bugs and refactor UI/UX across all 18 tools
+- 修复 darwin 跨平台编译文件名约束并升级版本至 v2.11.0
+- 补齐 Linux Clash TUN 四条公共 DNS 路由并无损保留自定义 TUN 网段 (v2.10.21) / Cover all 4 public DNS /32 routes in Linux TUN, align dns-hijack with route-address, and preserve custom TUN routes (v2.10.21)
+- 修复 SSL 证书链校验、WHOIS RDAP 竞态、双 STUN NAT 类型判定、RFC 7050 DNS64/NAT64 合成检测、DNS PTR/SRV/CAA/EDNS0、路由探测串包及元数据直连 SSRF 代理绕过
+
+**📌 升级提醒**
+
+- 从 2026-12-07T08:46:14Z 之后的 2 个提交中整理（纳入当前合并分支的 6 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.10.20 · 2026-12-07 16:38 · 稳定版
 
