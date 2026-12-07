@@ -13,57 +13,44 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.10.16" data-release-date="2026-12-07 00:31:18 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.10.16">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.10.17" data-release-date="2026-12-07 08:51:15 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.10.17">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.10.16</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.10.17</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.16" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.17" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>2 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>2 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 00:31:18 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 08:51:15 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlkIzmraXlrozlloQgRG9ja2VyIOeuoeeQhiBVSeOAgeWtkOiKgueCueWHreaNrui9ruaNouS4jiBBZ2VudCDniYjmnKzpgI/kvKAgKHYyLjEwLjE2IC8gQWdlbnQgdjIuNC4xKSIsIi0g5ZCM5q2l5LuT5bqTIERvY2tlciAvIEFnZW50IC8g5byA5Y+R5oyH5Y2X5paH5qGj77yM5Y2H57qn5Li754mI5pys6IezIDIuMTAuMTbjgIHni6znq4sgQWdlbnQg54mI5pys6IezIDIuNC4xIl0sIm1ham9yIjpbXSwiYWRkZWQiOlsiLSDlkIzmraXlrozlloQgRG9ja2VyIOeuoeeQhiBVSeOAgeWtkOiKgueCueWHreaNrui9ruaNouS4jiBBZ2VudCDniYjmnKzpgI/kvKAgKHYyLjEwLjE2IC8gQWdlbnQgdjIuNC4xKSJdLCJjaGFuZ2VkIjpbIi0g5ZCM5q2l5LuT5bqTIERvY2tlciAvIEFnZW50IC8g5byA5Y+R5oyH5Y2X5paH5qGj77yM5Y2H57qn5Li754mI5pys6IezIDIuMTAuMTbjgIHni6znq4sgQWdlbnQg54mI5pys6IezIDIuNC4xIl0sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOltdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTA2VDE1OjMwOjQ2WiDkuYvlkI7nmoQgMSDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIiwiLSDop4TliJnmkZjopoHmnKrph4fnlKjlj6/og73ph43mlL7ljoblj7LnmoTlkIjlubbmj5DkuqTor7TmmI7vvJvov5npg6jliIblj5jljJbpnIDopoHnu5PlkIjkuKTkuKrlj5HluIPniYjmnKznmoTlh4Dlt67lvILmoLjlr7kiXX19 -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlpJblkJHpmqfpgZPkvJror53mjqXlhaXljbPml7bliLfmlrDoioLngrnniYjmnKzkuI7lrrnlmajmpoLop4jlubblj5HluIMgdjIuMTAuMTcgLyByZWZyZXNoIHR1bm5lbCBub2RlIG1ldGFkYXRhIGltbWVkaWF0ZWx5IG9uIHNlc3Npb24gY29ubmVjdCBhbmQgYnVtcCB0byB2Mi4xMC4xNyJdLCJtYWpvciI6W10sImFkZGVkIjpbXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDlpJblkJHpmqfpgZPkvJror53mjqXlhaXljbPml7bliLfmlrDoioLngrnniYjmnKzkuI7lrrnlmajmpoLop4jlubblj5HluIMgdjIuMTAuMTcgLyByZWZyZXNoIHR1bm5lbCBub2RlIG1ldGFkYXRhIGltbWVkaWF0ZWx5IG9uIHNlc3Npb24gY29ubmVjdCBhbmQgYnVtcCB0byB2Mi4xMC4xNyJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTA2VDE2OjQwOjIzWiDkuYvlkI7nmoQgMSDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIiwiLSDop4TliJnmkZjopoHmnKrph4fnlKjlj6/og73ph43mlL7ljoblj7LnmoTlkIjlubbmj5DkuqTor7TmmI7vvJvov5npg6jliIblj5jljJbpnIDopoHnu5PlkIjkuKTkuKrlj5HluIPniYjmnKznmoTlh4Dlt67lvILmoLjlr7kiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>同步完善 Docker 管理 UI、子节点凭据轮换与 Agent 版本透传 (v2.10.16 / Agent v2.4.1)</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>同步仓库 Docker / Agent / 开发指南文档，升级主版本至 2.10.16、独立 Agent 版本至 2.4.1</p>
+    <p>外向隧道会话接入即时刷新节点版本与容器概览并发布 v2.10.17 / refresh tunnel node metadata immediately on session connect and bump to v2.10.17</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>1</span></a>
-  <a href="#release-changed">✨ 功能增强 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--added">
+<section class="msm-release-section msm-release-section--fixed">
 
-### 🆕 新增功能 {#release-added}
+### 🐛 问题修复 {#release-fixed}
 
-- 同步完善 Docker 管理 UI、子节点凭据轮换与 Agent 版本透传 (v2.10.16 / Agent v2.4.1)
-
-</section>
-
-<section class="msm-release-section msm-release-section--changed">
-
-### ✨ 功能增强 {#release-changed}
-
-- 同步仓库 Docker / Agent / 开发指南文档，升级主版本至 2.10.16、独立 Agent 版本至 2.4.1
+- 外向隧道会话接入即时刷新节点版本与容器概览并发布 v2.10.17 / refresh tunnel node metadata immediately on session connect and bump to v2.10.17
 
 </section>
 
@@ -71,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-06T15:30:46Z 之后的 1 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-06T16:40:23Z 之后的 1 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`05ca83c`](https://github.com/msm9527/msm/commit/05ca83c055f196672695f5af71e53d2075b6e849)
-- **提交信息**：chore(release): 合并 dev 发布 v2.10.16 与 Agent v2.4.1 / Merge dev for v2.10.16 & Agent v2.4.1
+- **源提交**： [`d27d424`](https://github.com/msm9527/msm/commit/d27d424bc00ed3ba49c01c98eb10636e1a99574c)
+- **提交信息**：chore(release): 合并 dev 发布 v2.10.17 / merge dev for v2.10.17 release
 - **提交作者**：msm
-- **提交时间**：2026-12-07 00:31:18 CST
+- **提交时间**：2026-12-07 08:51:15 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -90,6 +77,30 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.10.16 · 2026-12-07 00:31 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.16" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 同步完善 Docker 管理 UI、子节点凭据轮换与 Agent 版本透传 (v2.10.16 / Agent v2.4.1)
+- 同步仓库 Docker / Agent / 开发指南文档，升级主版本至 2.10.16、独立 Agent 版本至 2.4.1
+
+**🆕 新增功能**
+
+- 同步完善 Docker 管理 UI、子节点凭据轮换与 Agent 版本透传 (v2.10.16 / Agent v2.4.1)
+
+**✨ 功能增强**
+
+- 同步仓库 Docker / Agent / 开发指南文档，升级主版本至 2.10.16、独立 Agent 版本至 2.4.1
+
+**📌 升级提醒**
+
+- 从 2026-12-06T15:30:46Z 之后的 1 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.10.15 · 2026-12-06 23:20 · 稳定版
 
