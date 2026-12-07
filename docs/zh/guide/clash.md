@@ -118,6 +118,7 @@ proxy-groups:
 ## 配置注意事项
 
 - FakeIP IPv4 / IPv6 网段与 DNS 监听端口必须与 MosDNS 及主路由静态路由保持一致
+- Linux TUN 模式下，MSM（`2.10.21+`）默认将 `8.8.8.8/32`、`8.8.4.4/32`、`1.1.1.1/32`、`1.0.0.1/32` 同时写入 `tun.dns-hijack` 与 `tun.route-address`，自动校验 `dns-hijack` 具体 IP 目标在 `route-address` 中的覆盖关系，并在启动对账、保存设置、模板同步及内核切换/升级时无损保留用户追加的 `route-address`、`route-exclude-address` 与 `device`/`mtu` 等自定义 TUN 参数
 - Smart 专用字段（如 `type: smart`、`uselightgbm`、`policy-priority`）不能残留在 Meta / Alpha 配置中
 - 混用结构化编辑与原始 YAML 编辑后，保存前建议查看差异预览
 - 不要让 Clash 与 Sing-Box 同时接管透明代理网络

@@ -49,7 +49,9 @@ read -r -d '' IPV4_FAKEIP_ROUTES << EOF || true
 # MosDNS 和 Clash FakeIP 路由
 $FAKEIP_V4_ROUTE
 8.8.8.8/32
+8.8.4.4/32
 1.1.1.1/32
+1.0.0.1/32
 EOF
 
 read -r -d '' IPV4_TELEGRAM_ROUTES << 'EOF' || true
