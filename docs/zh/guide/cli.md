@@ -67,18 +67,19 @@ sudo msm service recover-dns
 
 ## 在线更新与回滚（`msm update`）
 
-除 Docker 容器部署外，二进制安装的 MSM 可直接通过命令行完成版本检查、下载、安装与回滚：
+宿主机二进制、OpenWrt 软件包及已挂载 `/var/run/docker.sock` 的 Docker 容器部署均可通过命令行完成版本检查、下载/拉取、安装与更新策略配置（`rollback` 用于宿主机二进制原子回退槽位；Docker 在线升级在容器重建失败时内置健康检查自动回滚）：
 
 ```bash
 msm update status      # 查看当前版本与最近更新状态
 msm update releases    # 列出可用发布版本
 msm update check       # 检查是否有新版本
-msm update download    # 仅下载并校验目标版本包
-msm update install     # 下载并安装更新
+msm update download    # 仅下载校验更新包（Docker 模式下自动拉取目标镜像）
+msm update install     # 安装已下载更新并触发重启 / 容器无损重建
 msm update force       # 强制重装指定或最新版本
 msm update cancel      # 取消正在进行的更新任务
-msm update rollback    # 回滚至升级前保留的旧版本二进制
-msm update config      # 查看或修改更新通道与镜像源设置
+msm update rollback    # 回滚至升级前保留的旧版本二进制与数据快照
+msm update config      # 查看或修改更新通道、自动下载与自动更新策略
+msm update config --auto-check=true --auto-update=true  # 开启同主版本定时自动更新
 ```
 
 ## 系统诊断与密码重置

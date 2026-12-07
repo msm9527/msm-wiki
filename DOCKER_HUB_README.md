@@ -66,5 +66,8 @@ docker run -d \
 | `MSM_PORT` | `7777` | 管理面板监听端口 |
 | `MSM_CONFIG_DIR` | `/opt/msm` | 配置、数据库与受管组件数据目录 |
 | `TZ` | `Asia/Shanghai` | 容器时区 |
+| `MSM_DOCKER_SELF_UPDATE` | `1`（挂载 `docker.sock` 时自动启用） | 设为 `0` 可禁用面板内 Docker 在线自升级与自动重建 |
+
+> 挂载 `-v /var/run/docker.sock:/var/run/docker.sock:ro` 后，除启用本机 Docker Center 外，还可在 **系统设置 → 系统更新** 中一键在线拉取新版镜像、无损重建容器并在健康检查失败时自动回滚至原容器。
 
 更多 Compose 示例、Docker Socket 挂载权限与子节点 Agent 配置详见 [Docker 部署指南](https://doc.msmbox.net/zh/guide/docker) 与 [Docker 管理文档](https://doc.msmbox.net/zh/guide/docker-center)。

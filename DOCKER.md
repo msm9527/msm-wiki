@@ -27,7 +27,7 @@ services:
     volumes:
       - ./data/msm:/opt/msm
       - ./logs/msm:/var/log/msm
-      # 如需通过本机 Docker Center 管理宿主机容器，取消下一行注释：
+      # 如需通过本机 Docker Center 管理宿主机容器或启用面板内一键在线自升级，取消下一行注释：
       # - /var/run/docker.sock:/var/run/docker.sock:ro
 ```
 

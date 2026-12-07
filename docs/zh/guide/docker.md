@@ -48,7 +48,7 @@ services:
       TZ: ${TZ:-Asia/Shanghai}
     volumes:
       - ${MSM_DATA_DIR:-./data}:/opt/msm
-      # 如需通过本机 Docker 管理宿主机容器，按需取消下方注释（仅在可信环境使用）：
+      # 如需通过本机 Docker 管理宿主机容器或启用面板内一键在线自升级，按需取消下方注释（仅在可信环境使用）：
       # - /var/run/docker.sock:/var/run/docker.sock:ro
 ```
 
@@ -165,9 +165,22 @@ services:
 
 不要把 `JWT_SECRET`、DNS 凭据、Cloudflare Token、证书私钥或代理订阅直接写入镜像层。备份前确认后台任务已结束，恢复时使用相同或兼容版本。
 
-## 更新镜像
+## 更新镜像与面板内在线自升级
 
-Docker 部署不支持在 Web 页面内自更新 MSM 主二进制，请通过拉取新镜像并重建容器完成升级：
+### 面板内一键在线自升级（需挂载 Docker Socket）
+
+只要 MSM 容器挂载了宿主机 `/var/run/docker.sock`（支持只读挂载 `:ro`）或配置了 `DOCKER_HOST`，即可在 **系统设置 → 系统更新** 中直接点击 **立即更新**（或开启同主版本 **自动安装并重启更新**），无需登录宿主机 SSH：
+
+- 自动拉取匹配架构的新版镜像（保留官方 `msmbox/msm` 与自定义镜像代理/私有仓库前缀）
+- 升级前自动创建配置备份，并通过一次性临时升级容器无损重建当前容器（完整保留卷挂载、端口、网络/静态 IP/别名、环境变量、Capabilities 与标签）
+- 自动观察新容器健康检查；如启动失败或变为 `unhealthy`，立即自动清理失败容器并恢复重启原容器
+- 如需在已挂载 `docker.sock` 时禁用面板自升级，可设置环境变量 `MSM_DOCKER_SELF_UPDATE=0`
+
+> 使用 Docker Compose 启动时，面板在线升级会立即生效；后续如需在宿主机再次执行 `docker compose up -d`，请先同步更新 `.env` 中的 `MSM_IMAGE` 版本标签。
+
+### 宿主机命令行手动更新
+
+未挂载 `/var/run/docker.sock` 或希望直接通过宿主机 Compose 文件升级时，执行：
 
 ```bash
 docker compose pull
@@ -198,9 +211,9 @@ ss -lntup | grep ':53 '
 
 在容器内直接测试源站连通性。Bridge 模式不要使用 `127.0.0.1` 指代宿主机，应使用宿主机局域网 IP、Docker 网桥网关或同网络容器名。
 
-### Web 页面提示 Docker 部署不支持自更新
+### Web 页面提示未检测到 Docker Socket 或暂不支持在线自升级
 
-这是容器部署的安全设计，用于避免容器重建后二进制回退。更新 `.env` 镜像标签并执行 `docker compose up -d` 即可。
+面板内在线重建容器依赖访问宿主机 Docker Engine API。若容器未挂载 `/var/run/docker.sock`、设置了 `MSM_DOCKER_SELF_UPDATE=0`、使用了退出自动删除（`--rm` / `AutoRemove`）或运行在无仓库标签的本地临时镜像上，系统会自动降级为宿主机手动更新提示。如需启用面板内一键升级，为容器挂载 `-v /var/run/docker.sock:/var/run/docker.sock:ro` 后重建一次即可；否则直接更新 `.env` 镜像标签并执行 `docker compose pull && docker compose up -d`。
 
 ## 支持的架构
 
