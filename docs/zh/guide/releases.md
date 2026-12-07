@@ -13,44 +13,44 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ## 🚀 最新稳定版本
 
-<div class="msm-release-hero msm-release-hero--stable" data-version="2.10.19" data-release-date="2026-12-07 13:41:04 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.10.19">
+<div class="msm-release-hero msm-release-hero--stable" data-version="2.10.20" data-release-date="2026-12-07 16:38:40 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/2.10.20">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.10.19</code></h3>
+    <h3 class="msm-release-version"><span>稳定版</span> <code>v2.10.20</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.19" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.20" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/install.html">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 13:41:04 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 16:38:40 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlkIzmraXov5znq6/lrZDoioLngrnlrrnlmajnvJbovpHph43lu7rlkI7nmoToh6rliqjmm7TmlrDnrZbnlaXph43nu5Hlubblj5HluIMgdjIuMTAuMTkgLyBzeW5jIGh1YiBhdXRvLXVwZGF0ZSBwb2xpY3kgcmViaW5kaW5nIG9uIHJlbW90ZSBjb250YWluZXIgZWRpdC1yZWNyZWF0ZSBhbmQgYnVtcCB2Mi4xMC4xOSJdLCJtYWpvciI6W10sImFkZGVkIjpbXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDlkIzmraXov5znq6/lrZDoioLngrnlrrnlmajnvJbovpHph43lu7rlkI7nmoToh6rliqjmm7TmlrDnrZbnlaXph43nu5Hlubblj5HluIMgdjIuMTAuMTkgLyBzeW5jIGh1YiBhdXRvLXVwZGF0ZSBwb2xpY3kgcmViaW5kaW5nIG9uIHJlbW90ZSBjb250YWluZXIgZWRpdC1yZWNyZWF0ZSBhbmQgYnVtcCB2Mi4xMC4xOSJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTA3VDA1OjEwOjMxWiDkuYvlkI7nmoQgMSDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIiwiLSDop4TliJnmkZjopoHmnKrph4fnlKjlj6/og73ph43mlL7ljoblj7LnmoTlkIjlubbmj5DkuqTor7TmmI7vvJvov5npg6jliIblj5jljJbpnIDopoHnu5PlkIjkuKTkuKrlj5HluIPniYjmnKznmoTlh4Dlt67lvILmoLjlr7kiXX19 -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlkIzmraXlrozlloQgRG9ja2VyIOeuoeeQhueVjOmdouaPkOekuuOAgeiHquaEiOS4juS6jOi/m+WItuW8leWvvOaWh+ahiOWPiuaWh+aho+W5tuWPkeW4gyB2Mi4xMC4yMCAvIHN5bmMgRG9ja2VyIENlbnRlciBVSSBwcm9tcHRzLCBhdXRvaGVhbCAmIGJpbmFyeSBpbnN0YWxsIGd1aWRlcywgYW5kIGRvY3MgZm9yIHYyLjEwLjIwIl0sIm1ham9yIjpbXSwiYWRkZWQiOlsiLSDlkIzmraXlrozlloQgRG9ja2VyIOeuoeeQhueVjOmdouaPkOekuuOAgeiHquaEiOS4juS6jOi/m+WItuW8leWvvOaWh+ahiOWPiuaWh+aho+W5tuWPkeW4gyB2Mi4xMC4yMCAvIHN5bmMgRG9ja2VyIENlbnRlciBVSSBwcm9tcHRzLCBhdXRvaGVhbCAmIGJpbmFyeSBpbnN0YWxsIGd1aWRlcywgYW5kIGRvY3MgZm9yIHYyLjEwLjIwIl0sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wN1QwNTo0OToxMVog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDIg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSIsIi0g6KeE5YiZ5pGY6KaB5pyq6YeH55So5Y+v6IO96YeN5pS+5Y6G5Y+y55qE5ZCI5bm25o+Q5Lqk6K+05piO77yb6L+Z6YOo5YiG5Y+Y5YyW6ZyA6KaB57uT5ZCI5Lik5Liq5Y+R5biD54mI5pys55qE5YeA5beu5byC5qC45a+5Il19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>同步远端子节点容器编辑重建后的自动更新策略重绑并发布 v2.10.19 / sync hub auto-update policy rebinding on remote container edit-recreate and bump v2.10.19</p>
+    <p>同步完善 Docker 管理界面提示、自愈与二进制引导文案及文档并发布 v2.10.20 / sync Docker Center UI prompts, autoheal &amp; binary install guides, and docs for v2.10.20</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
+  <a href="#release-added">🆕 新增功能 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>2</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--fixed">
+<section class="msm-release-section msm-release-section--added">
 
-### 🐛 问题修复 {#release-fixed}
+### 🆕 新增功能 {#release-added}
 
-- 同步远端子节点容器编辑重建后的自动更新策略重绑并发布 v2.10.19 / sync hub auto-update policy rebinding on remote container edit-recreate and bump v2.10.19
+- 同步完善 Docker 管理界面提示、自愈与二进制引导文案及文档并发布 v2.10.20 / sync Docker Center UI prompts, autoheal & binary install guides, and docs for v2.10.20
 
 </section>
 
@@ -58,17 +58,17 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-07T05:10:31Z 之后的 1 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-07T05:49:11Z 之后的 1 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 - 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：stable（稳定版）
-- **源提交**： [`d958496`](https://github.com/msm9527/msm/commit/d958496f4ef5699df554394b9a4ca8a00b5bd372)
-- **提交信息**：chore(release): 合并 dev 发布 v2.10.19 / merge dev for v2.10.19 release
+- **源提交**： [`1601b9f`](https://github.com/msm9527/msm/commit/1601b9fdc685fddc896af23f3dd4135de3d90367)
+- **提交信息**：chore(release): 合并 dev 发布 v2.10.20 / merge dev for v2.10.20 release
 - **提交作者**：msm
-- **提交时间**：2026-12-07 13:41:04 CST
+- **提交时间**：2026-12-07 16:38:40 CST
 - **下载说明**：同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -77,6 +77,25 @@ description: MSM 稳定版亮点、完整更新、升级提醒与历史发布记
 ## 📚 历史版本
 
 > 下面仅列出最近几个版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details 2.10.19 · 2026-12-07 13:41 · 稳定版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/2.10.19" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 同步远端子节点容器编辑重建后的自动更新策略重绑并发布 v2.10.19 / sync hub auto-update policy rebinding on remote container edit-recreate and bump v2.10.19
+
+**🐛 问题修复**
+
+- 同步远端子节点容器编辑重建后的自动更新策略重绑并发布 v2.10.19 / sync hub auto-update policy rebinding on remote container edit-recreate and bump v2.10.19
+
+**📌 升级提醒**
+
+- 从 2026-12-07T05:10:31Z 之后的 1 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 规则摘要未采用可能重放历史的合并提交说明；这部分变化需要结合两个发布版本的净差异核对
+
+:::
 
 ::: details 2.10.18 · 2026-12-07 13:03 · 稳定版
 
