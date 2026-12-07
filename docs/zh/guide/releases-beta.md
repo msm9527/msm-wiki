@@ -13,44 +13,44 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.18" data-release-date="2026-12-07 13:02:58 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.18">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.10.19" data-release-date="2026-12-07 13:40:59 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.19">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.18</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.10.19</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.18" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.19" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 13:02:58 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-07 13:40:59 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmt7HluqblrozlloQgRG9ja2VyIOeuoeeQhuOAgeWklumDqOWuueWZqC9Db21wb3NlIOabtOaWsOe8lui+kee6s+euoeS4jiBBUk0vTFhDIOWGt+WQr+WKqOS8mOWMliAodjIuMTAuMTggLyBBZ2VudCB2Mi40LjIpIl0sIm1ham9yIjpbXSwiYWRkZWQiOlsiLSDmt7HluqblrozlloQgRG9ja2VyIOeuoeeQhuOAgeWklumDqOWuueWZqC9Db21wb3NlIOabtOaWsOe8lui+kee6s+euoeS4jiBBUk0vTFhDIOWGt+WQr+WKqOS8mOWMliAodjIuMTAuMTggLyBBZ2VudCB2Mi40LjIpIl0sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wN1QwMTowMDowMlog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDEg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDlkIzmraXov5znq6/lrZDoioLngrnlrrnlmajnvJbovpHph43lu7rlkI7nmoToh6rliqjmm7TmlrDnrZbnlaXph43nu5Hlubblj5HluIMgdjIuMTAuMTkgLyBzeW5jIGh1YiBhdXRvLXVwZGF0ZSBwb2xpY3kgcmViaW5kaW5nIG9uIHJlbW90ZSBjb250YWluZXIgZWRpdC1yZWNyZWF0ZSBhbmQgYnVtcCB2Mi4xMC4xOSJdLCJtYWpvciI6W10sImFkZGVkIjpbXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDlkIzmraXov5znq6/lrZDoioLngrnlrrnlmajnvJbovpHph43lu7rlkI7nmoToh6rliqjmm7TmlrDnrZbnlaXph43nu5Hlubblj5HluIMgdjIuMTAuMTkgLyBzeW5jIGh1YiBhdXRvLXVwZGF0ZSBwb2xpY3kgcmViaW5kaW5nIG9uIHJlbW90ZSBjb250YWluZXIgZWRpdC1yZWNyZWF0ZSBhbmQgYnVtcCB2Mi4xMC4xOSJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTA3VDA1OjEyOjM5WiDkuYvlkI7nmoQgMSDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMSDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>深度完善 Docker 管理、外部容器/Compose 更新编辑纳管与 ARM/LXC 冷启动优化 (v2.10.18 / Agent v2.4.2)</p>
+    <p>同步远端子节点容器编辑重建后的自动更新策略重绑并发布 v2.10.19 / sync hub auto-update policy rebinding on remote container edit-recreate and bump v2.10.19</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>1</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--added">
+<section class="msm-release-section msm-release-section--fixed">
 
-### 🆕 新增功能 {#release-added}
+### 🐛 问题修复 {#release-fixed}
 
-- 深度完善 Docker 管理、外部容器/Compose 更新编辑纳管与 ARM/LXC 冷启动优化 (v2.10.18 / Agent v2.4.2)
+- 同步远端子节点容器编辑重建后的自动更新策略重绑并发布 v2.10.19 / sync hub auto-update policy rebinding on remote container edit-recreate and bump v2.10.19
 
 </section>
 
@@ -58,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-07T01:00:02Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-07T05:12:39Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`6e7ee27`](https://github.com/msm9527/msm/commit/6e7ee27fc11147cf43c17794edaf5369255e093e)
-- **提交信息**：feat(dockercenter): 深度完善 Docker 管理、外部容器/Compose 更新编辑纳管与 ARM/LXC 冷启动优化 (v2.10.18 / Agent v2.4.2)
+- **源提交**： [`19fb020`](https://github.com/msm9527/msm/commit/19fb020462ee65931f62de22197c94fc1e5eec1f)
+- **提交信息**：fix(docker): 同步远端子节点容器编辑重建后的自动更新策略重绑并发布 v2.10.19 / sync hub auto-update policy rebinding on remote container edit-recreate and bump v2.10.19
 - **提交作者**：msm
-- **提交时间**：2026-12-07 13:02:58 CST
+- **提交时间**：2026-12-07 13:40:59 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +76,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.10.18 · 2026-12-07 13:02 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.10.18" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 深度完善 Docker 管理、外部容器/Compose 更新编辑纳管与 ARM/LXC 冷启动优化 (v2.10.18 / Agent v2.4.2)
+
+**🆕 新增功能**
+
+- 深度完善 Docker 管理、外部容器/Compose 更新编辑纳管与 ARM/LXC 冷启动优化 (v2.10.18 / Agent v2.4.2)
+
+**📌 升级提醒**
+
+- 从 2026-12-07T01:00:02Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.10.17 · 2026-12-07 01:14 · Beta 版
 
