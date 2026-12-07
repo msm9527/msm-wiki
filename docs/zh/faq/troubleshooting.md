@@ -90,6 +90,8 @@ sudo msm service recover-dns
   ```
   - 主动回连模式：确认子节点能解析并访问控制端 URL（不能填写 `127.0.0.1` / `localhost`），且证书受系统 CA 或 `MSM_AGENT_CONTROLLER_CA` 信任；局域网使用 HTTP 时需显式开启 `MSM_AGENT_ALLOW_INSECURE_CONTROLLER_HTTP=true`。
   - HTTPS 直连模式：确认控制端可访问子节点 `7788` 端口且 TLS 证书匹配。
+- **ARM / LXC 子节点冷启动 CPU 偏高或不支持外部 Compose 更新**：在子节点拉取最新 `msmbox/msm-agent:latest`（`2.4.2+`）重建 Agent 容器，并保持 `--cpus="0.50" --memory="128m" -e GOMAXPROCS=1 -e GOMEMLIMIT=96MiB`。
+- **容器化 Agent 上外部 Compose 无法原位写回原文件**：未挂载宿主外部编排目录时，默认支持无文件启停/拉取更新以及自动还原 YAML 后「纳管至 MSM 并应用」；如需原位写回宿主原编排文件，将该宿主机目录按相同绝对路径挂载进 Agent 容器（或改用独立二进制运行）即可。
 
 ## 7. macOS 桌面应用或 CLI 被系统拦截
 
