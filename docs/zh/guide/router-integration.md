@@ -61,7 +61,7 @@ FakeIP 地址池必须和 MSM 中 MosDNS / 当前活动代理核心实际启用�
 ::: warning 适用条件：Linux TUN 模式与 `nftables`（`TProxy + Redirect`）模式的接管差异
 上述四条 `/32` 静态路由把终端发往 Google / Cloudflare 公共 DNS IP 的报文转交给 `{MSM主机IPv4}` 后，MSM 主机侧的实际接管行为取决于当前透明代理模式：
 
-- **Linux TUN 模式（及 macOS TUN）**：MSM 默认在 `tun.route-address`（内核路由表 `2022`）与 `tun.dns-hijack`（Sing-Box 为 `hijack-dns` 路由规则）中同时覆盖 `8.8.8.8/32`、`8.8.4.4/32`、`1.1.1.1/32`、`1.0.0.1/32` 四条目标（自 **MSM `2.10.21`** 起补齐全部四条并对 `dns-hijack` 与 `route-address` 自动做覆盖一致性校验；启动对账、保存设置、模板同步与核心升级均无损保留用户追加的自定义 TUN 网段与 `device`/`mtu` 等参数）。在此模式下，发往这四个 IP 的 **明文 `UDP/TCP 53`**（由 TUN DNS 劫持返回 FakeIP）以及 **DoH `443` / DoT `853`** 都会直接进入 TUN，不会折返主路由。
+- **Linux TUN 模式（及 macOS TUN）**：MSM 默认在 `tun.route-address`（内核路由表 `2022`）与 `tun.dns-hijack`（Sing-Box 为 `hijack-dns` 路由规则）中同时覆盖 `8.8.8.8/32`、`8.8.4.4/32`、`1.1.1.1/32`、`1.0.0.1/32` 四条目标（自 **MSM `2.11.0`** 起补齐全部四条并对 `dns-hijack` 与 `route-address` 自动做覆盖一致性校验；启动对账、保存设置、模板同步与核心升级均无损保留用户追加的自定义 TUN 网段与 `device`/`mtu` 等参数）。在此模式下，发往这四个 IP 的 **明文 `UDP/TCP 53`**（由 TUN DNS 劫持返回 FakeIP）以及 **DoH `443` / DoT `853`** 都会直接进入 TUN，不会折返主路由。
 - **Linux `nftables` 模式（默认 `TProxy + Redirect`）**：MSM 受管 `nftables` 链默认对 `UDP/TCP 53` 放行（`dport 53 return`，避免劫持本机 MosDNS 上游查询），因此这四条 `/32` 静态路由在 `nftables` 模式下**仅接管发往它们的 DoH（`443`）/ DoT（`853`）等非 53 端口流量**。若局域网终端写死了 `8.8.8.8:53` 等明文 DNS 且主路由未做 53 端口重定向，明文 `UDP/TCP 53` 报文到达 MSM 后会按默认网关折返主路由并超时；此时请在主路由配置 **LAN `UDP/TCP 53` DNAT 重定向至 `{MSM主机IPv4}:53`**（由 MosDNS 直接应答并保留真实客户端 IP），或将 MSM 切换为 **TUN 模式**。
 :::
 
@@ -139,7 +139,7 @@ MSM 文档统一按“主路由直接添加静态路由”来写：
 
 抓包可见报文在主路由与 MSM 之间出现 `主路由 → MSM → 主路由`（TTL 递减）折返，通常对应以下两种情况：
 
-1. **Linux Clash TUN 模式运行在 MSM `2.10.21` 之前版本**：旧版默认 `tun.route-address` 仅写入了 `8.8.8.8/32` 和 `1.1.1.1/32`，漏掉了 `8.8.4.4/32` 与 `1.0.0.1/32`（且重启对账时可能覆盖手工追加的 TUN 网段），导致缺失的两条目标未进入路由表 `2022` 而按默认网关退回主路由。升级至 **MSM `2.10.21` 及以上版本**后会自动补齐四条 `/32`、校验 `dns-hijack` 与 `route-address` 一致性，并无损保留自定义 TUN 网段。
+1. **Linux Clash TUN 模式运行在 MSM `2.11.0` 之前版本**：旧版默认 `tun.route-address` 仅写入了 `8.8.8.8/32` 和 `1.1.1.1/32`，漏掉了 `8.8.4.4/32` 与 `1.0.0.1/32`（且重启对账时可能覆盖手工追加的 TUN 网段），导致缺失的两条目标未进入路由表 `2022` 而按默认网关退回主路由。升级至 **MSM `2.11.0` 及以上版本**后会自动补齐四条 `/32`、校验 `dns-hijack` 与 `route-address` 一致性，并无损保留自定义 TUN 网段。
 2. **MSM 运行在 Linux `nftables`（`TProxy + Redirect`）模式**：`nftables` 模式默认对 `UDP/TCP 53` 放行，四条 `/32` 静态路由只接管 DoH `443` / DoT `853`。如需接管硬编码明文 `:53` 请求，请在主路由将 LAN `UDP/TCP 53` DNAT 重定向到 `{MSM主机IPv4}:53`，或将 MSM 切换为 TUN 模式。
 
 ### 为什么开了 IPv6 还访问不了 AAAA 目标？
