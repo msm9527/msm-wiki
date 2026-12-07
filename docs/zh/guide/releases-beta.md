@@ -13,50 +13,44 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.2" data-release-date="2026-12-08 02:09:11 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.2">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.3" data-release-date="2026-12-08 06:52:23 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.3">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.2</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.3</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.2" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.3" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>4 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>4 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-08 02:09:11 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>3 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>3 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-08 06:52:23 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDph43mnoTlm5vorr7lpIflj6ror7vlhajlsYDlt6Hmo4Dlubbkv67lpI0gUHJvIOivr+mUgeS4juS9juWGheWtmCBDUFUg5bOw5YC8ICh2Mi4xMS4yIC8gYWdlbnQgdjIuNC4zKSIsIi0g5paw5aKeIC9kb2NrZXIvcGF0cm9sIOWbm+iuvuWkh+WFqOWxgOW3oeajgOmmluWxj+S4juW8guW4uOaXpeW/l+aKveWxie+8iOiHquWKqOi/h+a7pOW8guW4uOihjOOAgeS4pemHjeW6puaOkuW6j+OAgembtuiHquWKqOmVnOWDj+S7k+W6k+aJq+aPj++8iSIsIi0g56e76Zmk5YWo6YOo5a655ZmoL0NvbXBvc2Uv6ZWc5YOPL+WtmOWCqOWNty/nvZHnu5zmlrDlop7kuI7nvJbovpHlhaXlj6PvvIzlvJXlhaUgMzBzIFNXUiDoioLngrnotYTmupDnvJPlrZjmtojpmaTliIfpobXngbDpqqjmnrbkuI7ph43lpI3miavmj48iLCItIOS/ruWkjeWQr+WKqOacn+aOiOadg+awtOWQiOernuaAgeOAgVNRTGl0ZSDnnqzml7bnuYHlv5nor6/pmY3nuqfkuI4gaW5zdGFsbGF0aW9uX2lkIOWkp+Wwj+WGmeWMuemFjeWvvOiHtOeahCBQcm8g5LiT5bGe6K+v5o+Q56S6Il0sIm1ham9yIjpbXSwiYWRkZWQiOlsiLSDph43mnoTlm5vorr7lpIflj6ror7vlhajlsYDlt6Hmo4Dlubbkv67lpI0gUHJvIOivr+mUgeS4juS9juWGheWtmCBDUFUg5bOw5YC8ICh2Mi4xMS4yIC8gYWdlbnQgdjIuNC4zKSJdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOaWsOWiniAvZG9ja2VyL3BhdHJvbCDlm5vorr7lpIflhajlsYDlt6Hmo4DpppblsY/kuI7lvILluLjml6Xlv5fmir3lsYnvvIjoh6rliqjov4fmu6TlvILluLjooYzjgIHkuKXph43luqbmjpLluo/jgIHpm7boh6rliqjplZzlg4/ku5PlupPmiavmj4/vvIkiLCItIOS/ruWkjeWQr+WKqOacn+aOiOadg+awtOWQiOernuaAgeOAgVNRTGl0ZSDnnqzml7bnuYHlv5nor6/pmY3nuqfkuI4gaW5zdGFsbGF0aW9uX2lkIOWkp+Wwj+WGmeWMuemFjeWvvOiHtOeahCBQcm8g5LiT5bGe6K+v5o+Q56S6Il0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6WyItIOenu+mZpOWFqOmDqOWuueWZqC9Db21wb3NlL+mVnOWDjy/lrZjlgqjljbcv572R57uc5paw5aKe5LiO57yW6L6R5YWl5Y+j77yM5byV5YWlIDMwcyBTV1Ig6IqC54K56LWE5rqQ57yT5a2Y5raI6Zmk5YiH6aG154Gw6aqo5p625LiO6YeN5aSN5omr5o+PIl0sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDdUMTQ6MjY6MTBaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAxIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmlrDlop7lm5vorr7lpIflrprml7bplJnls7Doh6rliqjlt6Hmo4DkuI7ot6jmnLrmkZjopoHljrvph43lubbmlLbmlZvnlJzngrnlhoXlrZjpooTnrpcgKHYyLjExLjMgLyBhZ2VudCB2Mi40LjQpIiwiLSDmlrDlop7ot6jorr7lpIfml6Dnp4HmnInlh63mja7plZzlg4/ov5znq68gRGlnZXN0IOWFseS6q+WQjOatpe+8iC9kb2NrZXItYWdlbnQvcHJveHkvdXBkYXRlcy9mbGVldC1zeW5j77yJ77yM5raI6Zmk5aSa5py66YeN5aSN5p+l5bqTIiwiLSDmlrDlop7lhajlsYDlrprml7bplJnls7Doh6rliqjlt6Hmo4DkuI7kuInnuqfmiafooYznrZbnlaXvvIjku4XpnZnpu5jlt6Hmo4Dmj5DphpIgLyDot7Pov4fkv53miqTlkI3ljZXoh6rliqjmm7QgLyDku4Xnmb3lkI3ljZXoh6rliqjmm7TvvInlj4rpgJrnn6Xljrvph40iXSwibWFqb3IiOltdLCJhZGRlZCI6WyItIOaWsOWinuWbm+iuvuWkh+WumuaXtumUmeWzsOiHquWKqOW3oeajgOS4jui3qOacuuaRmOimgeWOu+mHjeW5tuaUtuaVm+eUnOeCueWGheWtmOmihOeulyAodjIuMTEuMyAvIGFnZW50IHYyLjQuNCkiLCItIOaWsOWinui3qOiuvuWkh+aXoOengeacieWHreaNrumVnOWDj+i/nOerryBEaWdlc3Qg5YWx5Lqr5ZCM5q2l77yIL2RvY2tlci1hZ2VudC9wcm94eS91cGRhdGVzL2ZsZWV0LXN5bmPvvInvvIzmtojpmaTlpJrmnLrph43lpI3mn6XlupMiLCItIOaWsOWinuWFqOWxgOWumuaXtumUmeWzsOiHquWKqOW3oeajgOS4juS4iee6p+aJp+ihjOetlueVpe+8iOS7hemdmem7mOW3oeajgOaPkOmGkiAvIOi3s+i/h+S/neaKpOWQjeWNleiHquWKqOabtCAvIOS7heeZveWQjeWNleiHquWKqOabtO+8ieWPiumAmuefpeWOu+mHjSJdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6W10sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDdUMTk6MDY6NDVaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAxIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>重构四设备只读全局巡检并修复 Pro 误锁与低内存 CPU 峰值 (v2.11.2 / agent v2.4.3)</p>
+    <p>新增四设备定时错峰自动巡检与跨机摘要去重并收敛甜点内存预算 (v2.11.3 / agent v2.4.4)</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>新增 /docker/patrol 四设备全局巡检首屏与异常日志抽屉（自动过滤异常行、严重度排序、零自动镜像仓库扫描）</p>
+    <p>新增跨设备无私有凭据镜像远端 Digest 共享同步（/docker-agent/proxy/updates/fleet-sync），消除多机重复查库</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">03</span>
-    <p>移除全部容器/Compose/镜像/存储卷/网络新增与编辑入口，引入 30s SWR 节点资源缓存消除切页灰骨架与重复扫描</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">04</span>
-    <p>修复启动期授权水合竞态、SQLite 瞬时繁忙误降级与 installation_id 大小写匹配导致的 Pro 专属误提示</p>
+    <p>新增全局定时错峰自动巡检与三级执行策略（仅静默巡检提醒 / 跳过保护名单自动更 / 仅白名单自动更）及通知去重</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>1</span></a>
-  <a href="#release-fixed">🐛 问题修复 <span>2</span></a>
-  <a href="#release-deprecated">⚠️ 兼容性变更 <span>1</span></a>
+  <a href="#release-added">🆕 新增功能 <span>3</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
@@ -64,24 +58,9 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 🆕 新增功能 {#release-added}
 
-- 重构四设备只读全局巡检并修复 Pro 误锁与低内存 CPU 峰值 (v2.11.2 / agent v2.4.3)
-
-</section>
-
-<section class="msm-release-section msm-release-section--fixed">
-
-### 🐛 问题修复 {#release-fixed}
-
-- 新增 /docker/patrol 四设备全局巡检首屏与异常日志抽屉（自动过滤异常行、严重度排序、零自动镜像仓库扫描）
-- 修复启动期授权水合竞态、SQLite 瞬时繁忙误降级与 installation_id 大小写匹配导致的 Pro 专属误提示
-
-</section>
-
-<section class="msm-release-section msm-release-section--deprecated">
-
-### ⚠️ 兼容性变更 {#release-deprecated}
-
-- 移除全部容器/Compose/镜像/存储卷/网络新增与编辑入口，引入 30s SWR 节点资源缓存消除切页灰骨架与重复扫描
+- 新增四设备定时错峰自动巡检与跨机摘要去重并收敛甜点内存预算 (v2.11.3 / agent v2.4.4)
+- 新增跨设备无私有凭据镜像远端 Digest 共享同步（/docker-agent/proxy/updates/fleet-sync），消除多机重复查库
+- 新增全局定时错峰自动巡检与三级执行策略（仅静默巡检提醒 / 跳过保护名单自动更 / 仅白名单自动更）及通知去重
 
 </section>
 
@@ -89,16 +68,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-07T14:26:10Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-07T19:06:45Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`8e5dcfb`](https://github.com/msm9527/msm/commit/8e5dcfb43ea60c145e3d3f838240e4f2258a3c24)
-- **提交信息**：feat(docker,license,runtime): 重构四设备只读全局巡检并根治 Pro 误锁与低内存 CPU 峰值 (v2.11.2 / agent v2.4.3)
+- **源提交**： [`b42b1fc3`](https://github.com/msm9527/msm/commit/b42b1fc33ab0c9ebb35a629e99a27511c32bc9e0)
+- **提交信息**：feat(docker,runtime): 新增四设备定时错峰自动巡检与跨机摘要去重并收敛甜点内存预算 (v2.11.3 / agent v2.4.4)
 - **提交作者**：msm
-- **提交时间**：2026-12-08 02:09:11 CST
+- **提交时间**：2026-12-08 06:52:23 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -107,6 +86,36 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.11.2 · 2026-12-08 02:09 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.2" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 重构四设备只读全局巡检并修复 Pro 误锁与低内存 CPU 峰值 (v2.11.2 / agent v2.4.3)
+- 新增 /docker/patrol 四设备全局巡检首屏与异常日志抽屉（自动过滤异常行、严重度排序、零自动镜像仓库扫描）
+- 移除全部容器/Compose/镜像/存储卷/网络新增与编辑入口，引入 30s SWR 节点资源缓存消除切页灰骨架与重复扫描
+- 修复启动期授权水合竞态、SQLite 瞬时繁忙误降级与 installation_id 大小写匹配导致的 Pro 专属误提示
+
+**🆕 新增功能**
+
+- 重构四设备只读全局巡检并修复 Pro 误锁与低内存 CPU 峰值 (v2.11.2 / agent v2.4.3)
+
+**🐛 问题修复**
+
+- 新增 /docker/patrol 四设备全局巡检首屏与异常日志抽屉（自动过滤异常行、严重度排序、零自动镜像仓库扫描）
+- 修复启动期授权水合竞态、SQLite 瞬时繁忙误降级与 installation_id 大小写匹配导致的 Pro 专属误提示
+
+**⚠️ 兼容性变更**
+
+- 移除全部容器/Compose/镜像/存储卷/网络新增与编辑入口，引入 30s SWR 节点资源缓存消除切页灰骨架与重复扫描
+
+**📌 升级提醒**
+
+- 从 2026-12-07T14:26:10Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.11.1 · 2026-12-07 22:14 · Beta 版
 
