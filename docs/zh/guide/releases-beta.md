@@ -13,57 +13,44 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.5" data-release-date="2026-12-08 18:05:00 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.5">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.6" data-release-date="2026-12-09 00:21:21 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.6">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.5</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.6</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.5" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.6" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>2 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>2 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-08 18:05:00 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-09 00:21:21 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkvJjljJYgQ2xhc2ggU21hcnQg5pWw5o2u6YeH6ZuG54q25oCB5bGV56S677yM5pSv5oyB5LiA6ZSu6Lez6L2s5bm25oyJIFNtYXJ0IOexu+Wei+etm+mAieetlueVpee7hCIsIi0g5L+u5aSNTGludXggVFVO5LiO5q6L55WZVFByb3h55LqM5qyh5Luj55CG5Yay56qB44CB6K6/6Zeu6ZO+6Lev56eB5pyJQ0Hor6/liKTlubbkvJjljJZTbWFydOmHh+agt+iBlOWKqCAodjIuMTEuNSkiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOlsiLSDkvJjljJYgQ2xhc2ggU21hcnQg5pWw5o2u6YeH6ZuG54q25oCB5bGV56S677yM5pSv5oyB5LiA6ZSu6Lez6L2s5bm25oyJIFNtYXJ0IOexu+Wei+etm+mAieetlueVpee7hCJdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSNTGludXggVFVO5LiO5q6L55WZVFByb3h55LqM5qyh5Luj55CG5Yay56qB44CB6K6/6Zeu6ZO+6Lev56eB5pyJQ0Hor6/liKTlubbkvJjljJZTbWFydOmHh+agt+iBlOWKqCAodjIuMTEuNSkiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wOFQwMToyNjoxMVog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDEg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI0gUHJvIOaOieaOiOadg+S4juWuueWZqC/ljYfnuqfkuKLmjojmnYPlubbnu5/kuIDlhajnq5nnlYzpnaLmjojmnYPpl6jmjqfpmLLor6/plIEgKHYyLjExLjYpIC8gRWxpbWluYXRlIFBybyBsaWNlbnNlIGRyb3BzIGFjcm9zcyByZXN0YXJ0cy9jb250YWluZXJzL3VwZGF0ZXMgYW5kIHVuaWZ5IGNyb3NzLXBhZ2UgUHJvIHN0YXR1cyBnYXRpbmcgKHYyLjExLjYpIl0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOS/ruWkjSBQcm8g5o6J5o6I5p2D5LiO5a655ZmoL+WNh+e6p+S4ouaOiOadg+W5tue7n+S4gOWFqOermeeVjOmdouaOiOadg+mXqOaOp+mYsuivr+mUgSAodjIuMTEuNikgLyBFbGltaW5hdGUgUHJvIGxpY2Vuc2UgZHJvcHMgYWNyb3NzIHJlc3RhcnRzL2NvbnRhaW5lcnMvdXBkYXRlcyBhbmQgdW5pZnkgY3Jvc3MtcGFnZSBQcm8gc3RhdHVzIGdhdGluZyAodjIuMTEuNikiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wOFQxMDoyMDoxOVog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDEg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>优化 Clash Smart 数据采集状态展示，支持一键跳转并按 Smart 类型筛选策略组</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>修复Linux TUN与残留TProxy二次代理冲突、访问链路私有CA误判并优化Smart采样联动 (v2.11.5)</p>
+    <p>修复 Pro 掉授权与容器/升级丢授权并统一全站界面授权门控防误锁 (v2.11.6) / Eliminate Pro license drops across restarts/containers/updates and unify cross-page Pro status gating (v2.11.6)</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-changed">✨ 功能增强 <span>1</span></a>
   <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
-
-<section class="msm-release-section msm-release-section--changed">
-
-### ✨ 功能增强 {#release-changed}
-
-- 优化 Clash Smart 数据采集状态展示，支持一键跳转并按 Smart 类型筛选策略组
-
-</section>
 
 <section class="msm-release-section msm-release-section--fixed">
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复Linux TUN与残留TProxy二次代理冲突、访问链路私有CA误判并优化Smart采样联动 (v2.11.5)
+- 修复 Pro 掉授权与容器/升级丢授权并统一全站界面授权门控防误锁 (v2.11.6) / Eliminate Pro license drops across restarts/containers/updates and unify cross-page Pro status gating (v2.11.6)
 
 </section>
 
@@ -71,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-08T01:26:11Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-08T10:20:19Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`f7efa07`](https://github.com/msm9527/msm/commit/f7efa0796008cd51f3de390a6bee88d3dea324b5)
-- **提交信息**：fix(network,diagnostics,proxy): 修复Linux TUN与残留TProxy二次代理冲突、访问链路私有CA误判并优化Smart采样联动 (v2.11.5) / Fix Linux TUN vs residual TProxy re-proxying, private-CA false proxy failures in access diagnostics, and Smart collector navigation (v2.11.5)
+- **源提交**： [`4e1117a`](https://github.com/msm9527/msm/commit/4e1117af7c4ef82bd22afb518f6d77109b462a1d)
+- **提交信息**：fix(license,ui): 根治 Pro 掉授权与容器/升级丢授权并统一全站界面授权门控防误锁 (v2.11.6) / Eliminate Pro license drops across restarts/containers/updates and unify cross-page Pro status gating (v2.11.6)
 - **提交作者**：msm
-- **提交时间**：2026-12-08 18:05:00 CST
+- **提交时间**：2026-12-09 00:21:21 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -89,6 +76,29 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.11.5 · 2026-12-08 18:05 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.5" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 优化 Clash Smart 数据采集状态展示，支持一键跳转并按 Smart 类型筛选策略组
+- 修复Linux TUN与残留TProxy二次代理冲突、访问链路私有CA误判并优化Smart采样联动 (v2.11.5)
+
+**✨ 功能增强**
+
+- 优化 Clash Smart 数据采集状态展示，支持一键跳转并按 Smart 类型筛选策略组
+
+**🐛 问题修复**
+
+- 修复Linux TUN与残留TProxy二次代理冲突、访问链路私有CA误判并优化Smart采样联动 (v2.11.5)
+
+**📌 升级提醒**
+
+- 从 2026-12-08T01:26:11Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.11.4 · 2026-12-08 09:08 · Beta 版
 
