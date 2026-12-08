@@ -13,54 +13,44 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.3" data-release-date="2026-12-08 06:52:23 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.3">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.4" data-release-date="2026-12-08 09:08:28 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.4">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.3</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.4</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.3" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.4" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>3 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>3 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-08 06:52:23 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-08 09:08:28 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmlrDlop7lm5vorr7lpIflrprml7bplJnls7Doh6rliqjlt6Hmo4DkuI7ot6jmnLrmkZjopoHljrvph43lubbmlLbmlZvnlJzngrnlhoXlrZjpooTnrpcgKHYyLjExLjMgLyBhZ2VudCB2Mi40LjQpIiwiLSDmlrDlop7ot6jorr7lpIfml6Dnp4HmnInlh63mja7plZzlg4/ov5znq68gRGlnZXN0IOWFseS6q+WQjOatpe+8iC9kb2NrZXItYWdlbnQvcHJveHkvdXBkYXRlcy9mbGVldC1zeW5j77yJ77yM5raI6Zmk5aSa5py66YeN5aSN5p+l5bqTIiwiLSDmlrDlop7lhajlsYDlrprml7bplJnls7Doh6rliqjlt6Hmo4DkuI7kuInnuqfmiafooYznrZbnlaXvvIjku4XpnZnpu5jlt6Hmo4Dmj5DphpIgLyDot7Pov4fkv53miqTlkI3ljZXoh6rliqjmm7QgLyDku4Xnmb3lkI3ljZXoh6rliqjmm7TvvInlj4rpgJrnn6Xljrvph40iXSwibWFqb3IiOltdLCJhZGRlZCI6WyItIOaWsOWinuWbm+iuvuWkh+WumuaXtumUmeWzsOiHquWKqOW3oeajgOS4jui3qOacuuaRmOimgeWOu+mHjeW5tuaUtuaVm+eUnOeCueWGheWtmOmihOeulyAodjIuMTEuMyAvIGFnZW50IHYyLjQuNCkiLCItIOaWsOWinui3qOiuvuWkh+aXoOengeacieWHreaNrumVnOWDj+i/nOerryBEaWdlc3Qg5YWx5Lqr5ZCM5q2l77yIL2RvY2tlci1hZ2VudC9wcm94eS91cGRhdGVzL2ZsZWV0LXN5bmPvvInvvIzmtojpmaTlpJrmnLrph43lpI3mn6XlupMiLCItIOaWsOWinuWFqOWxgOWumuaXtumUmeWzsOiHquWKqOW3oeajgOS4juS4iee6p+aJp+ihjOetlueVpe+8iOS7hemdmem7mOW3oeajgOaPkOmGkiAvIOi3s+i/h+S/neaKpOWQjeWNleiHquWKqOabtCAvIOS7heeZveWQjeWNleiHquWKqOabtO+8ieWPiumAmuefpeWOu+mHjSJdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6W10sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDdUMTk6MDY6NDVaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAxIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3lpJrmnLrkupLnrqHnm7Tov57oh6rnrb5UTFPnu5HlrprjgIHlrrnlmajku6PnkIbnu6fmib/kuI7ot6jmnrbmnoTlt6Hmo4Dljrvph40gKHYyLjExLjQgLyBhZ2VudCB2Mi40LjUpIl0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOS/ruWkjeWkmuacuuS6kueuoeebtOi/nuiHquetvlRMU+e7keWumuOAgeWuueWZqOS7o+eQhue7p+aJv+S4jui3qOaetuaehOW3oeajgOWOu+mHjSAodjIuMTEuNCAvIGFnZW50IHYyLjQuNSkiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wN1QyMzowOTo1Mlog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDEg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>新增四设备定时错峰自动巡检与跨机摘要去重并收敛甜点内存预算 (v2.11.3 / agent v2.4.4)</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p>新增跨设备无私有凭据镜像远端 Digest 共享同步（/docker-agent/proxy/updates/fleet-sync），消除多机重复查库</p>
-  </li>
-  <li class="msm-release-highlight">
-    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
-    <p>新增全局定时错峰自动巡检与三级执行策略（仅静默巡检提醒 / 跳过保护名单自动更 / 仅白名单自动更）及通知去重</p>
+    <p>修复多机互管直连自签TLS绑定、容器代理继承与跨架构巡检去重 (v2.11.4 / agent v2.4.5)</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-added">🆕 新增功能 <span>3</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
 
-<section class="msm-release-section msm-release-section--added">
+<section class="msm-release-section msm-release-section--fixed">
 
-### 🆕 新增功能 {#release-added}
+### 🐛 问题修复 {#release-fixed}
 
-- 新增四设备定时错峰自动巡检与跨机摘要去重并收敛甜点内存预算 (v2.11.3 / agent v2.4.4)
-- 新增跨设备无私有凭据镜像远端 Digest 共享同步（/docker-agent/proxy/updates/fleet-sync），消除多机重复查库
-- 新增全局定时错峰自动巡检与三级执行策略（仅静默巡检提醒 / 跳过保护名单自动更 / 仅白名单自动更）及通知去重
+- 修复多机互管直连自签TLS绑定、容器代理继承与跨架构巡检去重 (v2.11.4 / agent v2.4.5)
 
 </section>
 
@@ -68,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-07T19:06:45Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-07T23:09:52Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`b42b1fc3`](https://github.com/msm9527/msm/commit/b42b1fc33ab0c9ebb35a629e99a27511c32bc9e0)
-- **提交信息**：feat(docker,runtime): 新增四设备定时错峰自动巡检与跨机摘要去重并收敛甜点内存预算 (v2.11.3 / agent v2.4.4)
+- **源提交**： [`96f0527`](https://github.com/msm9527/msm/commit/96f0527aa40e4c4d86fb8a80065365492ff13d48)
+- **提交信息**：fix(docker): 修复多机互管直连自签TLS绑定、容器代理继承与跨架构巡检去重 (v2.11.4 / agent v2.4.5)
 - **提交作者**：msm
-- **提交时间**：2026-12-08 06:52:23 CST
+- **提交时间**：2026-12-08 09:08:28 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -86,6 +76,28 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.11.3 · 2026-12-08 06:52 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.3" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 新增四设备定时错峰自动巡检与跨机摘要去重并收敛甜点内存预算 (v2.11.3 / agent v2.4.4)
+- 新增跨设备无私有凭据镜像远端 Digest 共享同步（/docker-agent/proxy/updates/fleet-sync），消除多机重复查库
+- 新增全局定时错峰自动巡检与三级执行策略（仅静默巡检提醒 / 跳过保护名单自动更 / 仅白名单自动更）及通知去重
+
+**🆕 新增功能**
+
+- 新增四设备定时错峰自动巡检与跨机摘要去重并收敛甜点内存预算 (v2.11.3 / agent v2.4.4)
+- 新增跨设备无私有凭据镜像远端 Digest 共享同步（/docker-agent/proxy/updates/fleet-sync），消除多机重复查库
+- 新增全局定时错峰自动巡检与三级执行策略（仅静默巡检提醒 / 跳过保护名单自动更 / 仅白名单自动更）及通知去重
+
+**📌 升级提醒**
+
+- 从 2026-12-07T19:06:45Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.11.2 · 2026-12-08 02:09 · Beta 版
 
