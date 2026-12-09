@@ -13,29 +13,29 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.6" data-release-date="2026-12-09 00:21:21 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.6">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.7" data-release-date="2026-12-09 11:54:26 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.7">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.6</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.7</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.6" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.7" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-09 00:21:21 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-09 11:54:26 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI0gUHJvIOaOieaOiOadg+S4juWuueWZqC/ljYfnuqfkuKLmjojmnYPlubbnu5/kuIDlhajnq5nnlYzpnaLmjojmnYPpl6jmjqfpmLLor6/plIEgKHYyLjExLjYpIC8gRWxpbWluYXRlIFBybyBsaWNlbnNlIGRyb3BzIGFjcm9zcyByZXN0YXJ0cy9jb250YWluZXJzL3VwZGF0ZXMgYW5kIHVuaWZ5IGNyb3NzLXBhZ2UgUHJvIHN0YXR1cyBnYXRpbmcgKHYyLjExLjYpIl0sIm1ham9yIjpbXSwiYWRkZWQiOltdLCJjaGFuZ2VkIjpbXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOS/ruWkjSBQcm8g5o6J5o6I5p2D5LiO5a655ZmoL+WNh+e6p+S4ouaOiOadg+W5tue7n+S4gOWFqOermeeVjOmdouaOiOadg+mXqOaOp+mYsuivr+mUgSAodjIuMTEuNikgLyBFbGltaW5hdGUgUHJvIGxpY2Vuc2UgZHJvcHMgYWNyb3NzIHJlc3RhcnRzL2NvbnRhaW5lcnMvdXBkYXRlcyBhbmQgdW5pZnkgY3Jvc3MtcGFnZSBQcm8gc3RhdHVzIGdhdGluZyAodjIuMTEuNikiXSwic2VjdXJpdHkiOltdLCJkZXByZWNhdGVkIjpbXSwibm90ZXMiOlsiLSDku44gMjAyNi0xMi0wOFQxMDoyMDoxOVog5LmL5ZCO55qEIDEg5Liq5o+Q5Lqk5Lit5pW055CG77yI57qz5YWl5b2T5YmN5ZCI5bm25YiG5pSv55qEIDEg5Liq5Y676YeN5o+Q5Lqk77yJ77yb5b2T5YmN5L2/55So5o+Q5Lqk5qCH6aKY5LiO5q2j5paH6KaB54K555Sf5oiQ6KeE5YiZ5pGY6KaB77yM5pyq57uP6L+HIEFJIOivreS5ieW9kue6s+aIlui/kOihjOmqjOivgSJdfX0= -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3plZzlg4/mm7TmlrDmo4Dmn6XlpLHotKXlvZLlm6DjgIHov5znq6/kuLvmjqfku6Pmn6XkuI7lj6/op4LmtYvml6Xlv5cgKHYyLjExLjcgLyBhZ2VudCB2Mi40LjYpIC8gRml4IERvY2tlciB1cGRhdGUtY2hlY2sgZmFpbHVyZSBhdHRyaWJ1dGlvbiwgcmVtb3RlIGNvbnRyb2xsZXIgZGlnZXN0IGFzc2lzdGFuY2UsIGFuZCBzeXN0ZW0gbG9ncyAodjIuMTEuNyAvIGFnZW50IHYyLjQuNikiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN6ZWc5YOP5pu05paw5qOA5p+l5aSx6LSl5b2S5Zug44CB6L+c56uv5Li75o6n5Luj5p+l5LiO5Y+v6KeC5rWL5pel5b+XICh2Mi4xMS43IC8gYWdlbnQgdjIuNC42KSAvIEZpeCBEb2NrZXIgdXBkYXRlLWNoZWNrIGZhaWx1cmUgYXR0cmlidXRpb24sIHJlbW90ZSBjb250cm9sbGVyIGRpZ2VzdCBhc3Npc3RhbmNlLCBhbmQgc3lzdGVtIGxvZ3MgKHYyLjExLjcgLyBhZ2VudCB2Mi40LjYpIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDhUMTY6Mzk6NTVaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAxIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复 Pro 掉授权与容器/升级丢授权并统一全站界面授权门控防误锁 (v2.11.6) / Eliminate Pro license drops across restarts/containers/updates and unify cross-page Pro status gating (v2.11.6)</p>
+    <p>修复镜像更新检查失败归因、远端主控代查与可观测日志 (v2.11.7 / agent v2.4.6) / Fix Docker update-check failure attribution, remote controller digest assistance, and system logs (v2.11.7 / agent v2.4.6)</p>
   </li>
 </ol>
 
@@ -50,7 +50,7 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复 Pro 掉授权与容器/升级丢授权并统一全站界面授权门控防误锁 (v2.11.6) / Eliminate Pro license drops across restarts/containers/updates and unify cross-page Pro status gating (v2.11.6)
+- 修复镜像更新检查失败归因、远端主控代查与可观测日志 (v2.11.7 / agent v2.4.6) / Fix Docker update-check failure attribution, remote controller digest assistance, and system logs (v2.11.7 / agent v2.4.6)
 
 </section>
 
@@ -58,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-08T10:20:19Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-08T16:39:55Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`4e1117a`](https://github.com/msm9527/msm/commit/4e1117af7c4ef82bd22afb518f6d77109b462a1d)
-- **提交信息**：fix(license,ui): 根治 Pro 掉授权与容器/升级丢授权并统一全站界面授权门控防误锁 (v2.11.6) / Eliminate Pro license drops across restarts/containers/updates and unify cross-page Pro status gating (v2.11.6)
+- **源提交**： [`6caf6e9`](https://github.com/msm9527/msm/commit/6caf6e9bd8034d468fcc478ad143d8d74452f700)
+- **提交信息**：fix(docker): 修复镜像更新检查失败归因、远端主控代查与可观测日志 (v2.11.7 / agent v2.4.6) / Fix Docker update-check failure attribution, remote controller digest assistance, and system logs (v2.11.7 / agent v2.4.6)
 - **提交作者**：msm
-- **提交时间**：2026-12-09 00:21:21 CST
+- **提交时间**：2026-12-09 11:54:26 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +76,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.11.6 · 2026-12-09 00:21 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.6" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复 Pro 掉授权与容器/升级丢授权并统一全站界面授权门控防误锁 (v2.11.6) / Eliminate Pro license drops across restarts/containers/updates and unify cross-page Pro status gating (v2.11.6)
+
+**🐛 问题修复**
+
+- 修复 Pro 掉授权与容器/升级丢授权并统一全站界面授权门控防误锁 (v2.11.6) / Eliminate Pro license drops across restarts/containers/updates and unify cross-page Pro status gating (v2.11.6)
+
+**📌 升级提醒**
+
+- 从 2026-12-08T10:20:19Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.11.5 · 2026-12-08 18:05 · Beta 版
 
