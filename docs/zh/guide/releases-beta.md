@@ -13,44 +13,70 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.7" data-release-date="2026-12-09 11:54:26 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.7">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.8" data-release-date="2026-12-11 09:06:44 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.8">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.7</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.8</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.7" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.8" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-09 11:54:26 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>3 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>3 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-11 09:06:44 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3plZzlg4/mm7TmlrDmo4Dmn6XlpLHotKXlvZLlm6DjgIHov5znq6/kuLvmjqfku6Pmn6XkuI7lj6/op4LmtYvml6Xlv5cgKHYyLjExLjcgLyBhZ2VudCB2Mi40LjYpIC8gRml4IERvY2tlciB1cGRhdGUtY2hlY2sgZmFpbHVyZSBhdHRyaWJ1dGlvbiwgcmVtb3RlIGNvbnRyb2xsZXIgZGlnZXN0IGFzc2lzdGFuY2UsIGFuZCBzeXN0ZW0gbG9ncyAodjIuMTEuNyAvIGFnZW50IHYyLjQuNikiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5L+u5aSN6ZWc5YOP5pu05paw5qOA5p+l5aSx6LSl5b2S5Zug44CB6L+c56uv5Li75o6n5Luj5p+l5LiO5Y+v6KeC5rWL5pel5b+XICh2Mi4xMS43IC8gYWdlbnQgdjIuNC42KSAvIEZpeCBEb2NrZXIgdXBkYXRlLWNoZWNrIGZhaWx1cmUgYXR0cmlidXRpb24sIHJlbW90ZSBjb250cm9sbGVyIGRpZ2VzdCBhc3Npc3RhbmNlLCBhbmQgc3lzdGVtIGxvZ3MgKHYyLjExLjcgLyBhZ2VudCB2Mi40LjYpIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMDhUMTY6Mzk6NTVaIOS5i+WQjueahCAxIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAxIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmlrDlop7ni6znq4vovoXliqnlrrnlmajoh6rmm7TmlrDmnLrliLbvvIhzZXJ2aWNlX2NvbnRhaW5lcl9zZWxmX3VwZGF0ZS5nb++8ie+8muajgOa1i+W9k+WJjei/kOihjOWuueWZqCBJRCDlkI7pgJrov4cgLS1ybSDovoXliqnlrrnlmajlrozmiJDlgZzml6fjgIHlkK/mlrDjgIHlgaXlurfop4Llr5/jgIHliIflkI3kuI7lpLHotKXoh6rliqjlm57mu5rvvIzkuLvmjqfkvqfpnZnpu5jova7or6LnrYnlvoXov5znq6/ku6PnkIbph43ov57noa7orqTkuJTkuI3or6/op6blj5HnhpTmlq0iLCItIOiwg+aVtCBVcGRhdGVDb250YWluZXJXaXRoSGVhbHRoIOmihOajgOmhuuW6j++8muWtmOWcqCBleGVjIOW9ouW8j+WBpeW6t+ajgOafpeaXtuWFiOWJpeemu+S4jua6kOmVnOWDj+S4gOiHtOeahOm7mOiupOmFjee9ru+8iOWQqyBPQ0kg54mI5pys5qCH562+5LiOIC0tcGlkcy1saW1pdC8tLXN0b3AtdGltZW91dCDkv53nlZnvvInvvIzpgb/lhY0gbXNtLWRvY2tlci1hZ2VudCDnrYnlrrnlmajlnKggZG9ja2VyIHB1bGwg5YmN6K+v5oqlIEVyclVuc2FmZUNvbnRhaW5lclJlY3JlYXRlIiwiLSDkv67lpI0gZXhlYyDlgaXlurfmo4Dmn6Xlrrnlmajlj4ogbXNtLWRvY2tlci1hZ2VudCDoh6rmm7TmlrDlpLHotKXkuI7ms5vljJblkJ7plJkiXSwibWFqb3IiOltdLCJhZGRlZCI6WyItIOaWsOWinueLrOeri+i+heWKqeWuueWZqOiHquabtOaWsOacuuWItu+8iHNlcnZpY2VfY29udGFpbmVyX3NlbGZfdXBkYXRlLmdv77yJ77ya5qOA5rWL5b2T5YmN6L+Q6KGM5a655ZmoIElEIOWQjumAmui/hyAtLXJtIOi+heWKqeWuueWZqOWujOaIkOWBnOaXp+OAgeWQr+aWsOOAgeWBpeW6t+inguWvn+OAgeWIh+WQjeS4juWksei0peiHquWKqOWbnua7mu+8jOS4u+aOp+S+p+mdmem7mOi9ruivouetieW+hei/nOerr+S7o+eQhumHjei/nuehruiupOS4lOS4jeivr+inpuWPkeeGlOaWrSJdLCJjaGFuZ2VkIjpbIi0g6LCD5pW0IFVwZGF0ZUNvbnRhaW5lcldpdGhIZWFsdGgg6aKE5qOA6aG65bqP77ya5a2Y5ZyoIGV4ZWMg5b2i5byP5YGl5bq35qOA5p+l5pe25YWI5Yml56a75LiO5rqQ6ZWc5YOP5LiA6Ie055qE6buY6K6k6YWN572u77yI5ZCrIE9DSSDniYjmnKzmoIfnrb7kuI4gLS1waWRzLWxpbWl0Ly0tc3RvcC10aW1lb3V0IOS/neeVme+8ie+8jOmBv+WFjSBtc20tZG9ja2VyLWFnZW50IOetieWuueWZqOWcqCBkb2NrZXIgcHVsbCDliY3or6/miqUgRXJyVW5zYWZlQ29udGFpbmVyUmVjcmVhdGUiXSwicGVyZm9ybWFuY2UiOltdLCJmaXhlZCI6WyItIOS/ruWkjSBleGVjIOWBpeW6t+ajgOafpeWuueWZqOWPiiBtc20tZG9ja2VyLWFnZW50IOiHquabtOaWsOWksei0peS4juazm+WMluWQnumUmSJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTA5VDA0OjA4OjM5WiDkuYvlkI7nmoQgMiDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复镜像更新检查失败归因、远端主控代查与可观测日志 (v2.11.7 / agent v2.4.6) / Fix Docker update-check failure attribution, remote controller digest assistance, and system logs (v2.11.7 / agent v2.4.6)</p>
+    <p>新增独立辅助容器自更新机制（service_container_self_update.go）：检测当前运行容器 ID 后通过 --rm 辅助容器完成停旧、启新、健康观察、切名与失败自动回滚，主控侧静默轮询等待远端代理重连确认且不误触发熔断</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">02</span>
+    <p>调整 UpdateContainerWithHealth 预检顺序：存在 exec 形式健康检查时先剥离与源镜像一致的默认配置（含 OCI 版本标签与 --pids-limit/--stop-timeout 保留），避免 msm-docker-agent 等容器在 docker pull 前误报 ErrUnsafeContainerRecreate</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">03</span>
+    <p>修复 exec 健康检查容器及 msm-docker-agent 自更新失败与泛化吞错</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
+  <a href="#release-added">🆕 新增功能 <span>1</span></a>
+  <a href="#release-changed">✨ 功能增强 <span>1</span></a>
   <a href="#release-fixed">🐛 问题修复 <span>1</span></a>
   <a href="#release-notes">📌 升级提醒 <span>1</span></a>
 </nav>
+
+<section class="msm-release-section msm-release-section--added">
+
+### 🆕 新增功能 {#release-added}
+
+- 新增独立辅助容器自更新机制（service_container_self_update.go）：检测当前运行容器 ID 后通过 --rm 辅助容器完成停旧、启新、健康观察、切名与失败自动回滚，主控侧静默轮询等待远端代理重连确认且不误触发熔断
+
+</section>
+
+<section class="msm-release-section msm-release-section--changed">
+
+### ✨ 功能增强 {#release-changed}
+
+- 调整 UpdateContainerWithHealth 预检顺序：存在 exec 形式健康检查时先剥离与源镜像一致的默认配置（含 OCI 版本标签与 --pids-limit/--stop-timeout 保留），避免 msm-docker-agent 等容器在 docker pull 前误报 ErrUnsafeContainerRecreate
+
+</section>
 
 <section class="msm-release-section msm-release-section--fixed">
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复镜像更新检查失败归因、远端主控代查与可观测日志 (v2.11.7 / agent v2.4.6) / Fix Docker update-check failure attribution, remote controller digest assistance, and system logs (v2.11.7 / agent v2.4.6)
+- 修复 exec 健康检查容器及 msm-docker-agent 自更新失败与泛化吞错
 
 </section>
 
@@ -58,16 +84,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-08T16:39:55Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-09T04:08:39Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`6caf6e9`](https://github.com/msm9527/msm/commit/6caf6e9bd8034d468fcc478ad143d8d74452f700)
-- **提交信息**：fix(docker): 修复镜像更新检查失败归因、远端主控代查与可观测日志 (v2.11.7 / agent v2.4.6) / Fix Docker update-check failure attribution, remote controller digest assistance, and system logs (v2.11.7 / agent v2.4.6)
+- **源提交**： [`78cfd2d`](https://github.com/msm9527/msm/commit/78cfd2de7c26f3683b42c40f5f365658673ab798)
+- **提交信息**：chore(release): 升级版本至 v2.11.8 与独立 Docker Agent v2.4.7 / Bump version to v2.11.8 and standalone Docker Agent v2.4.7
 - **提交作者**：msm
-- **提交时间**：2026-12-09 11:54:26 CST
+- **提交时间**：2026-12-11 09:06:44 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +102,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.11.7 · 2026-12-09 11:54 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.7" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复镜像更新检查失败归因、远端主控代查与可观测日志 (v2.11.7 / agent v2.4.6) / Fix Docker update-check failure attribution, remote controller digest assistance, and system logs (v2.11.7 / agent v2.4.6)
+
+**🐛 问题修复**
+
+- 修复镜像更新检查失败归因、远端主控代查与可观测日志 (v2.11.7 / agent v2.4.6) / Fix Docker update-check failure attribution, remote controller digest assistance, and system logs (v2.11.7 / agent v2.4.6)
+
+**📌 升级提醒**
+
+- 从 2026-12-08T16:39:55Z 之后的 1 个提交中整理（纳入当前合并分支的 1 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.11.6 · 2026-12-09 00:21 · Beta 版
 
