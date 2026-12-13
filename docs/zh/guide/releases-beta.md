@@ -13,29 +13,29 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.9" data-release-date="2026-12-12 12:08:44 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.9">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-2.11.10" data-release-date="2026-12-13 10:30:21 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.10">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.9</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-2.11.10</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.9" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.10" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
   <div class="msm-release-metric"><span>更新</span><strong>1 项</strong></div>
   <div class="msm-release-metric"><span>亮点</span><strong>1 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-12 12:08:44 CST</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-13 10:30:21 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDkv67lpI3mjojmnYMgcmVxdWVzdCByZXBsYXkgZGV0ZWN0ZWQg5o6JIFBybyDlj4rkv67lpI3lrrnlmajmm7TmlrDml7bpl7Tnur/or6/miqXkuI4gRG9ja2VyIOaXpeW/l+ino+aekCAvIEVsaW1pbmF0ZSBsaWNlbnNlIHJlcXVlc3QgcmVwbGF5IFBybyBkcm9wcyBhbmQgZml4IERvY2tlciB1cGRhdGUgdGltZWxpbmUgZmFsc2UgZXJyb3JzICYgc3RydWN0dXJlZCBsb2cgcGFyc2luZyJdLCJtYWpvciI6W10sImFkZGVkIjpbXSwiY2hhbmdlZCI6W10sInBlcmZvcm1hbmNlIjpbXSwiZml4ZWQiOlsiLSDkv67lpI3mjojmnYMgcmVxdWVzdCByZXBsYXkgZGV0ZWN0ZWQg5o6JIFBybyDlj4rkv67lpI3lrrnlmajmm7TmlrDml7bpl7Tnur/or6/miqXkuI4gRG9ja2VyIOaXpeW/l+ino+aekCAvIEVsaW1pbmF0ZSBsaWNlbnNlIHJlcXVlc3QgcmVwbGF5IFBybyBkcm9wcyBhbmQgZml4IERvY2tlciB1cGRhdGUgdGltZWxpbmUgZmFsc2UgZXJyb3JzICYgc3RydWN0dXJlZCBsb2cgcGFyc2luZyJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6WyItIOS7jiAyMDI2LTEyLTExVDAxOjIzOjUzWiDkuYvlkI7nmoQgMiDkuKrmj5DkuqTkuK3mlbTnkIbvvIjnurPlhaXlvZPliY3lkIjlubbliIbmlK/nmoQgMiDkuKrljrvph43mj5DkuqTvvInvvJvlvZPliY3kvb/nlKjmj5DkuqTmoIfpopjkuI7mraPmlofopoHngrnnlJ/miJDop4TliJnmkZjopoHvvIzmnKrnu4/ov4cgQUkg6K+t5LmJ5b2S57qz5oiW6L+Q6KGM6aqM6K+BIl19fQ== -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSDmjIHkuYXljJblrrnlmajmm7TmlrDmo4Dmn6Xov5DooYzml7bpl7Tnur/lubbpmpTnprvoioLngrnljoblj7IgLyBQZXJzaXN0IGNvbnRhaW5lciB1cGRhdGUgY2hlY2sgcnVucyBpbiB0aW1lbGluZSBhbmQgaXNvbGF0ZSBub2RlIGhpc3RvcnkiXSwibWFqb3IiOltdLCJhZGRlZCI6W10sImNoYW5nZWQiOltdLCJwZXJmb3JtYW5jZSI6W10sImZpeGVkIjpbIi0g5oyB5LmF5YyW5a655Zmo5pu05paw5qOA5p+l6L+Q6KGM5pe26Ze057q/5bm26ZqU56a76IqC54K55Y6G5Y+yIC8gUGVyc2lzdCBjb250YWluZXIgdXBkYXRlIGNoZWNrIHJ1bnMgaW4gdGltZWxpbmUgYW5kIGlzb2xhdGUgbm9kZSBoaXN0b3J5Il0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbIi0g5LuOIDIwMjYtMTItMTJUMDQ6MjQ6MTBaIOS5i+WQjueahCAyIOS4quaPkOS6pOS4reaVtOeQhu+8iOe6s+WFpeW9k+WJjeWQiOW5tuWIhuaUr+eahCAyIOS4quWOu+mHjeaPkOS6pO+8ie+8m+W9k+WJjeS9v+eUqOaPkOS6pOagh+mimOS4juato+aWh+imgeeCueeUn+aIkOinhOWImeaRmOimge+8jOacque7j+i/hyBBSSDor63kuYnlvZLnurPmiJbov5DooYzpqozor4EiXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p>修复授权 request replay detected 掉 Pro 及修复容器更新时间线误报与 Docker 日志解析 / Eliminate license request replay Pro drops and fix Docker update timeline false errors &amp; structured log parsing</p>
+    <p>持久化容器更新检查运行时间线并隔离节点历史 / Persist container update check runs in timeline and isolate node history</p>
   </li>
 </ol>
 
@@ -50,7 +50,7 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 🐛 问题修复 {#release-fixed}
 
-- 修复授权 request replay detected 掉 Pro 及修复容器更新时间线误报与 Docker 日志解析 / Eliminate license request replay Pro drops and fix Docker update timeline false errors & structured log parsing
+- 持久化容器更新检查运行时间线并隔离节点历史 / Persist container update check runs in timeline and isolate node history
 
 </section>
 
@@ -58,16 +58,16 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 📌 升级提醒 {#release-notes}
 
-- 从 2026-12-11T01:23:53Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+- 从 2026-12-12T04:24:10Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`9e0e842`](https://github.com/msm9527/msm/commit/9e0e8420240ee9b745db06bdf474f25f51764f8a)
-- **提交信息**：chore(release): 升级版本至 v2.11.9 / Bump version to v2.11.9
+- **源提交**： [`2040e22`](https://github.com/msm9527/msm/commit/2040e2210c544c428845b0c2fa4b3fc45236d330)
+- **提交信息**：chore(release): 升级版本至 v2.11.10 / Bump version to v2.11.10
 - **提交作者**：msm
-- **提交时间**：2026-12-12 12:08:44 CST
+- **提交时间**：2026-12-13 10:30:21 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、派网 APX 与 SHA256 校验清单
 :::
 
@@ -76,6 +76,24 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-2.11.9 · 2026-12-12 12:08 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-2.11.9" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- 修复授权 request replay detected 掉 Pro 及修复容器更新时间线误报与 Docker 日志解析 / Eliminate license request replay Pro drops and fix Docker update timeline false errors & structured log parsing
+
+**🐛 问题修复**
+
+- 修复授权 request replay detected 掉 Pro 及修复容器更新时间线误报与 Docker 日志解析 / Eliminate license request replay Pro drops and fix Docker update timeline false errors & structured log parsing
+
+**📌 升级提醒**
+
+- 从 2026-12-11T01:23:53Z 之后的 2 个提交中整理（纳入当前合并分支的 2 个去重提交）；当前使用提交标题与正文要点生成规则摘要，未经过 AI 语义归纳或运行验证
+
+:::
 
 ::: details beta-2.11.8 · 2026-12-11 09:06 · Beta 版
 
