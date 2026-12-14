@@ -2,6 +2,10 @@
 
 本文档介绍 OpenWrt 的高级配置方法，包括自动化脚本、批量路由管理等。
 
+::: tip 推荐优先使用 MSM 内置主路由一键接管或离线脚本向导
+如果 OpenWrt 开启了默认的 LuCI Web 管理面（uBus），直接在 MSM 面板使用 **「一键接管主路由」** 即可自动写入并持久化双栈 FakeIP、公共 DNS、Telegram 与 Netflix 路由包，并自带 180 秒防断网自动回滚与一键还原（详见 [OpenWrt 配置指南](/zh/guide/openwrt#one-click-takeover)）。本页脚本适用于无 uBus / 纯 SSH 命令行环境或需要自定义健康检查定时任务的进阶用户。
+:::
+
 ::: warning 地址池必须以 MSM 当前配置为准
 脚本中的 FakeIP 地址池、网关地址和接口名都使用 `REPLACE_WITH_...` 占位符。运行前必须替换为 MSM 设置页显示的实际 FakeIP 地址池、MSM LAN 地址和 OpenWrt 接口；修改地址池后不要继续使用旧路由。
 :::
@@ -55,40 +59,81 @@ $FAKEIP_V4_ROUTE
 EOF
 
 read -r -d '' IPV4_TELEGRAM_ROUTES << 'EOF' || true
-# Telegram 路由
-149.154.160.0/22
-149.154.164.0/22
-149.154.172.0/22
+# Telegram 路由（与 MSM 官方路由包一致）
+149.154.160.0/20
+91.105.192.0/23
 91.108.4.0/22
 91.108.8.0/22
 91.108.12.0/22
 91.108.16.0/22
 91.108.20.0/22
 91.108.56.0/22
-95.161.64.0/22
-67.198.55.0/24
-109.239.140.0/24
+95.161.64.0/20
+185.76.151.0/24
 EOF
 
 read -r -d '' IPV4_NETFLIX_ROUTES << 'EOF' || true
-# Netflix 路由
+# Netflix 与 GoogleVoice 路由（与 MSM 官方路由包一致）
+23.23.189.144/28
+23.246.0.0/18
+34.195.253.0/25
+37.77.184.0/21
+38.72.126.0/24
+45.57.0.0/17
+52.24.178.0/24
+52.26.0.0/15
+52.35.140.0/24
+54.204.25.0/28
+54.213.167.0/24
+64.120.128.0/17
+66.197.128.0/17
+69.53.224.0/19
+103.87.204.0/22
+108.175.32.0/20
+185.2.220.0/22
+185.9.188.0/22
+192.173.64.0/18
+198.38.96.0/19
+198.45.48.0/20
+203.75.80.0/24
+203.198.13.0/24
+203.198.80.0/24
 207.45.72.0/22
 208.75.76.0/22
 210.0.153.0/24
-185.76.151.0/24
+216.239.36.0/24
 EOF
 
 # IPv6 路由地址集 - 按分类定义
 read -r -d '' IPV6_FAKEIP_ROUTES << EOF || true
-# IPv6 FakeIP 路由
+# IPv6 FakeIP 与公共 DNS 路由
 $FAKEIP_V6_ROUTE
+2001:4860:4860::8888/128
+2001:4860:4860::8844/128
+2606:4700:4700::1111/128
+2606:4700:4700::1001/128
 EOF
 
 read -r -d '' IPV6_TELEGRAM_ROUTES << 'EOF' || true
-# IPv6 Telegram 路由
+# IPv6 Telegram 路由（与 MSM 官方路由包一致）
 2001:b28:f23d::/48
 2001:b28:f23f::/48
+2001:b28:f23c::/48
 2001:67c:4e8::/48
+2a0a:f280::/32
+EOF
+
+read -r -d '' IPV6_NETFLIX_ROUTES << 'EOF' || true
+# IPv6 Netflix 路由（与 MSM 官方路由包一致）
+2607:fb10::/32
+2620:0:ef0::/48
+2620:10c:7000::/44
+2a00:86c0::/32
+2a00:86c0:3a00::/39
+2a00:86c0:3c00::/38
+2a03:5640::/33
+2406:da00::/32
+2406:da14::/32
 EOF
 
 # 根据选择合并路由
@@ -104,6 +149,7 @@ merge_ipv6_routes() {
     local temp_routes=""
     [ "$SELECT_IPV6_FAKEIP" = "1" ] && temp_routes="${temp_routes}${IPV6_FAKEIP_ROUTES}"$'\n'
     [ "$SELECT_IPV6_TELEGRAM" = "1" ] && temp_routes="${temp_routes}${IPV6_TELEGRAM_ROUTES}"$'\n'
+    [ "$SELECT_IPV6_NETFLIX" = "1" ] && temp_routes="${temp_routes}${IPV6_NETFLIX_ROUTES}"$'\n'
     IPV6_ROUTES="$temp_routes"
 }
 
@@ -216,28 +262,32 @@ select_ipv6_routes() {
     # 初始化选择状态（默认全选）
     SELECT_IPV6_FAKEIP=1
     SELECT_IPV6_TELEGRAM=1
+    SELECT_IPV6_NETFLIX=1
 
     while true; do
         echo "当前选择："
-        [ "$SELECT_IPV6_FAKEIP" = "1" ] && echo "  ✓ IPv6 FakeIP" || echo "  ☐ IPv6 FakeIP"
+        [ "$SELECT_IPV6_FAKEIP" = "1" ] && echo "  ✓ IPv6 FakeIP 与公共 DNS" || echo "  ☐ IPv6 FakeIP 与公共 DNS"
         [ "$SELECT_IPV6_TELEGRAM" = "1" ] && echo "  ✓ IPv6 Telegram" || echo "  ☐ IPv6 Telegram"
+        [ "$SELECT_IPV6_NETFLIX" = "1" ] && echo "  ✓ IPv6 Netflix" || echo "  ☐ IPv6 Netflix"
         echo ""
-        echo "1) 切换 IPv6 FakeIP"
+        echo "1) 切换 IPv6 FakeIP 与公共 DNS"
         echo "2) 切换 IPv6 Telegram"
-        echo "3) 全选"
-        echo "4) 全不选"
-        echo "5) 确认并继续"
+        echo "3) 切换 IPv6 Netflix"
+        echo "4) 全选"
+        echo "5) 全不选"
+        echo "6) 确认并继续"
         echo ""
 
-        read -p "请选择 (1-5): " choice
+        read -p "请选择 (1-6): " choice
 
         case $choice in
             1) [ "$SELECT_IPV6_FAKEIP" = "1" ] && SELECT_IPV6_FAKEIP=0 || SELECT_IPV6_FAKEIP=1 ;;
             2) [ "$SELECT_IPV6_TELEGRAM" = "1" ] && SELECT_IPV6_TELEGRAM=0 || SELECT_IPV6_TELEGRAM=1 ;;
-            3) SELECT_IPV6_FAKEIP=1; SELECT_IPV6_TELEGRAM=1 ;;
-            4) SELECT_IPV6_FAKEIP=0; SELECT_IPV6_TELEGRAM=0 ;;
-            5)
-                if [ "$SELECT_IPV6_FAKEIP" = "0" ] && [ "$SELECT_IPV6_TELEGRAM" = "0" ]; then
+            3) [ "$SELECT_IPV6_NETFLIX" = "1" ] && SELECT_IPV6_NETFLIX=0 || SELECT_IPV6_NETFLIX=1 ;;
+            4) SELECT_IPV6_FAKEIP=1; SELECT_IPV6_TELEGRAM=1; SELECT_IPV6_NETFLIX=1 ;;
+            5) SELECT_IPV6_FAKEIP=0; SELECT_IPV6_TELEGRAM=0; SELECT_IPV6_NETFLIX=0 ;;
+            6)
+                if [ "$SELECT_IPV6_FAKEIP" = "0" ] && [ "$SELECT_IPV6_TELEGRAM" = "0" ] && [ "$SELECT_IPV6_NETFLIX" = "0" ]; then
                     print_error "至少选择一个路由分类"
                 else
                     break

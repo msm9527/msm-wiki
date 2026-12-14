@@ -61,26 +61,24 @@ Docker 用户还要核对：
 3. 选择正确网络接口和 IPv6 策略
 4. 安装 MosDNS
 5. 选择 Clash Meta、Clash Smart 或 Sing-Box
-6. 等待组件、控制器和网络就绪检查完成
+6. 可选：在「主路由（可选）」步骤预设爱快 / RouterOS v7 / OpenWrt 一键接管（或跳过待稍后接入）
+7. 等待组件、控制器和网络就绪检查完成（主路由自动接管会等待全部核心就绪后再执行）
 
 首次使用优先选择 Clash Meta 或 Sing-Box。Smart 需要对应 Pro 能力。
 
 ## 4. 接入主路由
 
-### DHCP DNS
-
-把客户端 DNS 指向 MSM。若你的网络只稳定使用 MSM 的 IPv4 DNS，就只下发该地址，不要附加一个会绕过 MSM 的公共 DNS。
-
-### FakeIP 静态路由
-
-把当前启用的 FakeIP IPv4 网段路由到 MSM IPv4；启用 IPv6 时，再把 FakeIP IPv6 网段路由到 MSM IPv6。
+- **一键在线接管（推荐，支持爱快 / RouterOS v7 / OpenWrt）**：在仪表盘 / DNS 概览一键接管卡片或 **DNS 服务 → 引擎设置 → 主路由工作台** 输入主路由 IP 与账号密码，MSM 会按官方 Wiki 标准自动下发 DHCP DNS、双栈 FakeIP 静态路由与可选补充路由包（公共 DNS / Telegram / Netflix），并在 180 秒内提供防断网自动回滚与一键完整还原。
+- **手动配置（UniFi 及其他主路由）**：
+  - **DHCP DNS**：把客户端主 DNS 指向 MSM，**备用 DNS 留空**（不要附加会绕过 MSM 的公共 DNS）。
+  - **FakeIP 静态路由**：把当前启用的 FakeIP IPv4 网段路由到 MSM IPv4；启用代理 IPv6 时，再把 FakeIP IPv6 网段路由到 MSM IPv6。
 
 ```text
 FakeIP IPv4 → MSM IPv4
 FakeIP IPv6 → MSM IPv6
 ```
 
-详见 [路由器集成总览](/zh/guide/router-integration) 和对应系统教程。
+详见 [路由器集成总览](/zh/guide/router-integration) 和对应系统教程。Docker 旁路由承接 FakeIP 静态路由需使用 `network_mode: host` 或 `macvlan`。
 
 ## 5. 配置 MosDNS
 

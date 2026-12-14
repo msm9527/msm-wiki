@@ -113,6 +113,7 @@ Bridge 适合大多数部署，端口暴露清晰，也便于限制访问来源�
 - Edge 反向代理或 Cloudflare Tunnel 发布宿主机 / LAN 服务时，应填写容器实际可达的宿主机地址、LAN IP 或同网络服务名。
 - MSM 无法自动读取宿主机 LAN 接口时，可用 `MSM_HOST_LAN_HINTS`、`MSM_HOST_LAN_CIDRS` 和 `MSM_HOST_PUBLIC_IP` 提供只读提示。
 - 需要 DNS、代理、远程回家、Edge 反向代理或 L4 端口转发时，必须映射对应 TCP / UDP 端口。
+- **旁路由 FakeIP 限制**：Bridge NAT 隔离网段无法承接主路由指向的 FakeIP 静态路由（仅适合非 FakeIP 纯 DNS 端口映射或显式代理端口访问）；如需作为旁路由对接主路由 FakeIP 静态路由，请改用下方 **Host 模式** 或 **`macvlan`**，让容器直接拥有局域网二层可达地址。
 
 ### Host（可选，仅 Linux）
 

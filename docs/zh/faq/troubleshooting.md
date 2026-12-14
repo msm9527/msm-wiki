@@ -63,6 +63,8 @@ sudo msm service recover-dns
 6. **主路由启用公共 DNS `/32` 补充路由后，`8.8.4.4` / `1.0.0.1` 等 `UDP/53` 查询折返超时**：
    - **Linux TUN 模式**：升级至 **MSM `2.11.0` 及以上版本**（自动补齐 `8.8.8.8/32`、`8.8.4.4/32`、`1.1.1.1/32`、`1.0.0.1/32` 至 `tun.route-address`，自动对齐 `dns-hijack` 目标网段，并在重启、模板同步与升级时保留自定义 TUN 路由），随后在 MSM 主机执行 `ip -4 route show table 2022` 核对四条目标均经 TUN 接口转发。
    - **Linux `nftables`（`TProxy + Redirect`）模式**：`nftables` 默认放行 `UDP/TCP 53`，`/32` 静态路由仅接管 DoH `443` / DoT `853`；如需接管终端写死的明文 `:53` 请求，请在主路由配置 LAN `UDP/TCP 53` DNAT 至 `{MSM主机IPv4}:53`，或切换为 TUN 模式。详见 [路由器集成总览](/zh/guide/router-integration#公共-dns)。
+7. **RouterOS 静态路由已生效、客户端也拿到了 FakeIP，但访问国外网站 TCP 卡死或超时**：
+   - 同网段旁路由默认存在非对称回包，RouterOS 默认防火墙的 `fasttrack-connection` 与 `drop connection-state=invalid` 会丢弃后续 TCP 包。使用 MSM 一键在线接管会自动前置放行规则；手工配置请参考 [RouterOS 默认防火墙放行规则](/zh/guide/routeros#firewall-fasttrack-invalid)（或在 Linux `nftables` 模式下开启 MSM 经主路由网关回程 `via_gateway`）。
 
 ## 4. Clash Smart 不自动切换节点
 

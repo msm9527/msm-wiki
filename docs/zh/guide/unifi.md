@@ -2,7 +2,7 @@
 
 本页适用于 UniFi 作为客户端默认网关、Debian/Linux 上的 MSM 同时运行 MosDNS 与 Clash 或 Sing-Box 透明代理核心的旁路由拓扑。UniFi 负责 DHCP/RA、静态路由和防火墙；MSM 负责保存 FakeIP 期望值、生成核心配置和管理自己创建的本机规则。
 
-MSM 不调用 UniFi API 或 SSH，也无法从本机确认 UniFi 的配置是否已保存。MSM 设置页的网络诊断会把外部 DNS 分发、静态路由和防火墙显示为“未检查”，这表示责任边界，不表示这些项目已经成功。
+MSM 目前仅对 OpenWrt / RouterOS v7 / 爱快提供局域网在线 API 一键接管，**不调用 UniFi API 或 SSH**，也无法从本机确认 UniFi 的配置是否已保存。MSM 设置页的网络诊断会把外部 DNS 分发、静态路由和防火墙显示为“未检查”，这表示责任边界，不表示这些项目已经成功。
 
 ## 物理网卡由谁管理
 
@@ -47,9 +47,10 @@ MSM 只管理透明代理所需的本机 nftables、策略路由、FakeIP 本地
 
 ## MSM 的回程模式
 
-推荐使用 **`system`** 模式：MSM 使用现有系统路由和 UniFi 静态路由，适合客户端与 MSM 路径对称的拓扑。
+- **`system` 模式（默认）**：MSM 使用现有系统路由和 UniFi 静态路由，适合客户端与 MSM 路径对称的拓扑。
+- **`via_gateway` 模式（Linux `nftables` 透明代理模式下可用）**：可在 **系统设置 → 经主路由网关回程** 中配置接口、UniFi 下一跳和客户端网段（开启代理 IPv6 时同步填写 IPv6 下一跳与客户端网段）。保存后 MSM 会通过独立的 `inet msm_gateway_return` 表和专用策略路由表，将受管 FakeIP TCP/UDP 连接回包经 UniFi 返回，并自动关闭受管接口的 ICMP 重定向。TUN 与非 Linux 平台仍使用系统路由。
 
-当前版本的 **`via_gateway`** 自动 nftables/策略路由回程保持关闭并 fail-closed。选择该模式会明确提示不支持自动下发，不会静默退回普通模式，也不会写入固定的网卡名、mark、路由表、下一跳或 VLAN。需要上级网关回程时，请使用 `system` 并在 UniFi 添加精确静态路由；专用代理 VLAN 也仍要由 UniFi 配置路由和防火墙。
+无论使用 `system` 还是 `via_gateway`，UniFi 侧仍需配置精确的 FakeIP 静态路由、同接口转发与防火墙规则，并关闭对应 LAN 接口向客户端发送 ICMP 重定向；专用代理 VLAN 也仍由 UniFi 负责路由与防火墙。
 
 完成一次 UniFi 配置且在 MSM 正常保存后，MSM 重启、核心重启、网络规则重建和升级不需要再次运行外置恢复脚本。只有 FakeIP 池、MSM 地址、客户端 VLAN 或 UniFi 策略发生变化时，才需要同步调整 UniFi。
 

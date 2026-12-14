@@ -96,10 +96,10 @@ MSM 面向自有或已获授权的网络与设备环境，仅提供配置与运�
 
 ### 完成主路由接入
 
-- 对照 [路由器集成总览](/zh/guide/router-integration) 配置 DNS 与静态路由
-- DHCP DNS 默认只下发 MSM 的 IPv4 地址
-- 添加与 MSM 当前配置一致的 FakeIP IPv4 静态路由
-- 启用 IPv6 时，再添加 FakeIP IPv6 静态路由
+- **爱快 / RouterOS v7 / OpenWrt** 可直接在初始化向导或仪表盘使用 **MSM 一键接管主路由**，自动下发 DHCP DNS 与双栈 FakeIP 静态路由（带 180 秒防断网自动回滚）
+- 其他路由器（如 UniFi）对照 [路由器集成总览](/zh/guide/router-integration) 手动配置 DNS 与静态路由
+- DHCP DNS 默认只下发 MSM 的 IPv4 地址（备用 DNS 留空）
+- 添加与 MSM 当前配置一致的 FakeIP IPv4 静态路由；启用 IPv6 时，再添加 FakeIP IPv6 静态路由
 
 新安装默认配置值为 `28.0.0.1/8` 和合规的 IPv6 ULA 地址池 `fd42:4242:4242::/48`；IPv4 静态路由通常规范为 `28.0.0.0/8`。历史安装可能仍使用 `f2b0::/18`。如果你修改过网段，应以 MSM 页面中的实际配置为准，并让主路由的静态路由保持一致。
 
