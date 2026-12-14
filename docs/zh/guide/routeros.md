@@ -62,7 +62,8 @@ MSM 在 RouterOS 上对 **FakeIP 模式**只采用一种标准接入方式：**�
 #### 推荐方式：客户端直接使用 MSM 作为 DNS
 
 ```shell
-/ip dhcp-server network set 0 dns-server={MSM主机IPv4}
+# 将 192.168.20.0/24 替换为你的实际 LAN 网段（使用 [find address=...] 无需先执行 print）
+/ip dhcp-server network set [find address="192.168.20.0/24"] dns-server={MSM主机IPv4}
 ```
 
 - 优点：链路最短，MosDNS 能直接识别客户端源地址
@@ -167,7 +168,7 @@ add distance=3 dst-address=2406:da14::/32 gateway={MSM主机IPv6} comment="msm_n
 /ip firewall filter remove [find comment~"^msm_"]
 /ip firewall filter add chain=forward src-address={MSM主机IPv4} connection-state=invalid action=accept comment="msm_allow_asymmetric_reply"
 /ip firewall filter add chain=forward dst-address={MSM当前FakeIPv4网段} action=accept comment="msm_fakeip_accept"
-{ :local msmAnchor ""; :foreach r in=[/ip firewall filter find chain=forward disabled=no] do={ :if ($msmAnchor = "") do={ :local act [/ip firewall filter get $r action]; :local cs [:tostr [/ip firewall filter get $r connection-state]]; :if ($act = "fasttrack-connection" || (($act = "drop" || $act = "reject") && [:typeof [:find $cs "invalid"]] = "num")) do={ :set msmAnchor $r } } }; :if ($msmAnchor != "") do={ /ip firewall filter move [find comment="msm_allow_asymmetric_reply"] destination=$msmAnchor; /ip firewall filter move [find comment="msm_fakeip_accept"] destination=$msmAnchor } }
+{ :local msmAnchor ""; :foreach r in=[/ip firewall filter find chain=forward] do={ :if ($msmAnchor = "" && ![/ip firewall filter get $r disabled] && ![/ip firewall filter get $r dynamic]) do={ :local act [/ip firewall filter get $r action]; :local cs [:tostr [/ip firewall filter get $r connection-state]]; :if ($act = "fasttrack-connection" || (($act = "drop" || $act = "reject") && [:typeof [:find $cs "invalid"]] = "num")) do={ :set msmAnchor $r } } }; :if ($msmAnchor != "") do={ /ip firewall filter move [find comment="msm_allow_asymmetric_reply"] destination=$msmAnchor; /ip firewall filter move [find comment="msm_fakeip_accept"] destination=$msmAnchor } }
 ```
 
 启用 IPv6 时，同理在 `/ipv6 firewall filter` 添加并前置：
@@ -177,7 +178,7 @@ add distance=3 dst-address=2406:da14::/32 gateway={MSM主机IPv6} comment="msm_n
 /ipv6 firewall filter remove [find comment~"^msm_"]
 /ipv6 firewall filter add chain=forward src-address={MSM主机IPv6纯地址} connection-state=invalid action=accept comment="msm_allow_asymmetric_reply_v6"
 /ipv6 firewall filter add chain=forward dst-address={MSM当前FakeIPv6网段} action=accept comment="msm_fakeip_accept_v6"
-{ :local msmAnchor6 ""; :foreach r in=[/ipv6 firewall filter find chain=forward disabled=no] do={ :if ($msmAnchor6 = "") do={ :local act [/ipv6 firewall filter get $r action]; :local cs [:tostr [/ipv6 firewall filter get $r connection-state]]; :if (($act = "drop" || $act = "reject") && [:typeof [:find $cs "invalid"]] = "num") do={ :set msmAnchor6 $r } } }; :if ($msmAnchor6 != "") do={ /ipv6 firewall filter move [find comment="msm_allow_asymmetric_reply_v6"] destination=$msmAnchor6; /ipv6 firewall filter move [find comment="msm_fakeip_accept_v6"] destination=$msmAnchor6 } }
+{ :local msmAnchor6 ""; :foreach r in=[/ipv6 firewall filter find chain=forward] do={ :if ($msmAnchor6 = "" && ![/ipv6 firewall filter get $r disabled] && ![/ipv6 firewall filter get $r dynamic]) do={ :local act [/ipv6 firewall filter get $r action]; :local cs [:tostr [/ipv6 firewall filter get $r connection-state]]; :if (($act = "drop" || $act = "reject") && [:typeof [:find $cs "invalid"]] = "num") do={ :set msmAnchor6 $r } } }; :if ($msmAnchor6 != "") do={ /ipv6 firewall filter move [find comment="msm_allow_asymmetric_reply_v6"] destination=$msmAnchor6; /ipv6 firewall filter move [find comment="msm_fakeip_accept_v6"] destination=$msmAnchor6 } }
 ```
 
 > 此外，Linux `nftables` 模式下的 MSM 也支持在 **系统设置 → 经主路由网关回程（`via_gateway`）** 开启对称回程，让 FakeIP 回包经 RouterOS 返回以保持严格状态对称（同时在 RouterOS 关闭 LAN 接口的 ICMP Redirect 发送）。

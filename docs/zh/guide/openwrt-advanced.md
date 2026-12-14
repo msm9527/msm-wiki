@@ -311,6 +311,7 @@ get_msm_ips() {
     if [ -z "$IPV4_GATEWAY" ]; then
         IPV4_GATEWAY="$DEFAULT_IPV4_GATEWAY"
     fi
+    MSM_IP="$IPV4_GATEWAY"
     print_info "MSM IPv4 地址: $IPV4_GATEWAY"
 
     # 立即检查 IPv4 连接
