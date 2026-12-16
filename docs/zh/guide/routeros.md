@@ -181,7 +181,7 @@ add distance=3 dst-address=2406:da14::/32 gateway={MSM主机IPv6} comment="msm_n
 { :local msmAnchor6 ""; :foreach r in=[/ipv6 firewall filter find chain=forward] do={ :if ($msmAnchor6 = "" && ![/ipv6 firewall filter get $r disabled] && ![/ipv6 firewall filter get $r dynamic]) do={ :local act [/ipv6 firewall filter get $r action]; :local cs [:tostr [/ipv6 firewall filter get $r connection-state]]; :if (($act = "drop" || $act = "reject") && [:typeof [:find $cs "invalid"]] = "num") do={ :set msmAnchor6 $r } } }; :if ($msmAnchor6 != "") do={ /ipv6 firewall filter move [find comment="msm_allow_asymmetric_reply_v6"] destination=$msmAnchor6; /ipv6 firewall filter move [find comment="msm_fakeip_accept_v6"] destination=$msmAnchor6 } }
 ```
 
-> 此外，Linux `nftables` 模式下的 MSM 也支持在 **系统设置 → 经主路由网关回程（`via_gateway`）** 开启对称回程，让 FakeIP 回包经 RouterOS 返回以保持严格状态对称（同时在 RouterOS 关闭 LAN 接口的 ICMP Redirect 发送）。
+> 此外，Linux `nftables` 模式下的 MSM 也支持在 **系统设置 → 经上级网关回程（`via_gateway`）** 开启对称回程，让 FakeIP 回包经 RouterOS 返回以保持严格状态对称（同时在 RouterOS 关闭 LAN 接口的 ICMP Redirect 发送）。
 
 ## 不要使用的方式
 

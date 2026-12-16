@@ -147,7 +147,7 @@ services:
 | 默认端口 | 协议 | 用途 |
 |---------|------|------|
 | `7777` | TCP | Web 管理界面（HTTP / 启用 HTTPS 时同时用于 HTTPS） |
-| `7778` | TCP | HTTP 跳转 HTTPS 辅助端口（仅在开启 HTTPS 重定向时监听） |
+| `7778` | TCP | 可选 gRPC 服务端口（`server.port + 1`，仅在 `server.grpc.enabled=true` 时监听） |
 | `53` | UDP / TCP | MosDNS（按实际配置映射） |
 | `1053` | UDP / TCP | DNS 备用监听端口 |
 | `7890` / `7891` / `7892` | TCP | HTTP / SOCKS5 / 混合代理端口 |
@@ -155,6 +155,8 @@ services:
 | `31303` 起 | TCP / UDP | 远程回家监听器（按所选协议与端口映射） |
 
 映射端口不会让 MSM 自动监听。Edge 默认不主动占用 `80` / `443`；只有创建并启用使用该端口的反向代理路由后，内置网关引擎才监听对应端口。
+
+> 注意：在 Docker 镜像中，环境变量 `MSM_PORT`（默认 `7777`）会覆盖 `app.yaml` 中的 `server.port`。如需修改容器内监听端口，请设置 `MSM_PORT` 并同步调整端口映射，不要仅在 `/setup` 初始化向导里修改 Web 端口。
 
 ## 数据持久化
 
@@ -224,7 +226,7 @@ MSM 官方多架构镜像（`msmbox/msm` 与 `msmbox/msm-agent`）当前支持�
 - `linux/arm64`
 - `linux/arm/v7`
 
-Docker 会按宿主架构自动选择匹配清单。`arm/v6`、老旧 MIPS 或 32 位 x86 设备请使用 [Linux 安装](/zh/guide/install-linux) 或 [OpenWrt 安装](/zh/guide/install-openwrt) 提供的静态二进制或软件包。
+Docker 会按宿主架构自动选择匹配清单。如需在非容器环境中部署上述架构，也可参考 [Linux 安装](/zh/guide/install-linux) 或 [OpenWrt 安装](/zh/guide/install-openwrt) 获取静态二进制或软件包。
 
 ## 下一步
 

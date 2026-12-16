@@ -36,16 +36,14 @@ curl -fsSL https://msm.19930520.xyz/dl/beta/install.sh | bash
 
 ## 注册为 OpenRC 服务（开机自启）
 
-MSM 内置 OpenRC 服务管理支持，一键即可生成 `/etc/init.d/msm` 并加入默认运行级别：
+MSM 内置 OpenRC 服务管理支持，一键即可生成 `/etc/init.d/msm`、加入默认运行级别并立即启动服务：
 
 ```bash
 # root 用户
 msm service install --manager openrc
-rc-service msm start
 
 # sudo 用户
 sudo msm service install --manager openrc
-sudo rc-service msm start
 ```
 
 日常管理命令：

@@ -68,7 +68,7 @@ download_file() {
     fi
 }
 
-# 校验发布包内容。当前发布包为单一 msm；旧版本包中的 msm-edge 仍允许兼容升级。
+# 校验发布包内容。支持 3.0+ 伴生 mdns 及校验文件；旧版本包中的 msm-edge 仍允许兼容升级。
 validate_archive_entries() {
     local archive_entries="${1:-}"
     local archive_entry
@@ -79,7 +79,7 @@ validate_archive_entries() {
             msm)
                 found_binary="true"
                 ;;
-            msm-edge|THIRD_PARTY_NOTICES.md|OSS_PROVENANCE.md|licenses/CADDY-APACHE-2.0.txt|licenses/GORM-MIT.txt)
+            mdns|mdns.sha256|mdns.manifest|Resources/mdns|Resources/mdns.sha256|Resources/mdns.manifest|msm-edge|THIRD_PARTY_NOTICES.md|OSS_PROVENANCE.md|licenses/CADDY-APACHE-2.0.txt|licenses/GORM-MIT.txt|licenses/GIN-MIT.txt|licenses/CAST-MIT.txt)
                 ;;
             "")
                 ;;
@@ -132,26 +132,23 @@ normalize_version() {
     local version="$1"
 
     version="${version#v}"
-    if echo "$version" | grep -q '^beta-'; then
-        if ! is_beta_version "$version"; then
-            print_error "无效的 Beta 版本号: $1"
-            print_info "版本号示例: beta-0.7.7 或 0.7.7"
-            exit 1
-        fi
-        echo "$version"
-        return
-    fi
-
     if ! is_beta_version "$version"; then
         print_error "无效的 Beta 版本号: $1"
-        print_info "版本号示例: beta-0.7.7 或 0.7.7"
+        print_info "版本号示例: beta-2.11.10 或 2.11.10"
         exit 1
     fi
-    echo "beta-${version}"
+
+    if echo "$version" | grep -q '^beta-v'; then
+        echo "beta-${version#beta-v}"
+    elif echo "$version" | grep -q '^beta-'; then
+        echo "$version"
+    else
+        echo "beta-${version}"
+    fi
 }
 
 is_beta_version() {
-    echo "$1" | grep -Eq '^(v?beta-)?[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'
+    echo "$1" | grep -Eq '^(v?beta-v?)?[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'
 }
 
 systemd_is_running() {
@@ -181,6 +178,17 @@ is_truthy() {
     esac
 }
 
+is_falsy() {
+    case "$(echo "$1" | tr '[:upper:]' '[:lower:]')" in
+        0|n|no|false|off)
+            return 0
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+}
+
 # 检测系统架构
 detect_arch() {
     local arch=$(uname -m)
@@ -191,9 +199,12 @@ detect_arch() {
         aarch64|arm64)
             echo "arm64"
             ;;
+        armv7l|armv7)
+            echo "armv7"
+            ;;
         *)
             print_error "不支持的系统架构: $arch"
-            print_info "目前仅支持 amd64 和 arm64 架构"
+            print_info "目前仅支持 amd64、arm64 和 armv7 架构"
             exit 1
             ;;
     esac
@@ -293,7 +304,7 @@ get_latest_version() {
     if ! is_beta_version "$version" || ! echo "$version" | grep -Eq '^beta-'; then
         print_error "无法从镜像获取最新 Beta 版本信息"
         print_info "可设置 MSM_VERSION 指定版本号，例如："
-        print_info "  MSM_VERSION=beta-0.7.6 bash install_beta_cn.sh"
+        print_info "  MSM_VERSION=beta-2.11.10 bash install_beta_cn.sh"
         exit 1
     fi
 
@@ -370,6 +381,8 @@ download_msm() {
         rm -rf "${temp_dir}"
         exit 1
     fi
+    expected_checksum=$(printf '%s' "${expected_checksum}" | tr '[:upper:]' '[:lower:]')
+    actual_checksum=$(printf '%s' "${actual_checksum}" | tr '[:upper:]' '[:lower:]')
     if [ "${actual_checksum}" != "${expected_checksum}" ]; then
         print_error "SHA256 校验失败: $filename"
         rm -rf "${temp_dir}"
@@ -416,6 +429,12 @@ install_msm() {
         exit 1
     fi
 
+    if ! mkdir -p /usr/local/bin; then
+        print_error "无法创建安装目录 /usr/local/bin"
+        rm -rf "$temp_dir"
+        exit 1
+    fi
+
     if ! cp "${temp_dir}/msm" "$staged" || ! chmod 0755 "$staged"; then
         print_error "无法准备新的 MSM 二进制文件"
         rm -f "$staged"
@@ -430,12 +449,12 @@ install_msm() {
             systemctl stop "$SERVICE_NAME"
         fi
     fi
-    if pgrep -f "/usr/local/bin/msm" > /dev/null 2>&1; then
+    if pgrep -f "^/usr/local/bin/msm([[:space:]]|$)" > /dev/null 2>&1; then
         print_info "停止正在运行的 MSM 进程..."
-        pkill -f "/usr/local/bin/msm" || true
+        pkill -f "^/usr/local/bin/msm([[:space:]]|$)" || true
         sleep 1
-        if pgrep -f "/usr/local/bin/msm" > /dev/null 2>&1; then
-            pkill -9 -f "/usr/local/bin/msm" || true
+        if pgrep -f "^/usr/local/bin/msm([[:space:]]|$)" > /dev/null 2>&1; then
+            pkill -9 -f "^/usr/local/bin/msm([[:space:]]|$)" || true
         fi
     fi
 
@@ -445,6 +464,38 @@ install_msm() {
         rm -f "$staged"
         rm -rf "$temp_dir"
         exit 1
+    fi
+
+    # 3.0+ 发布包随附内置 DNS 运行时（mdns）及校验文件，按同目录原子替换安装
+    local companion_dir=""
+    if [ -f "${temp_dir}/mdns" ]; then
+        companion_dir="${temp_dir}"
+    elif [ -f "${temp_dir}/Resources/mdns" ]; then
+        companion_dir="${temp_dir}/Resources"
+    fi
+    if [ -n "$companion_dir" ]; then
+        local companion_spec companion_file companion_mode companion_src companion_dst companion_staged
+        for companion_spec in "mdns:0755" "mdns.sha256:0644" "mdns.manifest:0644"; do
+            companion_file="${companion_spec%%:*}"
+            companion_mode="${companion_spec#*:}"
+            companion_src="${companion_dir}/${companion_file}"
+            if [ ! -f "$companion_src" ] && [ -f "${temp_dir}/${companion_file}" ]; then
+                companion_src="${temp_dir}/${companion_file}"
+            elif [ ! -f "$companion_src" ] && [ -f "${temp_dir}/Resources/${companion_file}" ]; then
+                companion_src="${temp_dir}/Resources/${companion_file}"
+            fi
+            if [ -f "$companion_src" ]; then
+                companion_dst="/usr/local/bin/${companion_file}"
+                companion_staged="${companion_dst}.new.$$"
+                if ! cp "$companion_src" "$companion_staged" || ! chmod "$companion_mode" "$companion_staged" || ! mv -f "$companion_staged" "$companion_dst"; then
+                    print_error "无法安装伴生文件 $companion_dst"
+                    rm -f "$companion_staged"
+                    rm -rf "$temp_dir"
+                    exit 1
+                fi
+            fi
+        done
+        print_success "内置 DNS 运行时及校验文件已安装到 /usr/local/bin/"
     fi
 
     # 清理临时文件
@@ -459,24 +510,21 @@ install_service() {
 
     # 检测服务管理器
     if systemd_is_running; then
-        # 显式指定配置目录，避免在部分 CT/非交互环境落到临时目录
-        /usr/local/bin/msm service install --manager systemd -c "$MSM_CONFIG_DIR"
+        # 显式指定配置目录，避免在部分 CT/非交互环境落到临时目录；--force 确保重装时同步变更的配置目录
+        /usr/local/bin/msm service install --manager systemd --force -c "$MSM_CONFIG_DIR"
         print_success "systemd 服务已安装"
     elif command -v rc-update &> /dev/null; then
         # Alpine Linux 使用 OpenRC
-        print_warning "检测到 OpenRC 服务管理器"
-        print_warning "MSM 目前主要支持 systemd，在 Alpine 上请手动管理服务"
-        print_info "可以使用以下命令直接运行 MSM："
-        print_info "  msm -d  # 后台运行"
-        print_info "  msm     # 前台运行"
+        print_info "检测到 OpenRC 服务管理器，请执行以下命令注册并启动系统服务："
+        print_info "  /usr/local/bin/msm service install --manager openrc -c \"$MSM_CONFIG_DIR\""
+        print_info "或临时前台运行："
+        print_info "  msm serve -c \"$MSM_CONFIG_DIR\""
         return
     else
         print_warning "未检测到 systemd 或 OpenRC，跳过服务安装"
-        print_info "请手动运行 MSM: msm -d"
+        print_info "请手动前台运行 MSM: msm serve -c \"$MSM_CONFIG_DIR\""
         return
     fi
-
-    print_success "系统服务已安装"
 }
 
 # 检查并处理端口冲突
@@ -484,12 +532,7 @@ get_port_53_conflict() {
     local process_name=""
     local port53_process=""
 
-    if command -v lsof &> /dev/null; then
-        port53_process=$(lsof -i :53 -t 2>/dev/null | head -1)
-        if [ -n "$port53_process" ]; then
-            process_name=$(ps -p "$port53_process" -o comm= 2>/dev/null)
-        fi
-    elif command -v ss &> /dev/null; then
+    if command -v ss &> /dev/null; then
         local ss_out=""
         ss_out=$(ss -H -lntup 'sport = :53' 2>/dev/null || true)
         ss_out="${ss_out}"$'\n'"$(ss -H -lnup 'sport = :53' 2>/dev/null || true)"
@@ -497,8 +540,13 @@ get_port_53_conflict() {
             port53_process=$(echo "$ss_out" | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2)
             process_name=$(echo "$ss_out" | sed -n 's/.*users:(("\([^"]\+\)".*/\1/p' | head -1)
             if [ -z "$process_name" ] && [ -n "$port53_process" ]; then
-                process_name=$(ps -p "$port53_process" -o comm= 2>/dev/null)
+                process_name=$(ps -p "$port53_process" -o comm= 2>/dev/null || true)
             fi
+        fi
+    elif command -v lsof &> /dev/null; then
+        port53_process=$({ lsof -nP -iTCP:53 -sTCP:LISTEN -t 2>/dev/null || true; lsof -nP -iUDP:53 -sUDP:Idle -t 2>/dev/null || true; } | head -1)
+        if [ -n "$port53_process" ]; then
+            process_name=$(ps -p "$port53_process" -o comm= 2>/dev/null || true)
         fi
     elif command -v netstat &> /dev/null && netstat -tuln 2>/dev/null | grep -q ":53 "; then
         process_name="unknown"
@@ -541,6 +589,11 @@ prompt_port_conflict_fix() {
         return 0
     fi
 
+    if is_falsy "$MSM_AUTO_FIX_PORT_CONFLICTS"; then
+        print_info "已通过 MSM_AUTO_FIX_PORT_CONFLICTS=${MSM_AUTO_FIX_PORT_CONFLICTS} 禁用自动处理 53 端口冲突"
+        return 1
+    fi
+
     if [ ! -t 0 ]; then
         print_info "检测到非交互运行，默认自动处理 53 端口冲突"
         return 0
@@ -579,10 +632,16 @@ stop_and_disable_service() {
 
 needs_resolv_conf_update() {
     if [ -L /etc/resolv.conf ]; then
-        return 0
+        local link_target=""
+        link_target=$(readlink /etc/resolv.conf 2>/dev/null || true)
+        case "$link_target" in
+            *systemd/resolve*|*stub-resolv*)
+                return 0
+                ;;
+        esac
     fi
 
-    if [ -f /etc/resolv.conf ] && grep -Eq '^[[:space:]]*nameserver[[:space:]]+127\.0\.0\.53([[:space:]]|$)' /etc/resolv.conf 2>/dev/null; then
+    if [ -f /etc/resolv.conf ] && grep -Eq '^[[:space:]]*nameserver[[:space:]]+127\.0\.0\.5[34]([[:space:]]|$)' /etc/resolv.conf 2>/dev/null; then
         return 0
     fi
 
@@ -592,6 +651,9 @@ needs_resolv_conf_update() {
 update_resolv_conf() {
     local backup_path="/etc/resolv.conf.msm-backup.$(date +%Y%m%d%H%M%S)"
 
+    if [ -L /etc/resolv.conf ]; then
+        readlink /etc/resolv.conf > "${backup_path}.symlink" 2>/dev/null || true
+    fi
     if [ -L /etc/resolv.conf ] || [ -f /etc/resolv.conf ]; then
         cp -fL /etc/resolv.conf "$backup_path" 2>/dev/null || cp -af /etc/resolv.conf "$backup_path" 2>/dev/null || true
     fi
@@ -599,12 +661,15 @@ update_resolv_conf() {
     rm -f /etc/resolv.conf
     cat > /etc/resolv.conf <<'EOF'
 nameserver 223.5.5.5
-nameserver 114.114.114.114
+nameserver 119.29.29.29
 EOF
 
     print_success "已更新 DNS 配置"
     if [ -e "$backup_path" ]; then
         print_info "原 resolv.conf 备份路径: $backup_path"
+    fi
+    if [ -e "${backup_path}.symlink" ]; then
+        print_info "原 resolv.conf 符号链接目标备份路径: ${backup_path}.symlink"
     fi
 }
 
@@ -670,6 +735,12 @@ check_port_conflicts() {
 
     local process_name="${conflict%%|*}"
     local port53_process="${conflict#*|}"
+    case "$process_name" in
+        mdns|mosdns)
+            print_info "检测到 53 端口正由 MSM 内置 DNS 进程占用 (${process_name}${port53_process:+, PID: ${port53_process}})；重装/升级期间将保留该进程以实现零中断接管"
+            return 0
+            ;;
+    esac
     if ! systemd_is_running; then
         print_warning "当前没有运行中的 systemd，无法自动释放 53 端口；请手动处理后再启动 MSM"
         return
@@ -687,7 +758,8 @@ check_port_conflicts() {
 configure_firewall() {
     print_info "配置防火墙..."
 
-    local ports="7777 53 1053 7890 7891 7892 6666"
+    local tcp_only_ports="7777 7890"
+    local tcp_udp_ports="53 1053 7891 7892"
 
     # 检测防火墙类型
     if command -v ufw &> /dev/null; then
@@ -696,9 +768,12 @@ configure_firewall() {
             return
         fi
         # Ubuntu/Debian UFW
-        for port in $ports; do
-            ufw allow ${port}/tcp > /dev/null 2>&1
-            ufw allow ${port}/udp > /dev/null 2>&1
+        for port in $tcp_only_ports; do
+            ufw allow "${port}/tcp" > /dev/null 2>&1
+        done
+        for port in $tcp_udp_ports; do
+            ufw allow "${port}/tcp" > /dev/null 2>&1
+            ufw allow "${port}/udp" > /dev/null 2>&1
         done
         print_success "UFW 防火墙规则已添加"
     elif command -v firewall-cmd &> /dev/null; then
@@ -707,26 +782,29 @@ configure_firewall() {
             return
         fi
         # CentOS/RHEL firewalld
-        for port in $ports; do
-            firewall-cmd --permanent --add-port=${port}/tcp > /dev/null 2>&1
-            firewall-cmd --permanent --add-port=${port}/udp > /dev/null 2>&1
+        for port in $tcp_only_ports; do
+            firewall-cmd --permanent --add-port="${port}/tcp" > /dev/null 2>&1
+        done
+        for port in $tcp_udp_ports; do
+            firewall-cmd --permanent --add-port="${port}/tcp" > /dev/null 2>&1
+            firewall-cmd --permanent --add-port="${port}/udp" > /dev/null 2>&1
         done
         firewall-cmd --reload > /dev/null 2>&1
         print_success "firewalld 防火墙规则已添加"
     elif command -v iptables &> /dev/null; then
         # Alpine Linux 或其他使用 iptables 的系统
         print_warning "检测到 iptables，请手动配置防火墙规则"
-        print_info "需要开放的端口："
-        print_info "  TCP/UDP: 7777 (Web 管理界面)"
+        print_info "需要开放的端口（区分 TCP 与 TCP/UDP）："
+        print_info "  TCP:     7777 (Web 管理界面)"
         print_info "  TCP/UDP: 53, 1053 (DNS 服务)"
-        print_info "  TCP/UDP: 7890, 7891, 7892 (代理服务)"
-        print_info "  TCP/UDP: 6666 (管理端口)"
+        print_info "  TCP:     7890 (HTTP 代理端口)"
+        print_info "  TCP/UDP: 7891, 7892 (SOCKS5 / 混合代理端口)"
     else
         print_warning "未检测到防火墙，请手动开放以下端口："
-        print_warning "  TCP/UDP: 7777 (Web 管理界面)"
+        print_warning "  TCP:     7777 (Web 管理界面)"
         print_warning "  TCP/UDP: 53, 1053 (DNS 服务)"
-        print_warning "  TCP/UDP: 7890, 7891, 7892 (代理服务)"
-        print_warning "  TCP/UDP: 6666 (管理端口)"
+        print_warning "  TCP:     7890 (HTTP 代理端口)"
+        print_warning "  TCP/UDP: 7891, 7892 (SOCKS5 / 混合代理端口)"
     fi
 }
 
@@ -753,8 +831,10 @@ start_service() {
     else
         # 非 systemd 系统（如 Alpine）
         print_warning "未检测到 systemd，请手动启动 MSM"
-        print_info "后台运行: msm -d"
-        print_info "前台运行: msm"
+        if command -v rc-update &> /dev/null; then
+            print_info "OpenRC 服务: /usr/local/bin/msm service install --manager openrc -c \"$MSM_CONFIG_DIR\""
+        fi
+        print_info "前台运行: msm serve -c \"$MSM_CONFIG_DIR\""
     fi
 }
 
@@ -830,15 +910,15 @@ show_info() {
     # 获取内网 IP 地址
     local lan_ip=""
 
-    # 方法1: 使用 hostname 命令
-    if command -v hostname &> /dev/null; then
-        lan_ip=$(hostname -I 2>/dev/null | awk '{print $1}' || echo "")
+    # 方法1: 使用 ip route 获取默认出站源 IPv4
+    if command -v ip &> /dev/null; then
+        lan_ip=$(ip route get 1 2>/dev/null | awk '{for (i = 1; i < NF; i++) if ($i == "src") {print $(i+1); exit}}' || echo "")
     fi
 
-    # 方法2: 使用 ip 命令
+    # 方法2: 使用 hostname 命令（仅取首个 IPv4 地址）
     if [ -z "$lan_ip" ]; then
-        if command -v ip &> /dev/null; then
-            lan_ip=$(ip route get 1 2>/dev/null | awk '{print $7; exit}' || echo "")
+        if command -v hostname &> /dev/null; then
+            lan_ip=$(hostname -I 2>/dev/null | tr ' ' '\n' | grep -E '^([0-9]{1,3}\.){3}[0-9]{1,3}$' | head -n1 || echo "")
         fi
     fi
 
@@ -865,7 +945,7 @@ show_info() {
     if [ -z "$lan_ip" ] && [ -f /proc/net/route ]; then
         local iface=$(awk '$2 == "00000000" {print $1; exit}' /proc/net/route 2>/dev/null)
         if [ -n "$iface" ]; then
-            lan_ip=$(ip -4 addr show dev "$iface" 2>/dev/null | grep -oP '(?<=inet\s)\d+(\.\d+){3}' | head -n1 || echo "")
+            lan_ip=$(ip -4 addr show dev "$iface" 2>/dev/null | sed -n 's/.*inet \([0-9][0-9.]*\)\/.*/\1/p' | head -n1 || echo "")
         fi
     fi
 
@@ -886,8 +966,8 @@ show_info() {
         if [ -n "$lan_ip" ]; then
             echo "  内网访问: http://${lan_ip}:7777"
         fi
-        if [ -n "$wan_ip" ]; then
-            echo "  外网访问: http://${wan_ip}:7777"
+        if [ -n "$wan_ip" ] && [ "$wan_ip" != "$lan_ip" ]; then
+            echo "  公网出口 IP: ${wan_ip} (仅供参考，家庭宽带/NAT 环境请使用上方内网地址)"
         fi
         echo ""
     fi
@@ -895,8 +975,10 @@ show_info() {
     echo -e "${YELLOW}重要提示:${NC}"
     echo "  1. 首次访问时需要创建管理员账号"
     echo "  2. 请设置强密码并妥善保管"
-    if [ -n "$wan_ip" ]; then
-        echo "  3. 外网访问需要确保防火墙已开放 7777 端口"
+    if [ -n "$wan_ip" ] && [ "$wan_ip" != "$lan_ip" ]; then
+        echo "  3. 家庭 NAT 环境下请使用内网地址访问，切勿直接将明文 HTTP 7777 端口暴露到公网"
+    elif [ -n "$wan_ip" ]; then
+        echo "  3. 切勿长期直接将明文 HTTP 7777 端口暴露到公网，建议尽快启用 HTTPS 并限制防火墙访问来源"
     fi
     echo ""
     echo "常用命令:"
@@ -915,6 +997,9 @@ show_info() {
     echo ""
     echo "安装位置: /usr/local/bin/msm"
     echo "配置目录: ${MSM_CONFIG_DIR}"
+    if [ "$MSM_CONFIG_DIR" != "/root/.msm" ] && [ "$MSM_CONFIG_DIR" != "${HOME}/.msm" ]; then
+        echo "  (非默认配置目录，如需手动指定可在 msm 命令后追加: -c \"${MSM_CONFIG_DIR}\")"
+    fi
     echo ""
     echo "文档地址: https://doc.msmbox.net/zh/"
     echo "使用与合规: https://doc.msmbox.net/zh/legal/"
@@ -926,7 +1011,7 @@ show_info() {
 main() {
     echo ""
     echo "=========================================="
-    echo "  MSM 一键安装脚本"
+    echo "  MSM 一键安装脚本 (Beta)"
     echo "  MSM Manager"
     echo "=========================================="
     echo ""
