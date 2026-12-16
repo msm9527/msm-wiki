@@ -68,7 +68,7 @@ download_file() {
     fi
 }
 
-# 校验发布包内容。支持 3.0+ 伴生 mdns 及校验文件；旧版本包中的 msm-edge 仍允许兼容升级。
+# 校验发布包内容。支持 Linux 3.0+ 单二进制包及 macOS/旧版伴生 mdns 校验文件；旧版本包中的 msm-edge 仍允许兼容升级。
 validate_archive_entries() {
     local archive_entries="${1:-}"
     local archive_entry
@@ -466,7 +466,7 @@ install_msm() {
         exit 1
     fi
 
-    # 3.0+ 发布包随附内置 DNS 运行时（mdns）及校验文件，按同目录原子替换安装
+    # macOS 及早期 3.0 双二进制包随附外置 mdns 及校验文件时，按同目录原子替换安装（Linux 3.0+ 已内嵌于 msm）
     local companion_dir=""
     if [ -f "${temp_dir}/mdns" ]; then
         companion_dir="${temp_dir}"

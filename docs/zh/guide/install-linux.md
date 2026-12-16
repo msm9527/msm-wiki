@@ -72,7 +72,7 @@ curl -fsSL https://msm.19930520.xyz/dl/install.sh | sudo MSM_CONFIG_DIR=/opt/msm
 
 1. 检测操作系统、CPU 架构与 `glibc` / `musl`
 2. 下载目标发布包并强制核对 `SHA256SUMS`（校验清单缺失或不匹配时会中止安装）
-3. 安装二进制到 `/usr/local/bin/msm`（3.0+ 发布包会同时安装伴生 `mdns` 及其 `mdns.sha256`、`mdns.manifest` 校验文件到 `/usr/local/bin/`）
+3. 安装二进制到 `/usr/local/bin/msm`（Linux 3.0+ 为单二进制发行，已内置 `mdns` 运行时并在启动时按需解压至私有缓存目录；macOS 及早期 3.0 双二进制包仍会同时安装伴生 `mdns` 及其 `mdns.sha256`、`mdns.manifest` 校验文件）
 4. 检测 `53` 端口占用（如 `systemd-resolved`）并按交互或非交互策略安全处理（重装/升级时若占用者为 MSM 自身的 `mdns`/`mosdns`，会自动保留以实现零中断接管）
 5. 在支持 `systemd` 的系统上自动注册并启动 `msm.service`
 6. 输出本机管理访问地址
