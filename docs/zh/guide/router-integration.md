@@ -66,6 +66,7 @@ FakeIP 地址池必须和 MSM 中 MosDNS / 当前活动代理核心实际启用�
 | 场景 | 建议 |
 | --- | --- |
 | 标准做法（推荐） | DHCP DNS 仅下发 `{MSM主机IPv4}`，备用 DNS 留空 |
+| 双机主备高可用（HA） | 启用 MSM **「双机共用接管地址（VIP）」**，DHCP DNS 与 FakeIP 静态路由统一指向该共用地址（故障 `< 1 秒` 切换、无需续租 DHCP），详见 [双机主备高可用（HA）](/zh/guide/ha-standby) |
 | 主路由作为 DNS 转发器 | 主路由上游 DNS 指向 MSM，再由 DHCP 下发主路由地址（但 MosDNS 只能看到主路由 IP，无法按终端分流） |
 
 > IPv4/IPv6 共存指的是 **FakeIP 路由双栈共存**。DHCP DNS 一般只需要下发 MSM 的 IPv4 地址，不需要额外再下发一个 IPv6 DNS；若启用了 IPv6 RA，请确保不要下发绕过 MSM 的运营商 IPv6 DNS。

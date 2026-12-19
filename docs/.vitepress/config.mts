@@ -154,6 +154,7 @@ export default defineConfig({
           collapsed: false,
           items: [
             { text: 'OpenWrt 进阶', link: '/zh/guide/openwrt-advanced' },
+            { text: '双机主备高可用（HA）', link: '/zh/guide/ha-standby' },
             { text: '远程回家', link: '/zh/guide/home' }
           ]
         },
