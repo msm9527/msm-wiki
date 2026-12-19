@@ -176,25 +176,21 @@ test('all Pages workflows run Wiki regression tests before building and avoid du
   }
 })
 
-test('stable and Beta releases use the configured AI gateway without leaking credentials', () => {
+test('stable and Beta releases read repository release notes directly without AI commit summarization', () => {
   for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
-    const summaryStep = source.slice(source.indexOf('      - name: 生成 AI 版本总结'), source.indexOf('\n  build:\n'))
+    const notesStep = source.slice(source.indexOf('      - name: 读取仓库发布日志'), source.indexOf('\n  build:\n'))
 
-    assert.match(summaryStep, /RELEASE_SUMMARY_MODE: 'ai'/)
-    assert.match(summaryStep, /AI_API_KEY: \$\{\{ secrets\.AI_API_KEY \}\}/)
-    assert.match(summaryStep, /AI_BASE_URL: \$\{\{ secrets\.AI_BASE_URL \|\| vars\.AI_BASE_URL \|\| 'https:\/\/aiiii\.ddsrem\.in:998' \}\}/)
-    assert.match(summaryStep, /AI_WIRE_API: \$\{\{ secrets\.AI_WIRE_API \|\| vars\.AI_WIRE_API \|\| 'responses' \}\}/)
-    assert.match(summaryStep, /AI_MODEL: \$\{\{ secrets\.AI_MODEL \|\| vars\.AI_MODEL \|\| '[^']+' \}\}/)
-    assert.match(summaryStep, /AI_REQUIRES_OPENAI_AUTH: \$\{\{ secrets\.AI_REQUIRES_OPENAI_AUTH \|\| vars\.AI_REQUIRES_OPENAI_AUTH \|\| 'true' \}\}/)
-    assert.doesNotMatch(summaryStep, /MODELSCOPE_API_KEY|MODELSCOPE_MODELS/)
-    assert.match(summaryStep, /require\('\.\/msm-wiki\/scripts\/generate-release-summary\.cjs'\)/)
-    assert.match(summaryStep, /await generateReleaseSummary\(\{ core \}\)/)
-    assert.match(source, /ai_summary_base64: \$\{\{ steps\.ai_summary\.outputs\.summary_base64 \}\}/)
-    assert.match(summaryStep, /RELEASE_CURRENT_REF: \$\{\{ steps\.meta\.outputs\.commit_sha \}\}/)
-    assert.match(summaryStep, /RELEASE_PREVIOUS_COMMIT: \$\{\{ steps\.meta\.outputs\.previous_version_commit \}\}/)
-    assert.doesNotMatch(summaryStep, /Qwen\/|requestModelScopeSummary|buildFallbackSummary|console\.(?:log|error)/)
-    assert.doesNotMatch(summaryStep.slice(summaryStep.indexOf('script: |')), /\$\{\{/)
+    assert.match(notesStep, /id: release_notes/)
+    assert.match(notesStep, /RELEASE_VERSION: \$\{\{ steps\.meta\.outputs\.version \}\}/)
+    assert.match(notesStep, /RELEASE_BASE_VERSION: \$\{\{ steps\.meta\.outputs\.base_version \}\}/)
+    assert.match(notesStep, /RELEASE_CHANNEL: \$\{\{ steps\.meta\.outputs\.channel \}\}/)
+    assert.match(notesStep, /require\('\.\/msm-wiki\/scripts\/read-repo-release-notes\.cjs'\)/)
+    assert.match(notesStep, /await loadRepoReleaseNotes\(\{ core \}\)/)
+    assert.match(source, /release_notes_base64: \$\{\{ steps\.release_notes\.outputs\.summary_base64 \}\}/)
+    assert.match(source, /__MSM_RELEASE_NOTES_PLACEHOLDER__/)
+    assert.doesNotMatch(source, /AI_API_KEY|AI_BASE_URL|AI_MODEL|MODELSCOPE_API_KEY|generate-release-summary\.cjs|__MSM_AI_SUMMARY_PLACEHOLDER__/)
+    assert.doesNotMatch(notesStep.slice(notesStep.indexOf('script: |')), /\$\{\{/)
   }
 })
 
@@ -227,43 +223,40 @@ test('all MSM build checkouts use the exact source commit selected during prepar
   }
 })
 
-test('summary preview validates inputs and uses the same runner without publishing', () => {
+test('summary preview reads repository release notes directly without AI or publishing', () => {
   const source = fs.readFileSync(path.join(root, '.github/workflows/release-summary-preview.yml'), 'utf8')
 
   assert.match(source, /source_ref:[\s\S]*?default: dev/)
-  assert.match(source, /previous_commit:/)
+  assert.match(source, /version:/)
   assert.match(source, /channel:[\s\S]*?type: choice[\s\S]*?- beta[\s\S]*?- stable/)
   assert.match(source, /permissions:\n\s+contents: read/)
   assert.match(source, /validateReleaseSummaryInputs\(\{/)
   assert.ok(source.indexOf('validateReleaseSummaryInputs') < source.indexOf('repository: msm9527/msm'))
   assert.match(source, /ref: \$\{\{ steps\.inputs\.outputs\.source_ref \}\}/)
   assert.match(source, /token: \$\{\{ secrets\.MSM_REPO_TOKEN \}\}/)
-  assert.match(source, /fetch-depth: 0\n\s+persist-credentials: false/)
-  assert.match(source, /AI_API_KEY: \$\{\{ secrets\.AI_API_KEY \}\}/)
-  assert.match(source, /AI_BASE_URL: \$\{\{ secrets\.AI_BASE_URL \|\| vars\.AI_BASE_URL \|\| '' \}\}/)
-  assert.match(source, /AI_WIRE_API: \$\{\{ secrets\.AI_WIRE_API \|\| vars\.AI_WIRE_API \|\| 'responses' \}\}/)
-  assert.match(source, /AI_REQUIRES_OPENAI_AUTH: \$\{\{ secrets\.AI_REQUIRES_OPENAI_AUTH \|\| vars\.AI_REQUIRES_OPENAI_AUTH \|\| 'true' \}\}/)
-  assert.match(source, /RELEASE_REQUIRE_EXACT_RANGE: 'true'/)
-  assert.match(source, /RELEASE_REQUIRE_AI: 'true'/)
-  assert.match(source, /await generateReleaseSummary\(\{[\s\S]*?cwd: path\.resolve\('msm-source'\)/)
+  assert.match(source, /persist-credentials: false/)
+  assert.match(source, /require\('\.\/msm-wiki\/scripts\/read-repo-release-notes\.cjs'\)/)
+  assert.match(source, /await loadRepoReleaseNotes\(\{[\s\S]*?cwd: path\.resolve\('msm-source'\)/)
   assert.match(source, /name: 上传公开摘要与非敏感计数\n\s+if: always\(\)/)
   assert.match(source, /path: \|\n\s+release-summary-preview\/summary\.md\n\s+release-summary-preview\/metadata\.json\n/)
-  assert.doesNotMatch(source, /contents: write|pages:|id-token:|schedule:|workflow_run:|softprops\/|deploy-pages|gh release|git push|go build|npm run docs:build/)
+  assert.doesNotMatch(source, /AI_API_KEY|AI_BASE_URL|AI_MODEL|contents: write|pages:|id-token:|schedule:|workflow_run:|softprops\/|deploy-pages|gh release|git push|go build|npm run docs:build/)
   assert.equal((source.match(/uses: actions\/upload-artifact@/g) || []).length, 1)
 })
 
 test('release summary code has a dedicated pull request validation workflow', () => {
   const source = fs.readFileSync(path.join(root, '.github/workflows/release-summary-check.yml'), 'utf8')
   for (const watched of [
+    "'scripts/read-repo-release-notes.cjs'",
     "'scripts/ai-release-summary.cjs'",
     "'scripts/release-prompt-budget.cjs'",
     "'scripts/generate-release-summary.cjs'",
+    "'test/read-repo-release-notes.test.cjs'",
     "'test/ai-release-summary.test.cjs'",
     "'test/release-prompt-budget.test.cjs'",
     "'test/generate-release-summary.test.cjs'",
     "'.github/workflows/release-summary-preview.yml'",
   ]) assert.match(source, new RegExp(watched.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
-  assert.match(source, /node --test[\s\S]*test\/ai-release-summary\.test\.cjs[\s\S]*test\/generate-release-summary\.test\.cjs[\s\S]*test\/release-workflow\.test\.cjs/)
+  assert.match(source, /node --test[\s\S]*test\/read-repo-release-notes\.test\.cjs[\s\S]*test\/ai-release-summary\.test\.cjs[\s\S]*test\/generate-release-summary\.test\.cjs[\s\S]*test\/release-workflow\.test\.cjs/)
   assert.match(source, /node-version: '24'/)
 })
 

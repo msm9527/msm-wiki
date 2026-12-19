@@ -116,8 +116,9 @@ test('release history lookup authenticates, paginates and does not turn API erro
 });
 
 
-test('stable fallback cannot silently substitute the shorter Beta update window', () => {
+test('stable release reads repository release notes directly and cannot substitute Beta body', () => {
   const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/daily-build-msm.yml'), 'utf8');
-  assert.doesNotMatch(workflow, /RELEASE_FALLBACK_SUMMARY_FILE|STABLE_FALLBACK_SUMMARY_FILE|BETA_BODY/u);
-  assert.match(workflow, /RELEASE_PREVIOUS_COMMIT: \$\{\{ steps.meta.outputs.previous_version_commit \}\}/u);
+  assert.doesNotMatch(workflow, /RELEASE_FALLBACK_SUMMARY_FILE|STABLE_FALLBACK_SUMMARY_FILE|BETA_BODY|AI_API_KEY/u);
+  assert.match(workflow, /RELEASE_BASE_VERSION: \$\{\{ steps\.meta\.outputs\.base_version \}\}/u);
+  assert.match(workflow, /loadRepoReleaseNotes\(\{ core \}\)/u);
 });

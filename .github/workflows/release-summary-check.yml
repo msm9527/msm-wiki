@@ -3,6 +3,7 @@ name: 发布日志 AI 校验
 on:
   pull_request:
     paths:
+      - 'scripts/read-repo-release-notes.cjs'
       - 'scripts/ai-release-summary.cjs'
       - 'scripts/release-prompt-budget.cjs'
       - 'scripts/release-summary-quality.cjs'
@@ -11,6 +12,7 @@ on:
       - 'scripts/modelscope-diagnostics.cjs'
       - 'scripts/RELEASE_NOTES.md'
       - 'test-modelscope-api.js'
+      - 'test/read-repo-release-notes.test.cjs'
       - 'test/ai-release-summary.test.cjs'
       - 'test/release-prompt-budget.test.cjs'
       - 'test/release-summary-quality.test.cjs'
@@ -29,6 +31,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/read-repo-release-notes.cjs'
       - 'scripts/ai-release-summary.cjs'
       - 'scripts/release-prompt-budget.cjs'
       - 'scripts/release-summary-quality.cjs'
@@ -37,6 +40,7 @@ on:
       - 'scripts/modelscope-diagnostics.cjs'
       - 'scripts/RELEASE_NOTES.md'
       - 'test-modelscope-api.js'
+      - 'test/read-repo-release-notes.test.cjs'
       - 'test/ai-release-summary.test.cjs'
       - 'test/release-prompt-budget.test.cjs'
       - 'test/release-summary-quality.test.cjs'
@@ -84,6 +88,7 @@ jobs:
       - name: Run release summary regression tests
         run: |
           node --test \
+            test/read-repo-release-notes.test.cjs \
             test/ai-release-summary.test.cjs \
             test/release-prompt-budget.test.cjs \
             test/release-summary-quality.test.cjs \
