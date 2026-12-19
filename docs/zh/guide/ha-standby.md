@@ -91,7 +91,7 @@ flowchart LR
 | :--- | :---: | :--- |
 | **Debian / Ubuntu / Alpine 物理机或 KVM** | 支持 | 具备 `ip` 命令及完整网络能力 |
 | **OpenWrt / 爱快内嵌 OpenWrt** | 支持 | 自动识别 `br-lan` 等显式选定接口；若自机主路由升主，会自动清理旧旁路由遗留的 `msm_*` 静态路由 |
-| **Docker（`network_mode: host` / `macvlan`）** | 需具备 `NET_ADMIN` + `NET_RAW` | 缺少权限时界面会自动提示并安全降级，不中断 HA 同步 |
+| **Docker（`network_mode: host` / `macvlan`）** | 需具备 `NET_ADMIN` + `NET_RAW` | 缺少权限时界面会自动提示、安全降级，并提供可直接复制的 `docker-compose.yml` 配置片段，不中断 HA 同步 |
 | **Docker `bridge` NAT / 跨三层 VLAN** | 不支持 | 二层 GARP 无法跨越 NAT 或三层网关；自动回退至 `router_native_ha` / `dual_dns` / `single_active` |
 
 ## 关键运维细节（Web 访问 / DDNS / 端口转发 / IPv6 / DHCP 池） {#operational-details}
@@ -115,10 +115,10 @@ flowchart LR
 
 ### 3. 出站源 IP、DHCP 池避让、IPv6 RA 与时间同步
 
-- **主动出站源 IP 仍是各自主机的真实 IP**：Linux 添加副 IP 后，本机主动发起的请求（HA 心跳、订阅拉取、SSH、访问上游 DNS）默认使用主 IP。若主路由或防火墙按源 IP 配置放行规则，**请同时放行主备两台真实 IP**。
-- **DHCP 动态池避让**：MSM 的「自动检测空闲地址」会尝试读取已接入主路由的**网关、活跃/静态 DHCP 租约与动态地址池范围**（例如爱快的 `10.20.3.100-10.20.3.200`）并结合 RFC 5227 ARP 探测避让；仍建议在主路由中将 VIP 留在动态池之外（或做静态保留），防止离线设备开机时撞车。
-- **IPv6 RA / DHCPv6 DNS 避让**：若主路由启用了 IPv6 RA，务必不要下发运营商 IPv6 DNS 或单台机器的真实 IPv6 DNS，否则终端会优先走 IPv6 DNS 绕开 IPv4 VIP。
-- **NTP 时间同步**：脑裂仲裁依赖递增 `failover_epoch` 与确定性 `NodeID` 退让（不依赖系统时钟），但双机时钟偏差过大会导致时间线顺序混乱，建议两台均开启 NTP。
+- **主动出站源 IP 仍是各自主机的真实 IP（已自动双机放行）**：Linux 添加副 IP 后，本机主动发起的请求（HA 心跳、订阅拉取、SSH、访问上游 DNS）默认使用主 IP。通过主路由 API 接管时，MSM 会自动将**主备两台真实 IP**一并写入 RouterOS 防回环/FastTrack 前放行规则、OpenWrt 旁路由 `main` 表绕行规则以及爱快 `stream_ipport` 排除列表（无需对出站流量做 SNAT 到 VIP）。
+- **DHCP 动态池避让与可选静态占坑保留**：MSM 的「自动检测空闲地址」会自动读取已接入主路由的**网关、活跃/静态 DHCP 租约与动态地址池范围**（已支持 RouterOS `/ip/pool`、OpenWrt `start/limit` 与爱快 `addr_pool`）并结合 RFC 5227 ARP 探测避让。此外，在 `/ha` 共用地址卡片中可按需开启 **「在主路由静态占坑保留」**（使用本地管理占位 MAC `02:4d:53:4d:56:49` 在主路由 DHCP 中占坑，防止离线设备开机抢占该 VIP；关闭共用地址或切回单机时自动清理）。
+- **IPv6 RA / DHCPv6 DNS 绕行检测与一键关闭**：开启 VIP 后，`/ha` 会自动检测主路由是否通过 RA（RDNSS）或 DHCPv6 公告 IPv6 DNS（支持 OpenWrt `odhcpd` 与 RouterOS `/ipv6/nd`，爱快在版本开放对应接口时检测）。若检测到绕行风险，界面会给出黄色提醒，并在 OpenWrt / RouterOS 上提供 **「一键关闭公告」** 按钮（仅关闭 DNS 公告，保留正常 IPv6 SLAAC 地址分配与 IPv6 上网）。
+- **双机时钟偏差提示（NTP）**：脑裂仲裁依赖递增 `failover_epoch` 与确定性 `NodeID` 退让（不依赖系统时钟）；当双机实时探测时钟偏差超过 **5 秒**时，`/ha` 拓扑卡片会温和提示开启 NTP 以保证切换事件时间线顺序准确（MSM 不会擅自修改宿主机时钟）。
 
 ## 常见问题排查 {#faq}
 
