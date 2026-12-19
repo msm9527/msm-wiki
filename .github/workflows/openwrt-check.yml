@@ -11,8 +11,13 @@ on:
       - '.github/workflows/daily-build-msm-beta.yml'
       - '.github/workflows/publish-docker-agent.yml'
       - '.github/workflows/deploy.yml'
+      - 'Dockerfile.routeros'
+      - 'scripts/prepare-mdns-cache.py'
+      - 'scripts/export-routeros-tar.py'
       - 'test/openwrt-*.test.cjs'
       - 'test/release-workflow.test.cjs'
+      - 'test/mdns-cache.test.cjs'
+      - 'test/routeros-package.test.cjs'
   push:
     branches: [main]
     paths:
@@ -24,8 +29,13 @@ on:
       - '.github/workflows/daily-build-msm-beta.yml'
       - '.github/workflows/publish-docker-agent.yml'
       - '.github/workflows/deploy.yml'
+      - 'Dockerfile.routeros'
+      - 'scripts/prepare-mdns-cache.py'
+      - 'scripts/export-routeros-tar.py'
       - 'test/openwrt-*.test.cjs'
       - 'test/release-workflow.test.cjs'
+      - 'test/mdns-cache.test.cjs'
+      - 'test/routeros-package.test.cjs'
   workflow_dispatch:
 
 permissions:
@@ -72,7 +82,7 @@ jobs:
             .github/workflows/daily-build-msm.yml \
             .github/workflows/daily-build-msm-beta.yml
 
-      - name: 验证 IPK / APK 生命周期与发布集成
+      - name: 验证 IPK / APK、mdns 缓存、RouterOS 打包与发布集成
         env:
           MSM_TEST_APK: '1'
-        run: node --test test/openwrt-*.test.cjs test/release-workflow.test.cjs
+        run: node --test test/openwrt-*.test.cjs test/release-workflow.test.cjs test/mdns-cache.test.cjs test/routeros-package.test.cjs

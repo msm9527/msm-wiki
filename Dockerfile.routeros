@@ -1,0 +1,70 @@
+# syntax=docker/dockerfile:1.7
+
+# MikroTik RouterOS v7 精简容器镜像（基于 Alpine Linux + 静态 musl MSM 单二进制）
+# 相比完整 Docker Hub 镜像移除 docker-cli / docker-compose 与 Debian 动态库体积，
+# 适合通过 `/container/add file=msm-<version>-routeros-<arch>.tar` 离线导入运行。
+FROM alpine:3.23 AS release-payload
+ARG TARGETPLATFORM
+COPY binaries/${TARGETPLATFORM}/ /tmp/msm-release/
+RUN set -eu; \
+    install -m 0755 /tmp/msm-release/msm /usr/local/bin/msm; \
+    mkdir -p /usr/share/doc/msm; \
+    for notice in THIRD_PARTY_NOTICES.md OSS_PROVENANCE.md; do \
+      if [ -f "/tmp/msm-release/$notice" ]; then \
+        install -m 0644 "/tmp/msm-release/$notice" "/usr/share/doc/msm/$notice"; \
+      fi; \
+    done; \
+    if [ -d /tmp/msm-release/licenses ]; then \
+      cp -R /tmp/msm-release/licenses /usr/share/doc/msm/; \
+    fi; \
+    rm -rf /tmp/msm-release
+
+FROM alpine:3.23
+
+ARG TARGETPLATFORM
+
+RUN apk add --no-cache \
+      bash \
+      ca-certificates \
+      curl \
+      ip6tables \
+      iproute2 \
+      iptables \
+      libcap \
+      mtr \
+      nftables \
+      procps \
+      tzdata \
+      wireguard-tools
+
+RUN set -eu; \
+    for command in bash ip iptables ip6tables nft curl wg; do \
+      command -v "${command}" >/dev/null || { echo "missing runtime command: ${command}" >&2; exit 1; }; \
+    done; \
+    mkdir -p /opt/msm /var/log/msm
+
+COPY --from=release-payload /usr/local/bin/msm /usr/local/bin/msm
+COPY --from=release-payload /usr/share/doc/msm/ /usr/share/doc/msm/
+
+# RouterOS /container 按字面解析 ENTRYPOINT，使用独立脚本避免 `sh -c` 引号与变量展开兼容性问题。
+RUN printf '%s\n' \
+      '#!/bin/sh' \
+      'set -eu' \
+      'mkdir -p "${MSM_CONFIG_DIR:-/opt/msm}"' \
+      'exec /usr/local/bin/msm serve -p "${MSM_PORT:-7777}" -c "${MSM_CONFIG_DIR:-/opt/msm}"' \
+      > /usr/local/bin/msm-entrypoint \
+    && chmod 0755 /usr/local/bin/msm-entrypoint \
+    && /usr/local/bin/msm --version >/dev/null
+
+WORKDIR /opt/msm
+
+EXPOSE 7777 7778 53/tcp 53/udp 1053 7890 7891 7892 80 443
+
+ENV JWT_SECRET="" \
+    MSM_PORT="7777" \
+    MSM_CONFIG_DIR="/opt/msm" \
+    MSM_DOCKER="1" \
+    MSM_ROUTEROS_CONTAINER="1" \
+    TZ="Asia/Shanghai"
+
+ENTRYPOINT ["/usr/local/bin/msm-entrypoint"]

@@ -4,9 +4,9 @@
 
 ## 适用范围
 
-- **支持架构**：`amd64`、`amd64-v3`（支持 AVX2 的现代 x86_64 CPU）、`arm64`、`armv7`
-- **C 运行库**：自动识别 `glibc` 与 `musl`（静态构建）
-- **服务管理**：自动支持 `systemd`，OpenRC / procd 环境请参考 [Alpine 安装](/zh/guide/install-alpine) 或 [OpenWrt 安装](/zh/guide/install-openwrt)
+- **支持架构**：`amd64`、`amd64-v3`（支持 AVX2 的现代 x86_64 CPU）、`arm64`、`armv7`（3.x 内置 Rust `mdns` 不再支持 ARMv6/ARMv5，老旧 ARMv6 设备请使用 2.x 历史版本）
+- **C 运行库**：自动识别 `glibc` 与 `musl`；当系统 `glibc < 2.34`（如 Debian 11 / Ubuntu 20.04 / CentOS 7）时自动切换为静态 `musl` 版本（也支持 `MSM_FORCE_LIBC=musl` 手动指定）
+- **服务管理**：自动支持 `systemd`，OpenRC / procd / launchd 环境请参考 [Alpine 安装](/zh/guide/install-alpine)、[OpenWrt 安装](/zh/guide/install-openwrt) 或 [macOS 安装](/zh/guide/install-macos)
 
 ## 一键安装（推荐）
 

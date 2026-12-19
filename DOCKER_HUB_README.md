@@ -16,7 +16,7 @@ MSM 是面向家庭网络与自托管环境的统一管理平台，集成 MosDNS
 - `latest` / `<x.y.z>`：正式稳定版
 - `beta-latest` / `beta-<x.y.z>`：Beta 预览版
 
-> ARMv5 / ARMv6 设备请直接从 [Releases 页面](https://github.com/msm9527/msm-wiki/releases) 下载静态二进制或 OpenWrt 软件包。
+> MikroTik RouterOS v7 离线容器 `.tar` 包、OpenWrt `.ipk`/`.apk`、PanaBit `.apx` 与老旧 ARMv6（2.x 历史版）请前往 [Releases 页面](https://github.com/msm9527/msm-wiki/releases) 下载。
 
 ## 快速开始
 

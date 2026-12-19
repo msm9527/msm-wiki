@@ -33,7 +33,7 @@ services:
 
 启动后访问 `http://<宿主机IP>:7777` 完成初始化向导。
 
-> 如需查看独立发布包（含 ARMv5/ARMv6 静态二进制）或历史版本标签，请前往 [Releases 页面](https://github.com/msm9527/msm-wiki/releases)。
+> 如需下载独立发布包（Linux glibc/musl、macOS、OpenWrt `.ipk`/`.apk`、RouterOS 离线容器 `.tar`、PanaBit `.apx`）或 ARMv6 2.x 历史版本，请前往 [Releases 页面](https://github.com/msm9527/msm-wiki/releases)。
 
 ## 独立 Docker 子节点（`msmbox/msm-agent`）
 

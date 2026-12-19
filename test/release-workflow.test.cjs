@@ -179,7 +179,7 @@ test('all Pages workflows run Wiki regression tests before building and avoid du
 test('stable and Beta releases read repository release notes directly without AI commit summarization', () => {
   for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
-    const notesStep = source.slice(source.indexOf('      - name: 读取仓库发布日志'), source.indexOf('\n  build:\n'))
+    const notesStep = source.slice(source.indexOf('      - name: 读取仓库发布日志'), source.indexOf('\n  mdns:\n'))
 
     assert.match(notesStep, /id: release_notes/)
     assert.match(notesStep, /RELEASE_VERSION: \$\{\{ steps\.meta\.outputs\.version \}\}/)
@@ -214,7 +214,7 @@ test('all MSM build checkouts use the exact source commit selected during prepar
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
     const checkouts = [...source.matchAll(/repository: msm9527\/msm\n\s+ref: ([^\n]+)/g)]
 
-    assert.equal(checkouts.length, 6, `${workflow}: prepare, server build, frontend build, image runtime, desktop build and desktop manifest`)
+    assert.equal(checkouts.length, 7, `${workflow}: prepare, mdns cache/build, server build, frontend build, image runtime, desktop build and desktop manifest`)
     assert.equal(checkouts[0][1], workflow === stableWorkflow ? 'main' : 'dev')
     for (const checkout of checkouts.slice(1)) {
       assert.equal(checkout[1], '${{ needs.prepare.outputs.commit_sha }}')
@@ -260,21 +260,54 @@ test('release summary code has a dedicated pull request validation workflow', ()
   assert.match(source, /node-version: '24'/)
 })
 
-test('Beta OpenWrt packaging is mandatory and reuses each selected static Linux build', () => {
-  for (const workflow of [betaWorkflow]) {
+test('3.x releases cache mdns by dns/ source digest, pass explicit libc, and build all full-platform targets without armv6', () => {
+  for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
-    const openwrt = source.slice(source.indexOf('\n  openwrt:\n'), source.indexOf('\n  release:\n'))
+    const mdnsJob = source.slice(source.indexOf('\n  mdns:\n'), source.indexOf('\n  build:\n'))
+    const buildJob = source.slice(source.indexOf('\n  build:\n'), source.indexOf('\n  frontend:\n'))
+
+    assert.match(source, /mdns_core_source_sha256:/)
+    assert.match(source, /mdns_cargo_lock_sha256:/)
+    assert.match(mdnsJob, /uses: actions\/cache@v4/)
+    assert.match(mdnsJob, /key: mdns-v2-\$\{\{ matrix\.mdns_target \}\}-\$\{\{ needs\.prepare\.outputs\.mdns_toolchain \}\}-\$\{\{ needs\.prepare\.outputs\.mdns_core_source_sha256 \}\}-\$\{\{ needs\.prepare\.outputs\.mdns_cargo_lock_sha256 \}\}/)
+    assert.match(mdnsJob, /python3 msm-wiki\/scripts\/prepare-mdns-cache\.py restamp/)
+    assert.match(mdnsJob, /--file Dockerfile\.mdns-release/)
+    assert.match(mdnsJob, /mdns_target: linux-armv7-musl/)
+    assert.match(buildJob, /target: linux-armv7-musl/)
+    assert.match(buildJob, /MSM_TARGET_LIBC: \$\{\{ matrix\.libc \}\}/)
+    assert.match(buildJob, /MSM_SOURCE_SHA: \$\{\{ needs\.prepare\.outputs\.commit_sha \}\}/)
+    assert.match(buildJob, /MSM_RELEASE_MDNS_BINARY/)
+    assert.doesNotMatch(buildJob, /linux-armv6/)
+  }
+})
+
+test('OpenWrt and RouterOS packaging are mandatory in both stable and Beta and reuse static musl Linux builds', () => {
+  for (const workflow of workflows) {
+    const source = fs.readFileSync(path.join(root, workflow), 'utf8')
+    const openwrt = source.slice(source.indexOf('\n  openwrt:\n'), source.indexOf('\n  routeros:\n'))
+    const routeros = source.slice(source.indexOf('\n  routeros:\n'), source.indexOf('\n  release:\n'))
     const release = source.slice(source.indexOf('\n  release:\n'), source.indexOf('\n  docker:\n'))
 
     assert.match(openwrt, /needs: \[prepare, build\]/)
-    assert.match(openwrt, /target: \[linux-amd64, linux-arm64, linux-armv7, linux-armv6\]/)
+    assert.match(openwrt, /target: \[linux-amd64-musl, linux-arm64-musl, linux-armv7-musl\]/)
     assert.match(openwrt, /name: msm-\$\{\{ needs\.prepare\.outputs\.version \}\}-\$\{\{ matrix\.target \}\}/)
     assert.match(openwrt, /python3 \.github\/openwrt\/build-packages\.py[\s\S]*?--format all/)
     assert.match(openwrt, /dist\/openwrt\/\*\.ipk\n\s+dist\/openwrt\/\*\.apk/)
     assert.match(openwrt, /if-no-files-found: error/)
     assert.doesNotMatch(openwrt, /continue-on-error|if-no-files-found: ignore/)
-    assert.match(release, /needs: \[prepare, build, openwrt\]/)
+
+    assert.match(routeros, /needs: \[prepare, build\]/)
+    assert.match(routeros, /source_target: linux-amd64-musl/)
+    assert.match(routeros, /source_target: linux-arm64-musl/)
+    assert.match(routeros, /source_target: linux-armv7-musl/)
+    assert.match(routeros, /--file \.\/Dockerfile\.routeros/)
+    assert.match(routeros, /python3 scripts\/export-routeros-tar\.py convert/)
+    assert.match(routeros, /python3 scripts\/export-routeros-tar\.py verify/)
+    assert.match(routeros, /if-no-files-found: error/)
+
+    assert.match(release, /needs: \[prepare, build, openwrt, routeros\]/)
     assert.match(release, /\$\{\{ steps\.release_assets\.outputs\.openwrt_section \}\}/)
+    assert.match(release, /\$\{\{ steps\.release_assets\.outputs\.routeros_section \}\}/)
     assert.match(source, /CGO_ENABLED: \$\{\{ matrix\.goos == 'darwin' && '1' \|\| '0' \}\}/)
     assert.match(source, /if \[ -f \.\.\/scripts\/prepare-embedded-frontend\.sh \]; then\n\s+bash \.\.\/scripts\/prepare-embedded-frontend\.sh\n\s+else/)
   }
@@ -301,6 +334,9 @@ function withReleaseFixture(workflow, callback) {
     `msm-${version}-linux-amd64.tar.gz`,
     `msm-${version}-linux-arm64.tar.gz`,
     `msm-${version}-linux-amd64-panabit.apx`,
+    `msm-${version}-routeros-amd64.tar`,
+    `msm-${version}-routeros-arm64.tar`,
+    `msm-${version}-routeros-armv7.tar`,
     `msm_${ipkVersion}-r1_x86_64.ipk`,
     `msm-${apkVersion}-r1_x86_64.apk`,
     `msm_${ipkVersion}-r1_aarch64_generic.ipk`,
@@ -349,46 +385,9 @@ fi
   })
 }
 
-test('stable release keeps its original assets and ignores OpenWrt artifacts during publish and mirror upload', () => {
+test('both stable and Beta releases attach, checksum and mirror OpenWrt, RouterOS, and CLI packages', () => {
   const { createHash } = require('node:crypto')
-  const source = fs.readFileSync(path.join(root, stableWorkflow), 'utf8')
-  const release = source.slice(source.indexOf('\n  release:\n'), source.indexOf('\n  docker:\n'))
-  assert.match(release, /needs: \[prepare, build\]/)
-  assert.doesNotMatch(source, /openwrt|OpenWrt|luci-app-msm|\.ipk|\.apk/)
-
-  for (const includeUnexpectedOpenwrt of [false, true]) {
-    withReleaseFixture(stableWorkflow, (fixture) => {
-      const expectedNames = fixture.names.filter((name) => !/\.(?:ipk|apk)$/.test(name))
-      if (!includeUnexpectedOpenwrt) {
-        for (const name of fixture.names.filter((name) => /\.(?:ipk|apk)$/.test(name))) {
-          fs.unlinkSync(path.join(fixture.temp, 'dist', 'fixture', name))
-        }
-      }
-      const collected = runWorkflowScript(source, '收集 Release 附件', fixture)
-      assert.equal(collected.status, 0, collected.stderr)
-      const outputs = fs.readFileSync(path.join(fixture.temp, 'step-output'), 'utf8')
-      const checksums = fs.readFileSync(path.join(fixture.temp, 'dist', 'SHA256SUMS'), 'utf8')
-      const attachedPaths = outputs.split('paths<<EOF\n')[1].split('\nEOF')[0].split('\n')
-      assert.deepEqual(attachedPaths.sort(), [
-        ...expectedNames.map((name) => `dist/fixture/${name}`),
-        'dist/SHA256SUMS',
-      ].sort())
-      assert.deepEqual(checksums.trim().split('\n').sort(), expectedNames.map((name) =>
-        `${createHash('sha256').update(`${name}\n`).digest('hex')}  ${name}`).sort())
-      assert.doesNotMatch(outputs, /openwrt|OpenWrt|luci-app-msm|\.ipk|\.apk/)
-
-      const uploaded = runWorkflowScript(source, '准备上传文件', fixture)
-      assert.equal(uploaded.status, 0, uploaded.stderr)
-      assert.deepEqual(fs.readdirSync(path.join(fixture.temp, 'upload', fixture.version)).sort(),
-        [...expectedNames, 'SHA256SUMS'].sort())
-      assert.equal(fs.readFileSync(path.join(fixture.temp, 'upload', fixture.version, 'SHA256SUMS'), 'utf8'), checksums)
-    })
-  }
-})
-
-test('Beta release attaches, checksums and mirrors OpenWrt runtime and LuCI packages', () => {
-  const { createHash } = require('node:crypto')
-  for (const workflow of [betaWorkflow]) {
+  for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
     withReleaseFixture(workflow, (fixture) => {
       const collected = runWorkflowScript(source, '收集 Release 附件', fixture)
@@ -396,11 +395,12 @@ test('Beta release attaches, checksums and mirrors OpenWrt runtime and LuCI pack
       const outputs = fs.readFileSync(path.join(fixture.temp, 'step-output'), 'utf8')
       const checksums = fs.readFileSync(path.join(fixture.temp, 'dist', 'SHA256SUMS'), 'utf8')
       assert.match(outputs, /openwrt_section<<EOF/)
-      assert.match(outputs, /OpenWrt IPK\/APK、LuCI 插件/)
+      assert.match(outputs, /routeros_section<<EOF/)
+      assert.match(outputs, /OpenWrt IPK\/APK、LuCI 插件、RouterOS 容器包/)
       for (const name of fixture.names) {
         assert.ok(outputs.includes(`dist/fixture/${name}\n`), `missing attachment ${name}`)
         assert.ok(checksums.includes(`${createHash('sha256').update(`${name}\n`).digest('hex')}  ${name}\n`))
-        if (/\.(?:ipk|apk)$/.test(name)) {
+        if (/\.(?:ipk|apk|tar)$/.test(name)) {
           assert.ok(outputs.includes(`/releases/download/${fixture.version}/${name}`), `missing download link ${name}`)
         }
       }
@@ -413,8 +413,8 @@ test('Beta release attaches, checksums and mirrors OpenWrt runtime and LuCI pack
   }
 })
 
-test('Beta release refuses missing OpenWrt artifacts and still lists OpenWrt when optional Panabit is absent', () => {
-  for (const workflow of [betaWorkflow]) {
+test('stable and Beta releases refuse missing OpenWrt or RouterOS artifacts and still succeed without optional Panabit', () => {
+  for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
     withReleaseFixture(workflow, (fixture) => {
       for (const name of fixture.names.filter((name) => name.endsWith('.apx'))) {
@@ -424,7 +424,16 @@ test('Beta release refuses missing OpenWrt artifacts and still lists OpenWrt whe
       assert.equal(withoutPanabit.status, 0, withoutPanabit.stderr)
       const outputs = fs.readFileSync(path.join(fixture.temp, 'step-output'), 'utf8')
       assert.match(outputs, /openwrt_section<<EOF/)
-      assert.match(outputs, /download_note=.*OpenWrt IPK\/APK、LuCI 插件/)
+      assert.match(outputs, /routeros_section<<EOF/)
+      assert.match(outputs, /download_note=.*OpenWrt IPK\/APK、LuCI 插件、RouterOS 容器包/)
+
+      for (const name of fixture.names.filter((name) => name.endsWith('.tar'))) {
+        fs.unlinkSync(path.join(fixture.temp, 'dist', 'fixture', name))
+      }
+      const missingRouteros = runWorkflowScript(source, '收集 Release 附件', fixture)
+      assert.notEqual(missingRouteros.status, 0)
+      assert.match(missingRouteros.stderr, /缺少 RouterOS 容器离线包/)
+
       for (const name of fixture.names.filter((name) => /\.(?:ipk|apk)$/.test(name))) {
         fs.unlinkSync(path.join(fixture.temp, 'dist', 'fixture', name))
       }
@@ -507,12 +516,89 @@ test('CLI packaging supports pre-Caddy sources and requires complete notices for
   }
 })
 
-test('Beta release requires real APK lifecycle checks in the amd64 OpenWrt job', () => {
-  for (const workflow of [betaWorkflow]) {
+test('CLI packaging enforces 3.x Gin/Cast MIT notices and includes macOS mdns + Resources/mdns sidecars', () => {
+  const { execFileSync } = require('node:child_process')
+  for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
-    const openwrt = source.slice(source.indexOf('\n  openwrt:\n'), source.indexOf('\n  release:\n'))
-    assert.match(openwrt, /name: Setup Node\.js for OpenWrt checks\n\s+if: matrix\.target == 'linux-amd64'\n\s+uses: actions\/setup-node@v4\n\s+with:\n\s+node-version: '22'/)
-    assert.match(openwrt, /name: 验证真实 APK 安装、升级和卸载\n\s+if: matrix\.target == 'linux-amd64'\n\s+env:\n\s+MSM_TEST_APK: '1'\n\s+run: node --test test\/openwrt-package\*\.test\.cjs/)
+    // 1. Missing GIN-MIT.txt / CAST-MIT.txt when local replace exists must fail.
+    for (const [mod, dir, license] of [
+      ['github.com/gin-gonic/gin', './third_party/gin', 'licenses/GIN-MIT.txt'],
+      ['github.com/spf13/cast', './third_party/cast', 'licenses/CAST-MIT.txt'],
+    ]) {
+      withReleaseFixture(workflow, (fixture) => {
+        fs.mkdirSync(path.join(fixture.temp, 'scripts'))
+        fs.mkdirSync(path.join(fixture.temp, 'backend'))
+        fs.writeFileSync(path.join(fixture.temp, 'scripts', 'build-release-msm.sh'), '#!/bin/sh\nprintf "MSM fixture\\n" > "$1"\n')
+        fs.writeFileSync(path.join(fixture.temp, 'scripts', 'embed-executable-sha256.sh'), '#!/bin/sh\nexit 0\n')
+        fs.writeFileSync(path.join(fixture.temp, 'scripts', 'verify-executable-sha256.sh'), '#!/bin/sh\ntest -s "$1"\n')
+        fs.writeFileSync(path.join(fixture.temp, 'backend', 'go.mod'), `module msm\nreplace ${mod} => ${dir}\n`)
+        const res = runWorkflowScript(source, '编译 MSM（发布加固版）', fixture)
+        assert.notEqual(res.status, 0)
+        assert.ok(res.stderr.includes(license), res.stderr)
+      })
+    }
+
+    // 2. macOS 3.x packaging includes mdns + Resources/mdns + sha256 + manifest + GORM/GIN/CAST MIT licenses.
+    withReleaseFixture(workflow, (fixture) => {
+      fs.mkdirSync(path.join(fixture.temp, 'scripts'))
+      fs.mkdirSync(path.join(fixture.temp, 'backend'))
+      fs.mkdirSync(path.join(fixture.temp, 'licenses'))
+      fs.writeFileSync(path.join(fixture.temp, 'scripts', 'build-release-msm.sh'), `#!/bin/sh
+set -eu
+out="$1"
+dir="$(dirname "$out")"
+printf "MSM darwin fixture\\n" > "$out"
+printf "mdns darwin fixture\\n" > "$dir/mdns"
+chmod 0755 "$dir/mdns"
+printf "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  mdns\\n" > "$dir/mdns.sha256"
+printf "format=msm-mdns-artifact-v2\\n" > "$dir/mdns.manifest"
+mkdir -p "$dir/Resources"
+cp "$dir/mdns" "$dir/Resources/mdns"
+cp "$dir/mdns.sha256" "$dir/Resources/mdns.sha256"
+cp "$dir/mdns.manifest" "$dir/Resources/mdns.manifest"
+`)
+      fs.writeFileSync(path.join(fixture.temp, 'scripts', 'embed-executable-sha256.sh'), '#!/bin/sh\nexit 0\n')
+      fs.writeFileSync(path.join(fixture.temp, 'scripts', 'verify-executable-sha256.sh'), '#!/bin/sh\ntest -s "$1"\n')
+      fs.writeFileSync(path.join(fixture.temp, 'backend', 'go.mod'),
+        'module msm\nreplace gorm.io/gorm => ./third_party/gorm\nreplace github.com/gin-gonic/gin => ./third_party/gin\nreplace github.com/spf13/cast => ./third_party/cast\n')
+      fs.writeFileSync(path.join(fixture.temp, 'THIRD_PARTY_NOTICES.md'), 'notices\n')
+      for (const lic of ['GORM-MIT.txt', 'GIN-MIT.txt', 'CAST-MIT.txt']) {
+        fs.writeFileSync(path.join(fixture.temp, 'licenses', lic), `${lic}\n`)
+      }
+      const origGoos = process.env.GOOS
+      process.env.GOOS = 'darwin'
+      try {
+        const res = runWorkflowScript(source, '编译 MSM（发布加固版）', { ...fixture, target: 'darwin-arm64' })
+        assert.equal(res.status, 0, res.stderr)
+      } finally {
+        if (origGoos === undefined) delete process.env.GOOS
+        else process.env.GOOS = origGoos
+      }
+      const archive = path.join(fixture.temp, 'dist', `msm-${fixture.version}-darwin-arm64.tar.gz`)
+      const entries = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trim().split('\n')
+      assert.deepEqual(entries, [
+        'msm',
+        'mdns',
+        'mdns.sha256',
+        'mdns.manifest',
+        'Resources/mdns',
+        'Resources/mdns.sha256',
+        'Resources/mdns.manifest',
+        'THIRD_PARTY_NOTICES.md',
+        'licenses/GORM-MIT.txt',
+        'licenses/GIN-MIT.txt',
+        'licenses/CAST-MIT.txt',
+      ])
+    })
+  }
+})
+
+test('stable and Beta releases require real APK lifecycle checks in the amd64-musl OpenWrt job', () => {
+  for (const workflow of workflows) {
+    const source = fs.readFileSync(path.join(root, workflow), 'utf8')
+    const openwrt = source.slice(source.indexOf('\n  openwrt:\n'), source.indexOf('\n  routeros:\n'))
+    assert.match(openwrt, /name: Setup Node\.js for OpenWrt checks\n\s+if: matrix\.target == 'linux-amd64-musl'\n\s+uses: actions\/setup-node@v4\n\s+with:\n\s+node-version: '22'/)
+    assert.match(openwrt, /name: 验证真实 APK 安装、升级和卸载\n\s+if: matrix\.target == 'linux-amd64-musl'\n\s+env:\n\s+MSM_TEST_APK: '1'\n\s+run: node --test test\/openwrt-package\*\.test\.cjs/)
     assert.ok(openwrt.indexOf('name: 验证真实 APK 安装、升级和卸载') < openwrt.indexOf('name: 上传 OpenWrt IPK / APK 产物'))
     assert.doesNotMatch(openwrt, /continue-on-error/)
   }
@@ -527,8 +613,13 @@ test('OpenWrt pull request checks are path-scoped, read-only and exercise real A
     '.github/openwrt/**',
     '.github/workflows/openwrt-check.yml',
     ...workflows,
+    'Dockerfile.routeros',
+    'scripts/prepare-mdns-cache.py',
+    'scripts/export-routeros-tar.py',
     'test/openwrt-*.test.cjs',
     'test/release-workflow.test.cjs',
+    'test/mdns-cache.test.cjs',
+    'test/routeros-package.test.cjs',
   ]) {
     assert.equal(triggers.split(`'${watchedPath}'`).length - 1, 2, `${watchedPath} must trigger pull requests and branch pushes`)
   }
@@ -537,7 +628,7 @@ test('OpenWrt pull request checks are path-scoped, read-only and exercise real A
   assert.match(source, /node-version: '22'/)
   assert.match(source, /actionlint_1\.7\.12_linux_amd64\.tar\.gz/)
   assert.match(source, /sha256sum -c -/)
-  assert.match(source, /MSM_TEST_APK: '1'\n\s+run: node --test test\/openwrt-\*\.test\.cjs test\/release-workflow\.test\.cjs/)
+  assert.match(source, /MSM_TEST_APK: '1'\n\s+run: node --test test\/openwrt-\*\.test\.cjs test\/release-workflow\.test\.cjs test\/mdns-cache\.test\.cjs test\/routeros-package\.test\.cjs/)
   assert.doesNotMatch(source, /pull_request_target|secrets\.|contents: write|npm ci|continue-on-error|git push|gh release|upload-artifact|deploy-pages/)
 })
 

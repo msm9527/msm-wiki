@@ -25,12 +25,22 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ARCHITECTURES = {
     "linux-amd64": (62, 2, ["x86_64"]),
+    "linux-amd64-musl": (62, 2, ["x86_64"]),
     "linux-arm64": (183, 2, ["aarch64_generic", "aarch64_cortex-a53", "aarch64_cortex-a72"]),
+    "linux-arm64-musl": (183, 2, ["aarch64_generic", "aarch64_cortex-a53", "aarch64_cortex-a72"]),
     "linux-armv7": (40, 1, ["arm_cortex-a7_neon-vfpv4", "arm_cortex-a9_vfpv3-d16", "arm_cortex-a9_neon", "arm_cortex-a15_neon-vfpv4"]),
+    "linux-armv7-musl": (40, 1, ["arm_cortex-a7_neon-vfpv4", "arm_cortex-a9_vfpv3-d16", "arm_cortex-a9_neon", "arm_cortex-a15_neon-vfpv4"]),
     "linux-armv6": (40, 1, ["arm_arm1176jzf-s_vfp"]),
 }
 APK_IMAGE = "alpine:3.23"
-RELEASE_DOCUMENTS = ("THIRD_PARTY_NOTICES.md", "OSS_PROVENANCE.md", "licenses/CADDY-APACHE-2.0.txt", "licenses/GORM-MIT.txt")
+RELEASE_DOCUMENTS = (
+    "THIRD_PARTY_NOTICES.md",
+    "OSS_PROVENANCE.md",
+    "licenses/CADDY-APACHE-2.0.txt",
+    "licenses/GORM-MIT.txt",
+    "licenses/GIN-MIT.txt",
+    "licenses/CAST-MIT.txt",
+)
 
 
 def package_version(version, release):
@@ -286,7 +296,7 @@ def main():
             work = Path(temporary)
             docker_jobs = []
             entries = [("msm", arch) for arch in arches]
-            if args.luci_only or args.with_luci or args.target == "linux-amd64":
+            if args.luci_only or args.with_luci or args.target in ("linux-amd64", "linux-amd64-musl"):
                 entries.append(("luci-app-msm", "all"))
             for name, arch in entries:
                 root = work / (name + "-" + arch)

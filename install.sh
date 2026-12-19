@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # MSM 一键安装部署脚本
-# 适用于 Linux 系统 (Ubuntu/Debian/CentOS)
+# 适用于 Linux (Debian/Ubuntu/CentOS/Rocky/Fedora/Alpine) 与 macOS
 
 set -e
 
@@ -18,6 +18,10 @@ SERVICE_NAME="msm"
 MSM_VERSION="${MSM_VERSION:-}"
 MSM_DL_BASE="${MSM_DL_BASE:-}"
 MSM_CONFIG_DIR="${MSM_CONFIG_DIR:-}"
+MSM_INSTALL_DIR="${MSM_INSTALL_DIR:-/usr/local/bin}"
+MSM_FORCE_LIBC="${MSM_FORCE_LIBC:-}"
+MSM_FORCE_OPENWRT_SCRIPT="${MSM_FORCE_OPENWRT_SCRIPT:-0}"
+MSM_SKIP_SERVICE="${MSM_SKIP_SERVICE:-0}"
 FETCH_CONNECT_TIMEOUT="${MSM_FETCH_CONNECT_TIMEOUT:-10}"
 FETCH_MAX_TIME="${MSM_FETCH_MAX_TIME:-30}"
 MSM_AUTO_FIX_PORT_CONFLICTS="${MSM_AUTO_FIX_PORT_CONFLICTS:-}"
@@ -108,7 +112,7 @@ check_root() {
     fi
 }
 
-# 解析 MSM 配置目录（确保 systemd 服务使用持久目录）
+# 解析 MSM 配置目录（确保系统服务使用持久目录）
 resolve_config_dir() {
     # 允许外部显式指定
     if [ -n "$MSM_CONFIG_DIR" ]; then
@@ -116,13 +120,24 @@ resolve_config_dir() {
         return
     fi
 
-    # 优先读取 root 用户 home
+    local os
+    os=$(uname -s | tr 'A-Z' 'a-z')
     local root_home=""
-    if command -v getent > /dev/null 2>&1; then
-        root_home=$(getent passwd root 2>/dev/null | cut -d: -f6 || true)
-    fi
-    if [ -z "$root_home" ]; then
-        root_home="/root"
+    if [ "$os" = "darwin" ]; then
+        if command -v dscl > /dev/null 2>&1; then
+            root_home=$(dscl . -read /Users/root NFSHomeDirectory 2>/dev/null | awk '{print $2}' || true)
+        fi
+        if [ -z "$root_home" ]; then
+            root_home="/var/root"
+        fi
+    else
+        # 优先读取 root 用户 home
+        if command -v getent > /dev/null 2>&1; then
+            root_home=$(getent passwd root 2>/dev/null | cut -d: -f6 || true)
+        fi
+        if [ -z "$root_home" ]; then
+            root_home="/root"
+        fi
     fi
 
     echo "${root_home}/.msm"
@@ -134,7 +149,7 @@ normalize_version() {
     version="${version#v}"
     if ! is_stable_version "$version"; then
         print_error "无效的稳定版版本号: $1"
-        print_info "版本号示例: 2.11.10 或 v2.11.10"
+        print_info "版本号示例: 3.0.0 或 v3.0.0"
         exit 1
     fi
 
@@ -162,7 +177,7 @@ systemd_is_running() {
 }
 
 is_truthy() {
-    case "$(echo "$1" | tr '[:upper:]' '[:lower:]')" in
+    case "$(echo "$1" | tr 'A-Z' 'a-z')" in
         1|y|yes|true|on)
             return 0
             ;;
@@ -173,7 +188,7 @@ is_truthy() {
 }
 
 is_falsy() {
-    case "$(echo "$1" | tr '[:upper:]' '[:lower:]')" in
+    case "$(echo "$1" | tr 'A-Z' 'a-z')" in
         0|n|no|false|off)
             return 0
             ;;
@@ -185,7 +200,7 @@ is_falsy() {
 
 # 检测系统架构
 detect_arch() {
-    local arch=$(uname -m)
+    local arch="${1:-$(uname -m)}"
     case $arch in
         x86_64)
             echo "amd64"
@@ -196,6 +211,12 @@ detect_arch() {
         armv7l|armv7)
             echo "armv7"
             ;;
+        armv6l|armv6|armv5*)
+            print_error "不支持的系统架构: $arch"
+            print_info "MSM 3.x 内置 Rust mdns 仅支持 amd64、arm64 和 armv7（不支持 ARMv6/ARMv5）"
+            print_info "老旧 ARMv6 设备请下载 2.x 历史版本发布包"
+            exit 1
+            ;;
         *)
             print_error "不支持的系统架构: $arch"
             print_info "目前仅支持 amd64、arm64 和 armv7 架构"
@@ -204,9 +225,63 @@ detect_arch() {
     esac
 }
 
+# 检测 OpenWrt 系统并提示使用原生 IPK / APK 安装包
+check_openwrt_env() {
+    if [ -f /etc/openwrt_release ] && ! is_truthy "$MSM_FORCE_OPENWRT_SCRIPT"; then
+        print_error "检测到当前系统为 OpenWrt"
+        print_info "OpenWrt 请使用官方原生 IPK / APK 安装包与 LuCI 插件，以确保 procd 与 dnsmasq 接管正常工作："
+        print_info "  https://doc.msmbox.net/zh/guide/install-openwrt.html"
+        print_info "如确需强制运行通用脚本，可设置环境变量 MSM_FORCE_OPENWRT_SCRIPT=1"
+        exit 1
+    fi
+}
+
+# 比较点分数字版本（left < right 返回 0）
+version_lt() {
+    awk -v left="$1" -v right="$2" 'BEGIN {
+        if (left !~ /^[0-9]+(\.[0-9]+)*$/ || right !~ /^[0-9]+(\.[0-9]+)*$/) exit 2
+        nl = split(left, l, "."); nr = split(right, r, "."); n = (nl > nr ? nl : nr)
+        for (i = 1; i <= n; i++) {
+            a = l[i] + 0; b = r[i] + 0
+            if (a < b) exit 0
+            if (a > b) exit 1
+        }
+        exit 1
+    }'
+}
+
+# 检测系统 glibc 版本号（仅在识别为 GNU libc 时输出如 2.36）
+detect_glibc_version() {
+    local raw=""
+    if command -v getconf > /dev/null 2>&1; then
+        raw=$(getconf GNU_LIBC_VERSION 2>/dev/null || true)
+        if echo "$raw" | grep -qi 'glibc'; then
+            echo "$raw" | grep -Eo '[0-9]+\.[0-9]+' | head -1
+            return
+        fi
+    fi
+    if command -v ldd > /dev/null 2>&1; then
+        raw=$(ldd --version 2>&1 | head -n 1 || true)
+        if echo "$raw" | grep -Eqi 'glibc|gnu libc'; then
+            echo "$raw" | grep -Eo '[0-9]+\.[0-9]+' | tail -1
+            return
+        fi
+    fi
+}
+
+# 按 glibc 版本决定选用 glibc 还是静态 musl 构建（3.x glibc 构建基线为 2.34）
+select_linux_libc_for_glibc() {
+    local glibc_ver="${1:-}"
+    if [ -n "$glibc_ver" ] && version_lt "$glibc_ver" "2.34"; then
+        echo "musl"
+        return
+    fi
+    echo "glibc"
+}
+
 # 检测操作系统
 detect_os() {
-    local os=$(uname -s | tr '[:upper:]' '[:lower:]')
+    local os=$(uname -s | tr 'A-Z' 'a-z')
     case $os in
         linux)
             echo "linux"
@@ -224,6 +299,19 @@ detect_os() {
 
 # 检测 libc 类型（glibc 或 musl）
 detect_libc() {
+    if [ -n "$MSM_FORCE_LIBC" ]; then
+        case "$MSM_FORCE_LIBC" in
+            glibc|musl)
+                echo "$MSM_FORCE_LIBC"
+                return
+                ;;
+            *)
+                print_error "无效的 MSM_FORCE_LIBC 值: $MSM_FORCE_LIBC（仅支持 glibc 或 musl）"
+                exit 1
+                ;;
+        esac
+    fi
+
     # 检查是否是 Alpine Linux（使用 musl）
     if [ -f /etc/alpine-release ]; then
         echo "musl"
@@ -238,8 +326,15 @@ detect_libc() {
         fi
     fi
 
-    # 默认为 glibc
-    echo "glibc"
+    # 3.x 内置 Rust mdns glibc 构建基线为 2.34；旧系统自动切换为静态 musl 版本
+    local glibc_ver=""
+    glibc_ver=$(detect_glibc_version || true)
+    local selected_libc
+    selected_libc=$(select_linux_libc_for_glibc "$glibc_ver")
+    if [ "$selected_libc" = "musl" ] && [ -n "$glibc_ver" ]; then
+        print_warning "检测到系统 glibc 版本为 ${glibc_ver}（低于 3.x glibc 构建基线 2.34），自动切换为静态 musl 版本"
+    fi
+    echo "$selected_libc"
 }
 
 # 安装依赖
@@ -256,7 +351,7 @@ install_dependencies() {
     # 两者都不存在，需要安装
     print_info "wget 和 curl 都未安装，正在安装 wget..."
 
-    local os=$(uname -s | tr '[:upper:]' '[:lower:]')
+    local os=$(uname -s | tr 'A-Z' 'a-z')
 
     if [ "$os" = "linux" ]; then
         if [ -f /etc/os-release ]; then
@@ -328,7 +423,7 @@ get_latest_version() {
     if ! is_stable_version "${version:-}"; then
         print_error "无法获取最新版本信息"
         print_info "请检查网络连接，或使用 MSM_VERSION 指定版本号，例如："
-        print_info "  MSM_VERSION=2.11.10 bash install.sh"
+        print_info "  MSM_VERSION=3.0.0 bash install.sh"
         exit 1
     fi
 
@@ -418,8 +513,8 @@ download_msm() {
         rm -rf "${temp_dir}"
         exit 1
     fi
-    expected_checksum=$(printf '%s' "${expected_checksum}" | tr '[:upper:]' '[:lower:]')
-    actual_checksum=$(printf '%s' "${actual_checksum}" | tr '[:upper:]' '[:lower:]')
+    expected_checksum=$(printf '%s' "${expected_checksum}" | tr 'A-Z' 'a-z')
+    actual_checksum=$(printf '%s' "${actual_checksum}" | tr 'A-Z' 'a-z')
     if [ "${actual_checksum}" != "${expected_checksum}" ]; then
         print_error "SHA256 校验失败: $filename"
         rm -rf "${temp_dir}"
@@ -456,7 +551,9 @@ download_msm() {
 # 安装 MSM
 install_msm() {
     local temp_dir="$1"
-    local target="/usr/local/bin/msm"
+    local os="${2:-$(uname -s | tr 'A-Z' 'a-z')}"
+    local install_dir="${MSM_INSTALL_DIR%/}"
+    local target="${install_dir}/msm"
     local staged="${target}.new.$$"
 
     print_info "安装 MSM..."
@@ -467,8 +564,19 @@ install_msm() {
         exit 1
     fi
 
-    if ! mkdir -p /usr/local/bin; then
-        print_error "无法创建安装目录 /usr/local/bin"
+    # 停服替换前先校验新二进制在当前主机上的可执行性与自检完整性
+    chmod 0755 "${temp_dir}/msm"
+    if ! "${temp_dir}/msm" --version > /dev/null 2>&1; then
+        print_error "新下载的 MSM 二进制无法在当前系统运行（可能架构或运行库不兼容）"
+        if [ "$os" = "linux" ]; then
+            print_info "若当前系统 glibc 版本较低，可重试并指定静态版本: MSM_FORCE_LIBC=musl"
+        fi
+        rm -rf "$temp_dir"
+        exit 1
+    fi
+
+    if ! mkdir -p "$install_dir"; then
+        print_error "无法创建安装目录 ${install_dir}"
         rm -rf "$temp_dir"
         exit 1
     fi
@@ -482,18 +590,20 @@ install_msm() {
     fi
 
     # 尝试停止正在运行的服务/进程，避免覆盖二进制失败
-    if systemd_is_running; then
-        if systemctl is-active --quiet "$SERVICE_NAME" 2>/dev/null; then
-            print_info "停止 ${SERVICE_NAME} 服务..."
-            systemctl stop "$SERVICE_NAME"
+    if ! is_truthy "$MSM_SKIP_SERVICE"; then
+        if systemd_is_running; then
+            if systemctl is-active --quiet "$SERVICE_NAME" 2>/dev/null; then
+                print_info "停止 ${SERVICE_NAME} 服务..."
+                systemctl stop "$SERVICE_NAME"
+            fi
         fi
-    fi
-    if pgrep -f "^/usr/local/bin/msm([[:space:]]|$)" > /dev/null 2>&1; then
-        print_info "停止正在运行的 MSM 进程..."
-        pkill -f "^/usr/local/bin/msm([[:space:]]|$)" || true
-        sleep 1
-        if pgrep -f "^/usr/local/bin/msm([[:space:]]|$)" > /dev/null 2>&1; then
-            pkill -9 -f "^/usr/local/bin/msm([[:space:]]|$)" || true
+        if pgrep -f "^${target}([[:space:]]|$)" > /dev/null 2>&1; then
+            print_info "停止正在运行的 MSM 进程..."
+            pkill -f "^${target}([[:space:]]|$)" || true
+            sleep 1
+            if pgrep -f "^${target}([[:space:]]|$)" > /dev/null 2>&1; then
+                pkill -9 -f "^${target}([[:space:]]|$)" || true
+            fi
         fi
     fi
 
@@ -524,7 +634,7 @@ install_msm() {
                 companion_src="${temp_dir}/Resources/${companion_file}"
             fi
             if [ -f "$companion_src" ]; then
-                companion_dst="/usr/local/bin/${companion_file}"
+                companion_dst="${install_dir}/${companion_file}"
                 companion_staged="${companion_dst}.new.$$"
                 if ! cp "$companion_src" "$companion_staged" || ! chmod "$companion_mode" "$companion_staged" || ! mv -f "$companion_staged" "$companion_dst"; then
                     print_error "无法安装伴生文件 $companion_dst"
@@ -534,33 +644,66 @@ install_msm() {
                 fi
             fi
         done
-        print_success "内置 DNS 运行时及校验文件已安装到 /usr/local/bin/"
+        print_success "内置 DNS 运行时及校验文件已安装到 ${install_dir}/"
+    elif [ "$os" = "linux" ]; then
+        # Linux 3.0+ 单二进制已内置 mdns，清理早期双二进制包遗留的外置伴生文件
+        rm -f "${install_dir}/mdns" "${install_dir}/mdns.sha256" "${install_dir}/mdns.manifest" 2>/dev/null || true
+    fi
+
+    # 同步开源许可声明（仅默认系统安装目录且有权限时）
+    if [ "$install_dir" = "/usr/local/bin" ]; then
+        if mkdir -p /usr/share/doc/msm 2>/dev/null; then
+            local notice_file
+            for notice_file in THIRD_PARTY_NOTICES.md OSS_PROVENANCE.md; do
+                if [ -f "${temp_dir}/${notice_file}" ]; then
+                    cp -f "${temp_dir}/${notice_file}" "/usr/share/doc/msm/${notice_file}" 2>/dev/null || true
+                fi
+            done
+            if [ -d "${temp_dir}/licenses" ]; then
+                cp -R "${temp_dir}/licenses" /usr/share/doc/msm/ 2>/dev/null || true
+            fi
+        fi
     fi
 
     # 清理临时文件
     rm -rf "${temp_dir}"
 
-    print_success "MSM 二进制文件已安装到 /usr/local/bin/msm"
+    print_success "MSM 二进制文件已安装到 ${target}"
 }
 
 # 安装系统服务
 install_service() {
+    local os="${1:-$(uname -s | tr 'A-Z' 'a-z')}"
+    local target="${MSM_INSTALL_DIR%/}/msm"
+
+    if is_truthy "$MSM_SKIP_SERVICE"; then
+        print_info "已设置 MSM_SKIP_SERVICE=1，跳过系统服务安装"
+        return
+    fi
+
     print_info "安装系统服务..."
 
     # 检测服务管理器
     if systemd_is_running; then
         # 显式指定配置目录，避免在部分 CT/非交互环境落到临时目录；--force 确保重装时同步变更的配置目录
-        /usr/local/bin/msm service install --manager systemd --force -c "$MSM_CONFIG_DIR"
+        "$target" service install --manager systemd --force -c "$MSM_CONFIG_DIR"
         print_success "systemd 服务已安装"
+    elif [ "$os" = "darwin" ] && command -v launchctl &> /dev/null; then
+        print_info "检测到 macOS launchd，可执行以下命令注册并启动系统守护服务："
+        print_info "  sudo ${target} service install --manager launchd -c \"$MSM_CONFIG_DIR\""
+        print_info "或前台运行："
+        print_info "  msm serve -c \"$MSM_CONFIG_DIR\""
+        print_info "macOS 26+ 用户也推荐直接安装原生桌面应用 DMG"
+        return
     elif command -v rc-update &> /dev/null; then
         # Alpine Linux 使用 OpenRC
         print_info "检测到 OpenRC 服务管理器，请执行以下命令注册并启动系统服务："
-        print_info "  /usr/local/bin/msm service install --manager openrc -c \"$MSM_CONFIG_DIR\""
+        print_info "  ${target} service install --manager openrc -c \"$MSM_CONFIG_DIR\""
         print_info "或临时前台运行："
         print_info "  msm serve -c \"$MSM_CONFIG_DIR\""
         return
     else
-        print_warning "未检测到 systemd 或 OpenRC，跳过服务安装"
+        print_warning "未检测到 systemd、launchd 或 OpenRC，跳过服务安装"
         print_info "请手动前台运行 MSM: msm serve -c \"$MSM_CONFIG_DIR\""
         return
     fi
@@ -849,6 +992,14 @@ configure_firewall() {
 
 # 启动服务
 start_service() {
+    local os="${1:-$(uname -s | tr 'A-Z' 'a-z')}"
+    local target="${MSM_INSTALL_DIR%/}/msm"
+
+    if is_truthy "$MSM_SKIP_SERVICE"; then
+        print_info "已设置 MSM_SKIP_SERVICE=1，跳过服务启动"
+        return
+    fi
+
     print_info "启动 MSM 服务..."
 
     # 检测服务管理器
@@ -868,10 +1019,12 @@ start_service() {
             exit 1
         fi
     else
-        # 非 systemd 系统（如 Alpine）
-        print_warning "未检测到 systemd，请手动启动 MSM"
-        if command -v rc-update &> /dev/null; then
-            print_info "OpenRC 服务: /usr/local/bin/msm service install --manager openrc -c \"$MSM_CONFIG_DIR\""
+        # 非 systemd 系统（如 Alpine / macOS）
+        print_warning "未检测到运行中的 systemd，请按平台方式启动 MSM"
+        if [ "$os" = "darwin" ] && command -v launchctl &> /dev/null; then
+            print_info "macOS launchd 服务: sudo ${target} service install --manager launchd -c \"$MSM_CONFIG_DIR\""
+        elif command -v rc-update &> /dev/null; then
+            print_info "OpenRC 服务: ${target} service install --manager openrc -c \"$MSM_CONFIG_DIR\""
         fi
         print_info "前台运行: msm serve -c \"$MSM_CONFIG_DIR\""
     fi
@@ -1028,13 +1181,23 @@ show_info() {
     echo "  重置密码: msm reset-password"
     echo "  系统诊断: msm doctor"
     echo ""
-    echo "或使用 systemd:"
-    echo "  systemctl status msm"
-    echo "  systemctl stop msm"
-    echo "  systemctl restart msm"
-    echo "  journalctl -u msm -f"
+    if systemd_is_running; then
+        echo "或使用 systemd:"
+        echo "  systemctl status msm"
+        echo "  systemctl stop msm"
+        echo "  systemctl restart msm"
+        echo "  journalctl -u msm -f"
+    elif [ "$(uname -s | tr 'A-Z' 'a-z')" = "darwin" ]; then
+        echo "或使用 macOS launchd:"
+        echo "  sudo ${MSM_INSTALL_DIR%/}/msm service install --manager launchd -c \"${MSM_CONFIG_DIR}\""
+    elif command -v rc-update > /dev/null 2>&1; then
+        echo "或使用 OpenRC:"
+        echo "  ${MSM_INSTALL_DIR%/}/msm service install --manager openrc -c \"${MSM_CONFIG_DIR}\""
+        echo "  rc-service msm status"
+        echo "  rc-service msm restart"
+    fi
     echo ""
-    echo "安装位置: /usr/local/bin/msm"
+    echo "安装位置: ${MSM_INSTALL_DIR%/}/msm"
     echo "配置目录: ${MSM_CONFIG_DIR}"
     if [ "$MSM_CONFIG_DIR" != "/root/.msm" ] && [ "$MSM_CONFIG_DIR" != "${HOME}/.msm" ]; then
         echo "  (非默认配置目录，如需手动指定可在 msm 命令后追加: -c \"${MSM_CONFIG_DIR}\")"
@@ -1063,8 +1226,13 @@ main() {
     print_info "MSM 配置目录: $MSM_CONFIG_DIR"
 
     # 检测操作系统和架构
-    local os=$(detect_os)
-    local arch=$(detect_arch)
+    local os
+    os=$(detect_os)
+    if [ "$os" = "linux" ]; then
+        check_openwrt_env
+    fi
+    local arch
+    arch=$(detect_arch)
     print_info "操作系统: $os"
     print_info "系统架构: $arch"
 
@@ -1093,19 +1261,23 @@ main() {
     temp_dir=$(download_msm "$version" "$os" "$arch" "$libc")
 
     # 安装 MSM
-    install_msm "$temp_dir"
+    install_msm "$temp_dir" "$os"
 
     # 检查并处理端口冲突
-    check_port_conflicts
+    if ! is_truthy "$MSM_SKIP_SERVICE"; then
+        check_port_conflicts
+    fi
 
     # 安装系统服务
-    install_service
+    install_service "$os"
 
     # 配置防火墙
-    configure_firewall
+    if ! is_truthy "$MSM_SKIP_SERVICE"; then
+        configure_firewall
+    fi
 
     # 启动服务
-    start_service
+    start_service "$os"
 
     # 显示安装信息
     show_info

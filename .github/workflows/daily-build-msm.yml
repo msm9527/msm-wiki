@@ -59,6 +59,11 @@ jobs:
       release_notes: ${{ steps.release_notes.outputs.summary }}
       release_notes_base64: ${{ steps.release_notes.outputs.summary_base64 }}
       release_notes_source: ${{ steps.release_notes.outputs.source_path }}
+      has_mdns: ${{ steps.mdns_meta.outputs.has_mdns }}
+      mdns_toolchain: ${{ steps.mdns_meta.outputs.toolchain }}
+      mdns_core_source_sha256: ${{ steps.mdns_meta.outputs.core_source_sha256 }}
+      mdns_cargo_lock_sha256: ${{ steps.mdns_meta.outputs.cargo_lock_sha256 }}
+      mdns_dockerfile_sha256: ${{ steps.mdns_meta.outputs.dockerfile_sha256 }}
       skip: ${{ steps.meta.outputs.skip }}
     steps:
       - name: Checkout MSM 仓库
@@ -227,6 +232,40 @@ jobs:
           echo "最新提交: ${COMMIT_MESSAGE}"
           echo "提交数量: ${COMMIT_COUNT}"
 
+      - name: 解析 mdns 源码缓存指纹
+        if: steps.meta.outputs.skip == '0'
+        id: mdns_meta
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ steps.meta.outputs.commit_sha }}
+        run: |
+          set -euo pipefail
+          if [ -f "dns/core-source.json" ] && [ -f "scripts/mdns-source.py" ] && [ -f "Dockerfile.mdns-release" ]; then
+            MDNS_SRC="$(python3 scripts/mdns-source.py inspect --root dns --source-sha "${SOURCE_SHA}" --require-core)"
+            CORE_SHA="$(printf '%s\n' "${MDNS_SRC}" | awk -F= '$1=="core_source_sha256"{print $2}')"
+            LOCK_SHA="$(printf '%s\n' "${MDNS_SRC}" | awk -F= '$1=="cargo_lock_sha256"{print $2}')"
+            TOOLCHAIN="$(awk -F'"' '/^channel[[:space:]]*=/{print $2; exit}' dns/rust-toolchain.toml)"
+            DOCKERFILE_SHA="$(sha256sum Dockerfile.mdns-release scripts/mdns-source.py | sha256sum | awk '{print substr($1, 1, 16)}')"
+            test -n "${CORE_SHA}" && test -n "${LOCK_SHA}" && test -n "${TOOLCHAIN}"
+            {
+              echo "has_mdns=1"
+              echo "toolchain=${TOOLCHAIN}"
+              echo "core_source_sha256=${CORE_SHA}"
+              echo "cargo_lock_sha256=${LOCK_SHA}"
+              echo "dockerfile_sha256=${DOCKERFILE_SHA}"
+            } >> "$GITHUB_OUTPUT"
+            echo "mdns 缓存指纹: toolchain=${TOOLCHAIN} core=${CORE_SHA:0:12} lock=${LOCK_SHA:0:12} builder=${DOCKERFILE_SHA}"
+          else
+            {
+              echo "has_mdns=0"
+              echo "toolchain=none"
+              echo "core_source_sha256=none"
+              echo "cargo_lock_sha256=none"
+              echo "dockerfile_sha256=none"
+            } >> "$GITHUB_OUTPUT"
+            echo "源提交不含内置 Rust mdns，跳过 mdns 缓存任务"
+          fi
+
       - name: 读取仓库发布日志
         if: steps.meta.outputs.skip == '0'
         id: release_notes
@@ -240,10 +279,245 @@ jobs:
             const { loadRepoReleaseNotes } = require('./msm-wiki/scripts/read-repo-release-notes.cjs');
             await loadRepoReleaseNotes({ core });
 
+  mdns:
+    name: 编译或复用 mdns 缓存（${{ matrix.mdns_target }}）
+    needs: [prepare]
+    if: needs.prepare.outputs.skip == '0' && needs.prepare.outputs.has_mdns == '1'
+    runs-on: ${{ matrix.runs_on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mdns_target: linux-amd64
+            runs_on: ubuntu-24.04
+            goos: linux
+            platform: linux/amd64
+            rust_target: x86_64-unknown-linux-gnu
+            libc: glibc
+            needs_qemu: false
+          - mdns_target: linux-amd64-musl
+            runs_on: ubuntu-24.04
+            goos: linux
+            platform: linux/amd64
+            rust_target: x86_64-unknown-linux-musl
+            libc: musl
+            needs_qemu: false
+          - mdns_target: linux-arm64
+            runs_on: ubuntu-24.04-arm
+            goos: linux
+            platform: linux/arm64
+            rust_target: aarch64-unknown-linux-gnu
+            libc: glibc
+            needs_qemu: false
+          - mdns_target: linux-arm64-musl
+            runs_on: ubuntu-24.04-arm
+            goos: linux
+            platform: linux/arm64
+            rust_target: aarch64-unknown-linux-musl
+            libc: musl
+            needs_qemu: false
+          - mdns_target: linux-armv7
+            runs_on: ubuntu-24.04
+            goos: linux
+            platform: linux/arm/v7
+            rust_target: armv7-unknown-linux-gnueabihf
+            libc: glibc
+            needs_qemu: true
+          - mdns_target: linux-armv7-musl
+            runs_on: ubuntu-24.04
+            goos: linux
+            platform: linux/arm/v7
+            rust_target: armv7-unknown-linux-musleabihf
+            libc: musl
+            needs_qemu: true
+          - mdns_target: darwin-amd64
+            runs_on: macos-15-intel
+            goos: darwin
+            platform: darwin/amd64
+            rust_target: x86_64-apple-darwin
+            libc: darwin
+            needs_qemu: false
+          - mdns_target: darwin-arm64
+            runs_on: macos-15
+            goos: darwin
+            platform: darwin/arm64
+            rust_target: aarch64-apple-darwin
+            libc: darwin
+            needs_qemu: false
+    steps:
+      - name: Checkout MSM 仓库
+        uses: actions/checkout@v4
+        with:
+          repository: msm9527/msm
+          ref: ${{ needs.prepare.outputs.commit_sha }}
+          token: ${{ secrets.MSM_REPO_TOKEN }}
+          persist-credentials: false
+
+      - name: Checkout 当前仓库（msm-wiki）用于 mdns 缓存脚本
+        uses: actions/checkout@v4
+        with:
+          path: msm-wiki
+          persist-credentials: false
+
+      - name: 恢复 mdns 编译缓存
+        id: mdns_cache
+        uses: actions/cache@v4
+        with:
+          path: mdns-cache
+          key: mdns-v2-${{ matrix.mdns_target }}-${{ needs.prepare.outputs.mdns_toolchain }}-${{ needs.prepare.outputs.mdns_core_source_sha256 }}-${{ needs.prepare.outputs.mdns_cargo_lock_sha256 }}-${{ needs.prepare.outputs.mdns_dockerfile_sha256 }}
+
+      - name: 校验并复用 mdns 编译缓存
+        id: reuse_cache
+        shell: bash
+        env:
+          MDNS_TARGET: ${{ matrix.mdns_target }}
+          MSM_VERSION: ${{ needs.prepare.outputs.version }}
+          SOURCE_SHA: ${{ needs.prepare.outputs.commit_sha }}
+          CORE_SOURCE_SHA256: ${{ needs.prepare.outputs.mdns_core_source_sha256 }}
+          CARGO_LOCK_SHA256: ${{ needs.prepare.outputs.mdns_cargo_lock_sha256 }}
+          CACHE_HIT: ${{ steps.mdns_cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [ "${CACHE_HIT}" = "true" ] && [ -f mdns-cache/mdns ] && [ -f mdns-cache/mdns.manifest ] && [ -f mdns-cache/mdns.sha256 ]; then
+            if python3 msm-wiki/scripts/prepare-mdns-cache.py restamp \
+              --input-dir mdns-cache \
+              --output-dir mdns-out \
+              --target "${MDNS_TARGET}" \
+              --msm-version "${MSM_VERSION}" \
+              --source-sha "${SOURCE_SHA}" \
+              --core-source-sha256 "${CORE_SOURCE_SHA256}" \
+              --cargo-lock-sha256 "${CARGO_LOCK_SHA256}"; then
+              echo "✅ 命中 mdns 源码摘要缓存，跳过 Rust 重新编译（${MDNS_TARGET}）"
+              echo "reused=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::warning::mdns 缓存校验未通过，清除脏缓存并从源码重新编译（${MDNS_TARGET}）"
+            rm -rf mdns-cache mdns-out
+          fi
+          echo "reused=false" >> "$GITHUB_OUTPUT"
+
+      - name: 设置 QEMU（ARMv7 mdns 编译）
+        if: steps.reuse_cache.outputs.reused != 'true' && matrix.needs_qemu
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm
+
+      - name: 设置 Docker Buildx（Linux mdns 编译）
+        if: steps.reuse_cache.outputs.reused != 'true' && matrix.goos == 'linux'
+        uses: docker/setup-buildx-action@v3
+
+      - name: 编译 Linux mdns 并写入缓存
+        if: steps.reuse_cache.outputs.reused != 'true' && matrix.goos == 'linux'
+        shell: bash
+        env:
+          MDNS_TARGET: ${{ matrix.mdns_target }}
+          TARGET_PLATFORM: ${{ matrix.platform }}
+          RUST_TARGET: ${{ matrix.rust_target }}
+          TARGET_LIBC: ${{ matrix.libc }}
+          MSM_VERSION: ${{ needs.prepare.outputs.version }}
+          SOURCE_SHA: ${{ needs.prepare.outputs.commit_sha }}
+          CORE_SOURCE_SHA256: ${{ needs.prepare.outputs.mdns_core_source_sha256 }}
+          CARGO_LOCK_SHA256: ${{ needs.prepare.outputs.mdns_cargo_lock_sha256 }}
+        run: |
+          set -euo pipefail
+          rm -rf mdns-cache mdns-out
+          mkdir -p mdns-cache mdns-out
+          CORE_SOURCE_PIN="$(python3 scripts/mdns-source.py inspect --root dns --source-sha "${SOURCE_SHA}" --require-core --json)"
+          docker buildx build \
+            --file Dockerfile.mdns-release \
+            --target mdns-artifact \
+            --platform "${TARGET_PLATFORM}" \
+            --build-arg "RUST_TARGET=${RUST_TARGET}" \
+            --build-arg "TARGET_LIBC=${TARGET_LIBC}" \
+            --build-arg "MSM_VERSION=${MSM_VERSION}" \
+            --build-arg "SOURCE_SHA=${SOURCE_SHA}" \
+            --build-arg "CORE_SOURCE_PIN=${CORE_SOURCE_PIN}" \
+            --cache-from "type=gha,scope=mdns-docker-${MDNS_TARGET}" \
+            --cache-to "type=gha,scope=mdns-docker-${MDNS_TARGET},mode=max" \
+            --output "type=local,dest=mdns-cache" \
+            .
+          python3 msm-wiki/scripts/prepare-mdns-cache.py verify \
+            --input-dir mdns-cache \
+            --target "${MDNS_TARGET}" \
+            --msm-version "${MSM_VERSION}" \
+            --source-sha "${SOURCE_SHA}" \
+            --core-source-sha256 "${CORE_SOURCE_SHA256}" \
+            --cargo-lock-sha256 "${CARGO_LOCK_SHA256}"
+          cp -a mdns-cache/. mdns-out/
+
+      - name: 缓存 macOS Cargo 依赖
+        if: steps.reuse_cache.outputs.reused != 'true' && matrix.goos == 'darwin'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: cargo-darwin-${{ matrix.mdns_target }}-${{ needs.prepare.outputs.mdns_cargo_lock_sha256 }}
+          restore-keys: |
+            cargo-darwin-${{ matrix.mdns_target }}-
+
+      - name: 编译 macOS mdns 并写入缓存
+        if: steps.reuse_cache.outputs.reused != 'true' && matrix.goos == 'darwin'
+        shell: bash
+        env:
+          MDNS_TARGET: ${{ matrix.mdns_target }}
+          RUST_TARGET: ${{ matrix.rust_target }}
+          RUST_TOOLCHAIN: ${{ needs.prepare.outputs.mdns_toolchain }}
+          MSM_VERSION: ${{ needs.prepare.outputs.version }}
+          SOURCE_SHA: ${{ needs.prepare.outputs.commit_sha }}
+          CORE_SOURCE_SHA256: ${{ needs.prepare.outputs.mdns_core_source_sha256 }}
+          CARGO_LOCK_SHA256: ${{ needs.prepare.outputs.mdns_cargo_lock_sha256 }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "${RUST_TOOLCHAIN}"
+          fi
+          rustup toolchain install "${RUST_TOOLCHAIN}" --profile minimal
+          rustup target add "${RUST_TARGET}" --toolchain "${RUST_TOOLCHAIN}"
+          rm -rf mdns-cache mdns-out
+          mkdir -p mdns-cache mdns-out
+
+          RUSTC_VER="$(cd dns && rustc --version)"
+          (
+            cd dns
+            MDNS_BUILD_CORE_SOURCE=monorepo \
+            MDNS_BUILD_SOURCE_REVISION="${SOURCE_SHA}" \
+            MDNS_BUILD_SOURCE_SHA256="${CORE_SOURCE_SHA256}" \
+            MDNS_BUILD_CARGO_LOCK_SHA256="${CARGO_LOCK_SHA256}" \
+            cargo build --release --locked --target "${RUST_TARGET}" -p mdns \
+              --no-default-features --features jemalloc,platform-roots,systemd
+          )
+          ARTIFACT="dns/target/${RUST_TARGET}/release/mdns"
+          BINARY_VERSION="$("${ARTIFACT}" --version | awk 'NR==1 && $1=="mdns" && NF==2 {print $2}')"
+          test -n "${BINARY_VERSION}"
+
+          python3 msm-wiki/scripts/prepare-mdns-cache.py stamp-native \
+            --binary "${ARTIFACT}" \
+            --output-dir mdns-cache \
+            --target "${MDNS_TARGET}" \
+            --msm-version "${MSM_VERSION}" \
+            --source-sha "${SOURCE_SHA}" \
+            --binary-version "${BINARY_VERSION}" \
+            --core-source-sha256 "${CORE_SOURCE_SHA256}" \
+            --cargo-lock-sha256 "${CARGO_LOCK_SHA256}" \
+            --rustc-version "${RUSTC_VER}" \
+            --glibc-min none
+          cp -a mdns-cache/. mdns-out/
+
+      - name: 上传已验证 mdns 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: mdns-${{ needs.prepare.outputs.version }}-${{ matrix.mdns_target }}
+          path: mdns-out
+          if-no-files-found: error
+          retention-days: 1
+
   build:
     name: 打包编译
-    needs: [prepare, frontend]
-    if: needs.prepare.outputs.skip == '0'
+    needs: [prepare, frontend, mdns]
+    if: always() && needs.prepare.result == 'success' && needs.frontend.result == 'success' && needs.prepare.outputs.skip == '0' && (needs.mdns.result == 'success' || (needs.prepare.outputs.has_mdns != '1' && needs.mdns.result == 'skipped'))
     strategy:
       fail-fast: false
       matrix:
@@ -252,50 +526,66 @@ jobs:
             runs_on: ubuntu-24.04
             goos: linux
             goarch: amd64
+            libc: glibc
+            mdns_target: linux-amd64
           - target: linux-amd64-v3
             runs_on: ubuntu-24.04
             goos: linux
             goarch: amd64
             goamd64: "v3"
+            libc: glibc
+            mdns_target: linux-amd64
           - target: linux-amd64-musl
             runs_on: ubuntu-24.04
             goos: linux
             goarch: amd64
+            libc: musl
+            mdns_target: linux-amd64-musl
           - target: linux-amd64-musl-v3
             runs_on: ubuntu-24.04
             goos: linux
             goarch: amd64
             goamd64: "v3"
+            libc: musl
+            mdns_target: linux-amd64-musl
           - target: linux-arm64
             runs_on: ubuntu-24.04
             goos: linux
             goarch: arm64
+            libc: glibc
+            mdns_target: linux-arm64
           - target: linux-arm64-musl
             runs_on: ubuntu-24.04
             goos: linux
             goarch: arm64
+            libc: musl
+            mdns_target: linux-arm64-musl
           - target: linux-armv7
             runs_on: ubuntu-24.04
             goos: linux
             goarch: arm
             goarm: "7"
-          - target: linux-armv6
+            libc: glibc
+            mdns_target: linux-armv7
+          - target: linux-armv7-musl
             runs_on: ubuntu-24.04
             goos: linux
             goarch: arm
-            goarm: "6"
-          # - target: linux-386
-          #   runs_on: ubuntu-24.04
-          #   goos: linux
-          #   goarch: "386"
+            goarm: "7"
+            libc: musl
+            mdns_target: linux-armv7-musl
           - target: darwin-amd64
             runs_on: macos-15-intel
             goos: darwin
             goarch: amd64
+            libc: darwin
+            mdns_target: darwin-amd64
           - target: darwin-arm64
             runs_on: macos-15
             goos: darwin
             goarch: arm64
+            libc: darwin
+            mdns_target: darwin-arm64
     runs-on: ${{ matrix.runs_on }}
     steps:
       - name: Checkout MSM 仓库
@@ -370,6 +660,13 @@ jobs:
           name: frontend-dist-${{ needs.prepare.outputs.version }}
           path: frontend/dist
 
+      - name: 下载预构建 mdns 运行时
+        if: needs.prepare.outputs.has_mdns == '1'
+        uses: actions/download-artifact@v4
+        with:
+          name: mdns-${{ needs.prepare.outputs.version }}-${{ matrix.mdns_target }}
+          path: prebuilt-mdns
+
       - name: 复制前端到后端（嵌入资源）
         shell: bash
         run: |
@@ -393,6 +690,8 @@ jobs:
           GOARM: ${{ matrix.goarm || '' }}
           GOAMD64: ${{ matrix.goamd64 || '' }}
           CGO_ENABLED: ${{ matrix.goos == 'darwin' && '1' || '0' }}
+          MSM_TARGET_LIBC: ${{ matrix.libc }}
+          MSM_SOURCE_SHA: ${{ needs.prepare.outputs.commit_sha }}
           MSM_USE_GARBLE: '0'
           MSM_BUILD_ID: ${{ needs.prepare.outputs.version }}
           MSM_BUILD_CHANNEL: ${{ needs.prepare.outputs.channel }}
@@ -408,11 +707,42 @@ jobs:
             scripts/embed-executable-sha256.sh \
             scripts/verify-executable-sha256.sh
           chmod +x scripts/build-release-msm.sh scripts/embed-executable-sha256.sh scripts/verify-executable-sha256.sh
+
+          if [ -f "prebuilt-mdns/mdns" ]; then
+            chmod +x prebuilt-mdns/mdns
+            export MSM_RELEASE_MDNS_BINARY="$PWD/prebuilt-mdns/mdns"
+            export MSM_RELEASE_MDNS_MANIFEST="$PWD/prebuilt-mdns/mdns.manifest"
+            export MSM_RELEASE_MDNS_SHA256_FILE="$PWD/prebuilt-mdns/mdns.sha256"
+          fi
+
           bash ./scripts/build-release-msm.sh "dist/msm"
           bash ./scripts/verify-executable-sha256.sh "dist/msm"
           chmod +x dist/msm
 
           PACKAGE_FILES=(msm)
+          if [ "${GOOS:-}" = "darwin" ] && [ -f "dist/mdns" ]; then
+            test -s dist/mdns.sha256
+            test -s dist/mdns.manifest
+            test -x dist/Resources/mdns
+            test -s dist/Resources/mdns.sha256
+            test -s dist/Resources/mdns.manifest
+            PACKAGE_FILES+=(mdns mdns.sha256 mdns.manifest Resources/mdns Resources/mdns.sha256 Resources/mdns.manifest)
+          elif [ "${GOOS:-}" = "linux" ] && [ -f "prebuilt-mdns/mdns.manifest" ]; then
+            test ! -e dist/mdns
+            test ! -e dist/Resources/mdns
+            if [ "$(uname -m)" = "x86_64" ] && [ "${GOARCH:-}" = "amd64" ] && [ -z "${GOAMD64:-}" ]; then
+              probe_cache="$(mktemp -d)"
+              chmod 0700 "${probe_cache}"
+              extracted_mdns="$(MSM_RUNTIME_CACHE_DIR="${probe_cache}" dist/msm __extract-mdns)"
+              test -x "${extracted_mdns}"
+              extracted_sha="$(sha256sum "${extracted_mdns}" | awk '{print $1}')"
+              manifest_sha="$(awk -F= '$1=="sha256"{print $2}' prebuilt-mdns/mdns.manifest)"
+              test "${extracted_sha}" = "${manifest_sha}"
+              "${extracted_mdns}" --version >/dev/null
+              rm -rf "${probe_cache}"
+            fi
+          fi
+
           NOTICE_SOURCES=(THIRD_PARTY_NOTICES.md docs/OSS_PROVENANCE.md licenses/CADDY-APACHE-2.0.txt)
           # 含 Caddy 的版本必须携带完整声明；旧版源码按实际存在的文件打包。
           if grep -Eq '^[[:space:]]*(require[[:space:]]+)?github\.com/caddyserver/caddy/v2([[:space:]]|$)' backend/go.mod; then
@@ -423,17 +753,31 @@ jobs:
               fi
             done
           fi
-          # Local GORM sources require their complete upstream MIT license.
-          # Older source revisions without the patch remain packageable.
+          # Local GORM / Gin / Cast sources require their complete upstream MIT licenses.
+          # Older source revisions without the patches remain packageable.
           if grep -Eq '^replace[[:space:]]+gorm\.io/gorm[[:space:]]+=>[[:space:]]+\./third_party/gorm([[:space:]]|$)' backend/go.mod; then
             if [ ! -f licenses/GORM-MIT.txt ]; then
               echo "error: local GORM source requires licenses/GORM-MIT.txt" >&2
               exit 1
             fi
           fi
-          if [ -f licenses/GORM-MIT.txt ]; then
-            NOTICE_SOURCES+=(licenses/GORM-MIT.txt)
+          if grep -Eq '^replace[[:space:]]+github\.com/gin-gonic/gin[[:space:]]+=>[[:space:]]+\./third_party/gin([[:space:]]|$)' backend/go.mod; then
+            if [ ! -f licenses/GIN-MIT.txt ]; then
+              echo "error: local Gin source requires licenses/GIN-MIT.txt" >&2
+              exit 1
+            fi
           fi
+          if grep -Eq '^replace[[:space:]]+github\.com/spf13/cast[[:space:]]+=>[[:space:]]+\./third_party/cast([[:space:]]|$)' backend/go.mod; then
+            if [ ! -f licenses/CAST-MIT.txt ]; then
+              echo "error: local Cast source requires licenses/CAST-MIT.txt" >&2
+              exit 1
+            fi
+          fi
+          for extra_license in licenses/GORM-MIT.txt licenses/GIN-MIT.txt licenses/CAST-MIT.txt; do
+            if [ -f "${extra_license}" ]; then
+              NOTICE_SOURCES+=("${extra_license}")
+            fi
+          done
           for source in "${NOTICE_SOURCES[@]}"; do
             [ -f "${source}" ] || continue
             destination="${source#docs/}"
@@ -442,16 +786,20 @@ jobs:
             PACKAGE_FILES+=("${destination}")
           done
 
-          # 发布包始终包含单一 MSM 二进制，保留该源码版本实际提供的开源声明。
+          # Linux 3.x 为单二进制包（内置 mdns）；macOS 随附 mdns 与 Resources/mdns。
           tar -czf "dist/msm-${VERSION}-${{ matrix.target }}.tar.gz" -C dist "${PACKAGE_FILES[@]}"
           tar -tzf "dist/msm-${VERSION}-${{ matrix.target }}.tar.gz" | grep -Fx msm >/dev/null
           if tar -tzf "dist/msm-${VERSION}-${{ matrix.target }}.tar.gz" | grep -Eq '(^|/)msm-edge(\.exe)?$'; then
             echo "error: 新版发布包不应再包含 msm-edge 可执行文件" >&2
             exit 1
           fi
+          if [ "${GOOS:-}" = "linux" ] && tar -tzf "dist/msm-${VERSION}-${{ matrix.target }}.tar.gz" | grep -Eq '(^|/)(mdns|mdns\.sha256|mdns\.manifest)$'; then
+            echo "error: Linux 单二进制发布包不应携带外置 mdns 伴生文件" >&2
+            exit 1
+          fi
           # 1.2.6 及更早版本会选择最后一个 msm-* 条目作为升级目标。
           test "$(tar -tzf "dist/msm-${VERSION}-${{ matrix.target }}.tar.gz" | awk 'BEGIN{selected=""} {base=$0; sub(".*/","",base); if (base=="msm" || base ~ /^msm-/) selected=$0} END{print selected}')" = msm
-          rm -f dist/msm
+          rm -rf dist/msm dist/mdns dist/mdns.sha256 dist/mdns.manifest dist/Resources
 
       - name: 生成派网 APX 安装包
         if: (matrix.target == 'linux-amd64' || matrix.target == 'linux-arm64') && steps.panabit_builder.outputs.available == 'true'
@@ -539,9 +887,176 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  openwrt:
+    name: OpenWrt IPK / APK（${{ matrix.target }}）
+    needs: [prepare, build]
+    if: needs.prepare.outputs.skip == '0'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [linux-amd64-musl, linux-arm64-musl, linux-armv7-musl]
+    steps:
+      - name: Checkout 当前仓库（msm-wiki）用于 OpenWrt 打包
+        uses: actions/checkout@v4
+
+      - name: 下载对应架构的 MSM 发布包
+        uses: actions/download-artifact@v4
+        with:
+          name: msm-${{ needs.prepare.outputs.version }}-${{ matrix.target }}
+          path: dist
+
+      - name: 生成 OpenWrt 原生安装包与 LuCI 插件
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${{ needs.prepare.outputs.version }}"
+          python3 .github/openwrt/build-packages.py \
+            --version "${VERSION}" \
+            --release 3 \
+            --target "${{ matrix.target }}" \
+            --input "dist/msm-${VERSION}-${{ matrix.target }}.tar.gz" \
+            --output-dir dist/openwrt \
+            --format all
+          compgen -G 'dist/openwrt/msm_*.ipk' >/dev/null
+          compgen -G 'dist/openwrt/msm-*.apk' >/dev/null
+          if [ "${{ matrix.target }}" = linux-amd64-musl ]; then
+            compgen -G 'dist/openwrt/luci-app-msm_*.ipk' >/dev/null
+            compgen -G 'dist/openwrt/luci-app-msm-*.apk' >/dev/null
+          fi
+
+      - name: Setup Node.js for OpenWrt checks
+        if: matrix.target == 'linux-amd64-musl'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 验证真实 APK 安装、升级和卸载
+        if: matrix.target == 'linux-amd64-musl'
+        env:
+          MSM_TEST_APK: '1'
+        run: node --test test/openwrt-package*.test.cjs
+
+      - name: 上传 OpenWrt IPK / APK 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: msm-${{ needs.prepare.outputs.version }}-openwrt-${{ matrix.target }}
+          path: |
+            dist/openwrt/*.ipk
+            dist/openwrt/*.apk
+          if-no-files-found: error
+
+  routeros:
+    name: RouterOS 容器离线包（${{ matrix.arch }}）
+    needs: [prepare, build]
+    if: needs.prepare.outputs.skip == '0'
+    runs-on: ${{ matrix.runs_on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            platform: linux/amd64
+            source_target: linux-amd64-musl
+            runs_on: ubuntu-24.04
+            needs_qemu: false
+          - arch: arm64
+            platform: linux/arm64
+            source_target: linux-arm64-musl
+            runs_on: ubuntu-24.04-arm
+            needs_qemu: false
+          - arch: armv7
+            platform: linux/arm/v7
+            source_target: linux-armv7-musl
+            runs_on: ubuntu-24.04
+            needs_qemu: true
+    steps:
+      - name: Checkout 当前仓库（msm-wiki）
+        uses: actions/checkout@v4
+
+      - name: 下载对应架构的 musl 发布包
+        uses: actions/download-artifact@v4
+        with:
+          name: msm-${{ needs.prepare.outputs.version }}-${{ matrix.source_target }}
+          path: dist
+
+      - name: 准备 RouterOS 容器二进制
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          SOURCE_TARGET: ${{ matrix.source_target }}
+          TARGET_PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          mkdir -p "binaries/${TARGET_PLATFORM}"
+          tar -xzf "dist/msm-${VERSION}-${SOURCE_TARGET}.tar.gz" -C "binaries/${TARGET_PLATFORM}"
+          ls -lh "binaries/${TARGET_PLATFORM}/msm"
+
+      - name: 设置 QEMU
+        if: matrix.needs_qemu
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm
+
+      - name: 设置 Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: 构建并导出 RouterOS 兼容容器包（.tar）
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          ROS_ARCH: ${{ matrix.arch }}
+          TARGET_PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/routeros
+          REPO_TAG="msmbox/msm:${VERSION}-routeros-${ROS_ARCH}"
+          RAW_TAR="dist/routeros/raw-${ROS_ARCH}.tar"
+          OUT_TAR="dist/routeros/msm-${VERSION}-routeros-${ROS_ARCH}.tar"
+          docker buildx build \
+            --file ./Dockerfile.routeros \
+            --platform "${TARGET_PLATFORM}" \
+            --provenance=false \
+            --sbom=false \
+            --tag "${REPO_TAG}" \
+            --output "type=docker,dest=${RAW_TAR}" \
+            .
+          python3 scripts/export-routeros-tar.py convert \
+            --input "${RAW_TAR}" \
+            --output "${OUT_TAR}" \
+            --repo-tag "${REPO_TAG}"
+          python3 scripts/export-routeros-tar.py verify \
+            --input "${OUT_TAR}" \
+            --arch "${ROS_ARCH}"
+          rm -f "${RAW_TAR}"
+          ls -lh "${OUT_TAR}"
+
+          if [ "${ROS_ARCH}" = "amd64" ] || [ "${ROS_ARCH}" = "arm64" ]; then
+            docker load -i "${OUT_TAR}"
+            docker run --rm --entrypoint sh "${REPO_TAG}" -ec '
+              msm --version
+              test -x /usr/local/bin/msm-entrypoint
+              if msm --help 2>&1 | grep -q "__extract-mdns" || true; then
+                probe="$(mktemp -d)"
+                chmod 0700 "$probe"
+                if extracted="$(MSM_RUNTIME_CACHE_DIR="$probe" msm __extract-mdns 2>/dev/null)" && [ -x "$extracted" ]; then
+                  "$extracted" --version
+                fi
+                rm -rf "$probe"
+              fi
+            '
+          fi
+
+      - name: 上传 RouterOS 容器包产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: msm-${{ needs.prepare.outputs.version }}-routeros-${{ matrix.arch }}
+          path: dist/routeros/msm-${{ needs.prepare.outputs.version }}-routeros-${{ matrix.arch }}.tar
+          if-no-files-found: error
+
   release:
     name: 发布构建产物（${{ needs.prepare.outputs.channel_name }}）
-    needs: [prepare, build]
+    needs: [prepare, build, openwrt, routeros]
     if: needs.prepare.outputs.skip == '0'
     runs-on: ubuntu-24.04
     steps:
@@ -563,11 +1078,92 @@ jobs:
           set -euo pipefail
           VERSION="${{ needs.prepare.outputs.version }}"
 
-          mapfile -t RELEASE_FILES < <(find dist -type f \( -name "msm-${VERSION}-*.tar.gz" -o -name "msm-${VERSION}-*-panabit.apx" \) | sort)
+          mapfile -t RELEASE_FILES < <(find dist -type f \( -name "msm-${VERSION}-*.tar.gz" -o -name "msm-${VERSION}-*-panabit.apx" -o -name "msm-${VERSION}-routeros-*.tar" -o -name 'msm_*.ipk' -o -name 'msm-*.apk' -o -name 'luci-app-msm_*.ipk' -o -name 'luci-app-msm-*.apk' \) | sort)
           if [ "${#RELEASE_FILES[@]}" -eq 0 ]; then
             echo "error: 没有找到任何可发布附件" >&2
             exit 1
           fi
+
+          mapfile -t OPENWRT_FILES < <(find dist -type f \( -name 'msm_*.ipk' -o -name 'msm-*.apk' -o -name 'luci-app-msm_*.ipk' -o -name 'luci-app-msm-*.apk' \) | sort)
+          if [ "${#OPENWRT_FILES[@]}" -eq 0 ]; then
+            echo "error: 缺少 OpenWrt 安装包，拒绝发布不完整版本" >&2
+            exit 1
+          fi
+          OPENWRT_SECTION="$(printf '%s\n' \
+            '### 📡 OpenWrt 原生安装包（IPK / APK + LuCI）' \
+            '' \
+            'OpenWrt 24.10 及以前使用 IPK（opkg），25.12 及以后使用 APK（apk v3）。所有 OpenWrt 包内置静态 musl 运行时（含内嵌 mdns），选择与设备包架构匹配的 msm 包，再安装同版本 luci-app-msm 插件。' \
+            '' \
+            '[安装、架构选择与校验说明](https://doc.msmbox.net/zh/guide/install-openwrt.html)' \
+            '' \
+            '<details>' \
+            '<summary><b>下载 OpenWrt 软件包（x86_64 / ARM64 / ARMv7）</b></summary>' \
+            '' \
+            '| 文件 | 格式 |' \
+            '|------|------|')"
+          for file in "${OPENWRT_FILES[@]}"; do
+            base="$(basename "${file}")"
+            OPENWRT_SECTION="${OPENWRT_SECTION}
+          | [\`${base}\`](https://github.com/msm9527/msm-wiki/releases/download/${VERSION}/${base}) | ${base##*.} |"
+          done
+          OPENWRT_SECTION="${OPENWRT_SECTION}
+
+          </details>"
+          {
+            echo "openwrt_section<<EOF"
+            printf '%s\n' "${OPENWRT_SECTION}"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+          mapfile -t ROUTEROS_FILES < <(find dist -type f -name "msm-${VERSION}-routeros-*.tar" | sort)
+          if [ "${#ROUTEROS_FILES[@]}" -eq 0 ]; then
+            echo "error: 缺少 RouterOS 容器离线包，拒绝发布不完整版本" >&2
+            exit 1
+          fi
+          ROUTEROS_SECTION="$(printf '%s\n' \
+            '### 🛰️ MikroTik RouterOS 容器离线包（.tar）' \
+            '' \
+            '专为 RouterOS v7 `/container` 定制的精简 Alpine + 静态 musl 容器镜像包（标准经典 Docker v1.2 格式，无 OCI 索引兼容问题），直接上传到外接盘即可导入。' \
+            '' \
+            '<details>' \
+            '<summary><b>下载 RouterOS 容器离线包（AMD64 / ARM64 / ARMv7）</b></summary>' \
+            '' \
+            '| 架构 | 适用机型 | 文件 |' \
+            '|------|------|------|')"
+          for file in "${ROUTEROS_FILES[@]}"; do
+            base="$(basename "${file}")"
+            ros_arch="**unknown**"
+            ros_desc="RouterOS v7 容器包"
+            case "${base}" in
+              *-routeros-amd64.tar)
+                ros_arch="**amd64**"
+                ros_desc="CHR / x86_64 软路由"
+                ;;
+              *-routeros-arm64.tar)
+                ros_arch="**arm64**"
+                ros_desc="RB5009 / CCR2004 / CCR2116 / hAP ax"
+                ;;
+              *-routeros-armv7.tar)
+                ros_arch="**armv7**"
+                ros_desc="RB4011 / hAP ac / L009"
+                ;;
+            esac
+            ROUTEROS_SECTION="${ROUTEROS_SECTION}
+          | ${ros_arch} | ${ros_desc} | [\`${base}\`](https://github.com/msm9527/msm-wiki/releases/download/${VERSION}/${base}) |"
+          done
+          ROUTEROS_SECTION="${ROUTEROS_SECTION}
+
+          **RouterOS 导入示例（以 arm64 为例）：**
+          1. 将 \`.tar\` 上传到外接 ext4 磁盘（如 \`disk1/\`）
+          2. 执行 \`/container/add file=disk1/msm-${VERSION}-routeros-arm64.tar interface=veth1 root-dir=disk1/msm-root start-on-boot=yes\`
+          3. 如需挂载持久化目录，添加 mount 到容器内 \`/opt/msm\`
+
+          </details>"
+          {
+            echo "routeros_section<<EOF"
+            printf '%s\n' "${ROUTEROS_SECTION}"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
           CHECKSUM_FILE="dist/SHA256SUMS"
           : > "${CHECKSUM_FILE}"
@@ -585,7 +1181,7 @@ jobs:
 
           mapfile -t APX_FILES < <(find dist -type f -name "msm-${VERSION}-*-panabit.apx" | sort)
           if [ "${#APX_FILES[@]}" -eq 0 ]; then
-            echo "download_note=同一发布页内提供各平台二进制、安装包与 SHA256 校验清单" >> "$GITHUB_OUTPUT"
+            echo "download_note=同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、RouterOS 容器包与 SHA256 校验清单" >> "$GITHUB_OUTPUT"
             echo "panabit_section=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -626,7 +1222,7 @@ jobs:
 
           </details>"
 
-          echo "download_note=同一发布页内提供各平台二进制、安装包、派网 APX 与 SHA256 校验清单" >> "$GITHUB_OUTPUT"
+          echo "download_note=同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、RouterOS 容器包、派网 APX 与 SHA256 校验清单" >> "$GITHUB_OUTPUT"
           {
             echo "panabit_section<<EOF"
             printf '%s\n' "${SECTION}"
@@ -728,18 +1324,22 @@ jobs:
 
             | 架构 | 文件 | 说明 |
             |------|------|------|
-            | **amd64** | [`msm-${{ needs.prepare.outputs.version }}-linux-amd64.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-amd64.tar.gz) | 标准版本（推荐） |
+            | **amd64** | [`msm-${{ needs.prepare.outputs.version }}-linux-amd64.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-amd64.tar.gz) | 标准版本（glibc ≥ 2.34，推荐） |
             | **amd64-v3** | [`msm-${{ needs.prepare.outputs.version }}-linux-amd64-v3.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-amd64-v3.tar.gz) | 优化版（需 AVX2） |
-            | **amd64-musl** | [`msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl.tar.gz) | Alpine Linux |
-            | **amd64-musl-v3** | [`msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl-v3.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl-v3.tar.gz) | Alpine 优化版 |
-            | **arm64** | [`msm-${{ needs.prepare.outputs.version }}-linux-arm64.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-arm64.tar.gz) | ARM 64位 |
-            | **arm64-musl** | [`msm-${{ needs.prepare.outputs.version }}-linux-arm64-musl.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-arm64-musl.tar.gz) | ARM Alpine |
-            | **armv7** | [`msm-${{ needs.prepare.outputs.version }}-linux-armv7.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-armv7.tar.gz) | ARM 32位 (v7) |
-            | **armv6** | [`msm-${{ needs.prepare.outputs.version }}-linux-armv6.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-armv6.tar.gz) | ARM 32位 (v6) |
+            | **amd64-musl** | [`msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl.tar.gz) | 静态版（Alpine / 旧 glibc 系统） |
+            | **amd64-musl-v3** | [`msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl-v3.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl-v3.tar.gz) | 静态优化版（需 AVX2） |
+            | **arm64** | [`msm-${{ needs.prepare.outputs.version }}-linux-arm64.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-arm64.tar.gz) | ARM 64位（glibc ≥ 2.34） |
+            | **arm64-musl** | [`msm-${{ needs.prepare.outputs.version }}-linux-arm64-musl.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-arm64-musl.tar.gz) | ARM 64位静态版（Alpine / 旧 glibc） |
+            | **armv7** | [`msm-${{ needs.prepare.outputs.version }}-linux-armv7.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-armv7.tar.gz) | ARM 32位 (v7，glibc ≥ 2.34) |
+            | **armv7-musl** | [`msm-${{ needs.prepare.outputs.version }}-linux-armv7-musl.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-armv7-musl.tar.gz) | ARM 32位静态版 (v7，Alpine / OpenWrt) |
 
-            > **💡 提示：** amd64-v3 版本针对较新的 CPU 进行了优化（需要支持 AVX、AVX2 等指令集），性能更好但兼容性较低。如果不确定，请使用标准的 amd64 版本。
+            > **💡 提示：** amd64-v3 版本针对较新的 CPU 进行了优化（需要支持 AVX、AVX2 等指令集），性能更好但兼容性较低。glibc 版本要求系统 glibc ≥ 2.34；旧系统（如 Debian 11 / Ubuntu 20.04 / CentOS 7）与 Alpine 请使用 `-musl` 静态版（一键安装脚本会自动识别）。
 
             </details>
+
+            ${{ steps.release_assets.outputs.openwrt_section }}
+
+            ${{ steps.release_assets.outputs.routeros_section }}
 
             ${{ steps.release_assets.outputs.panabit_section }}
 
@@ -1048,7 +1648,7 @@ jobs:
           sbom: false
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          outputs: type=image,push=true
+          outputs: type=image,push=true,oci-mediatypes=false,compression=gzip
 
       - name: 验证发布镜像中的主程序和开源声明
         shell: bash
@@ -1060,9 +1660,21 @@ jobs:
             msm --version
             docker --version
             docker compose version
+            probe="$(mktemp -d)"
+            chmod 0700 "$probe"
+            if extracted="$(MSM_RUNTIME_CACHE_DIR="$probe" msm __extract-mdns 2>/dev/null)" && [ -x "$extracted" ]; then
+              "$extracted" --version
+            fi
+            rm -rf "$probe"
             if [ -f /usr/share/doc/msm/THIRD_PARTY_NOTICES.md ]; then
               if grep -q "GORM local compatibility patch" /usr/share/doc/msm/THIRD_PARTY_NOTICES.md; then
                 test -s /usr/share/doc/msm/licenses/GORM-MIT.txt
+              fi
+              if grep -q "GIN-MIT.txt" /usr/share/doc/msm/THIRD_PARTY_NOTICES.md; then
+                test -s /usr/share/doc/msm/licenses/GIN-MIT.txt
+              fi
+              if grep -q "CAST-MIT.txt" /usr/share/doc/msm/THIRD_PARTY_NOTICES.md; then
+                test -s /usr/share/doc/msm/licenses/CAST-MIT.txt
               fi
               if grep -q "CADDY-APACHE-2.0.txt" /usr/share/doc/msm/THIRD_PARTY_NOTICES.md; then
                 test -s /usr/share/doc/msm/licenses/CADDY-APACHE-2.0.txt
@@ -1110,7 +1722,7 @@ jobs:
           set -euo pipefail
           VERSION="${{ needs.prepare.outputs.version }}"
           mkdir -p upload/"${VERSION}"
-          find dist -type f \( -name "msm-${VERSION}-*.tar.gz" -o -name "msm-${VERSION}-*-panabit.apx" \) -exec cp {} upload/"${VERSION}"/ \;
+          find dist -type f \( -name "msm-${VERSION}-*.tar.gz" -o -name "msm-${VERSION}-*-panabit.apx" -o -name "msm-${VERSION}-routeros-*.tar" -o -name 'msm_*.ipk' -o -name 'msm-*.apk' -o -name 'luci-app-msm_*.ipk' -o -name 'luci-app-msm-*.apk' \) -exec cp {} upload/"${VERSION}"/ \;
           CHECKSUM_FILE="$(find dist -type f -name SHA256SUMS | head -n 1)"
           if [ -z "${CHECKSUM_FILE}" ]; then
             echo "error: 未找到 SHA256SUMS" >&2
@@ -1281,6 +1893,17 @@ jobs:
             bash scripts/verify-executable-sha256.sh dist/msm
           fi
           dist/msm --version >/dev/null
+          if [ -f dist/mdns ]; then
+            MDNS_ARCHS="$(lipo -archs dist/mdns)"
+            if [ "${MDNS_ARCHS}" != "${{ matrix.macho_arch }}" ]; then
+              echo "error: mdns 架构不匹配，期望 ${{ matrix.macho_arch }}，实际 ${MDNS_ARCHS}" >&2
+              exit 1
+            fi
+            codesign --verify --strict --verbose=4 dist/mdns
+            test -s dist/mdns.sha256
+            test -s dist/mdns.manifest
+            echo "伴生 mdns 架构与完整性验证通过: ${MDNS_ARCHS}"
+          fi
           echo "CLI 架构与完整性验证通过: ${CLI_ARCHS}"
 
       - name: 构建原生 macOS 桌面应用（.app / .dmg / 更新包）
@@ -1346,6 +1969,15 @@ jobs:
             bash scripts/verify-executable-sha256.sh "$BUNDLED_MSM"
           fi
           "$BUNDLED_MSM" --version >/dev/null
+          if [ -f "$DIST_ROOT/mdns" ]; then
+            BUNDLED_MDNS="$APP_PATH/Contents/Resources/mdns"
+            test -x "$BUNDLED_MDNS"
+            test -s "$APP_PATH/Contents/Resources/mdns.sha256"
+            test -s "$APP_PATH/Contents/Resources/mdns.manifest"
+            test "$(lipo -archs "$BUNDLED_MDNS")" = "$EXPECTED_ARCH"
+            codesign --verify --strict --verbose=4 "$BUNDLED_MDNS"
+            echo "内置 mdns 架构与签名验证通过: ${EXPECTED_ARCH}"
+          fi
           echo "内置后端一致性、签名与可执行性验证通过: ${BUNDLED_MSM_ARCHS}"
 
           # 打包供桌面端在线更新使用的无签名 .app.tar.gz（由 GitHub Release SHA-256 校验）

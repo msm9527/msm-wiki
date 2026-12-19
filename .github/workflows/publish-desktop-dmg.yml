@@ -115,6 +115,17 @@ jobs:
             bash scripts/verify-executable-sha256.sh dist/msm
           fi
           dist/msm --version >/dev/null
+          if [ -f dist/mdns ]; then
+            MDNS_ARCHS="$(lipo -archs dist/mdns)"
+            if [ "${MDNS_ARCHS}" != "${{ matrix.macho_arch }}" ]; then
+              echo "error: mdns 架构不匹配，期望 ${{ matrix.macho_arch }}，实际 ${MDNS_ARCHS}" >&2
+              exit 1
+            fi
+            codesign --verify --strict --verbose=4 dist/mdns
+            test -s dist/mdns.sha256
+            test -s dist/mdns.manifest
+            echo "伴生 mdns 架构与完整性验证通过: ${MDNS_ARCHS}"
+          fi
           echo "CLI 架构与完整性验证通过: ${CLI_ARCHS}"
 
       - name: 构建原生 macOS 桌面应用（.app / .dmg / 更新包）
@@ -181,6 +192,15 @@ jobs:
             bash scripts/verify-executable-sha256.sh "$BUNDLED_MSM"
           fi
           "$BUNDLED_MSM" --version >/dev/null
+          if [ -f "$DIST_ROOT/mdns" ]; then
+            BUNDLED_MDNS="$APP_PATH/Contents/Resources/mdns"
+            test -x "$BUNDLED_MDNS"
+            test -s "$APP_PATH/Contents/Resources/mdns.sha256"
+            test -s "$APP_PATH/Contents/Resources/mdns.manifest"
+            test "$(lipo -archs "$BUNDLED_MDNS")" = "$EXPECTED_ARCH"
+            codesign --verify --strict --verbose=4 "$BUNDLED_MDNS"
+            echo "内置 mdns 架构与签名验证通过: ${EXPECTED_ARCH}"
+          fi
           echo "内置后端一致性、签名与可执行性验证通过: ${BUNDLED_MSM_ARCHS}"
 
           # 打包供桌面端在线更新使用的无签名 .app.tar.gz（由 GitHub Release SHA-256 校验）

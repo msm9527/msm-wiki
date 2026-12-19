@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 const builder = path.join(root, '.github/openwrt/build-packages.py');
 const templates = path.join(root, '.github/openwrt');
 const python = process.env.PYTHON || 'python3';
-const documents = ['THIRD_PARTY_NOTICES.md', 'OSS_PROVENANCE.md', 'licenses/CADDY-APACHE-2.0.txt', 'licenses/GORM-MIT.txt'];
+const documents = ['THIRD_PARTY_NOTICES.md', 'OSS_PROVENANCE.md', 'licenses/CADDY-APACHE-2.0.txt', 'licenses/GORM-MIT.txt', 'licenses/GIN-MIT.txt', 'licenses/CAST-MIT.txt'];
 
 function run(command, args, options = {}) {
   return spawnSync(command, args, { encoding: 'utf8', timeout: 60_000, ...options });
@@ -24,10 +24,11 @@ function scratch(t) {
   return dir;
 }
 function elf(target = 'linux-amd64', interpreter = false) {
-  const arch64 = !['linux-armv7', 'linux-armv6'].includes(target);
+  const baseTarget = target.replace(/-musl$/, '');
+  const arch64 = !['linux-armv7', 'linux-armv6'].includes(baseTarget);
   const binary = Buffer.alloc(arch64 ? 128 : 96);
   binary.set([0x7f, 0x45, 0x4c, 0x46, arch64 ? 2 : 1, 1, 1]);
-  binary.writeUInt16LE(target === 'linux-amd64' ? 62 : arch64 ? 183 : 40, 18);
+  binary.writeUInt16LE(baseTarget === 'linux-amd64' ? 62 : arch64 ? 183 : 40, 18);
   const offset = arch64 ? 64 : 52;
   if (arch64) binary.writeBigUInt64LE(BigInt(offset), 32);
   else binary.writeUInt32LE(offset, 28);
@@ -173,20 +174,27 @@ test('IPKs use release-safe filenames while preserving beta ordering metadata an
   }
 });
 
-test('all supported ARM architectures receive the matching original ELF', (t) => {
+test('all supported ARM and musl targets receive the matching original ELF', (t) => {
   const dir = scratch(t);
   const targets = {
+    'linux-amd64-musl': ['x86_64'],
     'linux-arm64': ['aarch64_generic', 'aarch64_cortex-a53', 'aarch64_cortex-a72'],
+    'linux-arm64-musl': ['aarch64_generic', 'aarch64_cortex-a53', 'aarch64_cortex-a72'],
     'linux-armv7': ['arm_cortex-a7_neon-vfpv4', 'arm_cortex-a9_vfpv3-d16', 'arm_cortex-a9_neon', 'arm_cortex-a15_neon-vfpv4'],
+    'linux-armv7-musl': ['arm_cortex-a7_neon-vfpv4', 'arm_cortex-a9_vfpv3-d16', 'arm_cortex-a9_neon', 'arm_cortex-a15_neon-vfpv4'],
     'linux-armv6': ['arm_arm1176jzf-s_vfp'],
   };
   for (const [target, arches] of Object.entries(targets)) {
     const binary = elf(target);
-    successful(build(dir, archive(dir, binary), ['--target', target]));
+    const outDir = path.join(dir, `out-${target}`);
+    successful(build(dir, archive(dir, binary), ['--target', target, '--output-dir', outDir]));
     for (const arch of arches) {
-      const pkg = inspectIpk(path.join(dir, `out/msm_1.5.0-r1_${arch}.ipk`));
+      const pkg = inspectIpk(path.join(outDir, `msm_1.5.0-r1_${arch}.ipk`));
       assert.match(text(pkg.control.control), new RegExp(`Architecture: ${arch}\\n`));
       assert.deepEqual(Buffer.from(pkg.data['usr/bin/msm'].data, 'base64'), binary);
+    }
+    if (target === 'linux-amd64-musl') {
+      assert.ok(fs.existsSync(path.join(outDir, 'luci-app-msm_1.5.0-r3_all.ipk')), 'linux-amd64-musl must auto-build luci-app-msm');
     }
   }
 });

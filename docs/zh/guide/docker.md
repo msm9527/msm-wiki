@@ -218,6 +218,34 @@ ss -lntup | grep ':53 '
 
 面板内在线重建容器依赖访问宿主机 Docker Engine API。若容器未挂载 `/var/run/docker.sock`、设置了 `MSM_DOCKER_SELF_UPDATE=0`、使用了退出自动删除（`--rm` / `AutoRemove`）或运行在无仓库标签的本地临时镜像上，系统会自动降级为宿主机手动更新提示。如需启用面板内一键升级，为容器挂载 `-v /var/run/docker.sock:/var/run/docker.sock:ro` 后重建一次即可；否则直接更新 `.env` 镜像标签并执行 `docker compose pull && docker compose up -d`。
 
+## MikroTik RouterOS v7 容器离线包（`.tar`）
+
+除 Docker Hub 多架构镜像外，每个正式版与 Beta 发布页还会随附专为 MikroTik RouterOS v7 `/container` 定制的精简离线包（基于 Alpine + 静态 `musl` 单二进制，采用经典 Docker v1.2 `.tar` 格式，避免 OCI 索引解析失败，且不包含无用的 `docker-cli` 体积）：
+
+| 架构 | 适用 RouterOS 设备 | 文件名 |
+| --- | --- | --- |
+| `amd64` | CHR / x86_64 软路由 | `msm-<版本>-routeros-amd64.tar` |
+| `arm64` | RB5009 / CCR2004 / CCR2116 / hAP ax | `msm-<版本>-routeros-arm64.tar` |
+| `armv7` | RB4011 / hAP ac / L009 | `msm-<版本>-routeros-armv7.tar` |
+
+快速导入示例（建议将文件与 `root-dir` 放在外接 `ext4` 磁盘，避免耗尽路由器内置闪存）：
+
+```shell
+# 1. 创建容器虚拟网卡并加入容器网桥
+/interface/veth add name=veth-msm address=172.17.0.2/24 gateway=172.17.0.1
+/interface/bridge add name=dockers
+/interface/bridge/port add bridge=dockers interface=veth-msm
+
+# 2. 挂载持久化数据目录
+/container/mounts add name=msm-data src=disk1/msm-data dst=/opt/msm
+
+# 3. 导入离线容器包并开机自启
+/container/add file=disk1/msm-<版本>-routeros-arm64.tar interface=veth-msm mounts=msm-data root-dir=disk1/msm-root start-on-boot=yes
+/container/start 0
+```
+
+如 RouterOS 可直连 Docker Hub，也可直接拉取官方多架构镜像 `msmbox/msm:<版本>`（发布流水线已禁用 provenance/SBOM 并使用 gzip 层兼容 RouterOS 拉取）。
+
 ## 支持的架构
 
 MSM 官方多架构镜像（`msmbox/msm` 与 `msmbox/msm-agent`）当前支持：
