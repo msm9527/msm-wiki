@@ -294,56 +294,36 @@ jobs:
             platform: linux/amd64
             rust_target: x86_64-unknown-linux-gnu
             libc: glibc
-            needs_qemu: false
           - mdns_target: linux-amd64-musl
             runs_on: ubuntu-24.04
             goos: linux
             platform: linux/amd64
             rust_target: x86_64-unknown-linux-musl
             libc: musl
-            needs_qemu: false
           - mdns_target: linux-arm64
             runs_on: ubuntu-24.04-arm
             goos: linux
             platform: linux/arm64
             rust_target: aarch64-unknown-linux-gnu
             libc: glibc
-            needs_qemu: false
           - mdns_target: linux-arm64-musl
             runs_on: ubuntu-24.04-arm
             goos: linux
             platform: linux/arm64
             rust_target: aarch64-unknown-linux-musl
             libc: musl
-            needs_qemu: false
-          - mdns_target: linux-armv7
-            runs_on: ubuntu-24.04
-            goos: linux
-            platform: linux/arm/v7
-            rust_target: armv7-unknown-linux-gnueabihf
-            libc: glibc
-            needs_qemu: true
-          - mdns_target: linux-armv7-musl
-            runs_on: ubuntu-24.04
-            goos: linux
-            platform: linux/arm/v7
-            rust_target: armv7-unknown-linux-musleabihf
-            libc: musl
-            needs_qemu: true
           - mdns_target: darwin-amd64
             runs_on: macos-15-intel
             goos: darwin
             platform: darwin/amd64
             rust_target: x86_64-apple-darwin
             libc: darwin
-            needs_qemu: false
           - mdns_target: darwin-arm64
             runs_on: macos-15
             goos: darwin
             platform: darwin/arm64
             rust_target: aarch64-apple-darwin
             libc: darwin
-            needs_qemu: false
     steps:
       - name: Checkout MSM 仓库
         uses: actions/checkout@v4
@@ -395,12 +375,6 @@ jobs:
             rm -rf mdns-cache mdns-out
           fi
           echo "reused=false" >> "$GITHUB_OUTPUT"
-
-      - name: 设置 QEMU（ARMv7 mdns 编译）
-        if: steps.reuse_cache.outputs.reused != 'true' && matrix.needs_qemu
-        uses: docker/setup-qemu-action@v3
-        with:
-          platforms: arm
 
       - name: 设置 Docker Buildx（Linux mdns 编译）
         if: steps.reuse_cache.outputs.reused != 'true' && matrix.goos == 'linux'
@@ -560,20 +534,6 @@ jobs:
             goarch: arm64
             libc: musl
             mdns_target: linux-arm64-musl
-          - target: linux-armv7
-            runs_on: ubuntu-24.04
-            goos: linux
-            goarch: arm
-            goarm: "7"
-            libc: glibc
-            mdns_target: linux-armv7
-          - target: linux-armv7-musl
-            runs_on: ubuntu-24.04
-            goos: linux
-            goarch: arm
-            goarm: "7"
-            libc: musl
-            mdns_target: linux-armv7-musl
           - target: darwin-amd64
             runs_on: macos-15-intel
             goos: darwin
@@ -895,7 +855,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [linux-amd64-musl, linux-arm64-musl, linux-armv7-musl]
+        target: [linux-amd64-musl, linux-arm64-musl]
     steps:
       - name: Checkout 当前仓库（msm-wiki）用于 OpenWrt 打包
         uses: actions/checkout@v4
@@ -959,17 +919,10 @@ jobs:
             platform: linux/amd64
             source_target: linux-amd64-musl
             runs_on: ubuntu-24.04
-            needs_qemu: false
           - arch: arm64
             platform: linux/arm64
             source_target: linux-arm64-musl
             runs_on: ubuntu-24.04-arm
-            needs_qemu: false
-          - arch: armv7
-            platform: linux/arm/v7
-            source_target: linux-armv7-musl
-            runs_on: ubuntu-24.04
-            needs_qemu: true
     steps:
       - name: Checkout 当前仓库（msm-wiki）
         uses: actions/checkout@v4
@@ -991,12 +944,6 @@ jobs:
           mkdir -p "binaries/${TARGET_PLATFORM}"
           tar -xzf "dist/msm-${VERSION}-${SOURCE_TARGET}.tar.gz" -C "binaries/${TARGET_PLATFORM}"
           ls -lh "binaries/${TARGET_PLATFORM}/msm"
-
-      - name: 设置 QEMU
-        if: matrix.needs_qemu
-        uses: docker/setup-qemu-action@v3
-        with:
-          platforms: arm
 
       - name: 设置 Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -1097,7 +1044,7 @@ jobs:
             '[安装、架构选择与校验说明](https://doc.msmbox.net/zh/guide/install-openwrt.html)' \
             '' \
             '<details>' \
-            '<summary><b>下载 OpenWrt 软件包（x86_64 / ARM64 / ARMv7）</b></summary>' \
+            '<summary><b>下载 OpenWrt 软件包（x86_64 / ARM64）</b></summary>' \
             '' \
             '| 文件 | 格式 |' \
             '|------|------|')"
@@ -1126,7 +1073,7 @@ jobs:
             '专为 RouterOS v7 `/container` 定制的精简 Alpine + 静态 musl 容器镜像包（标准经典 Docker v1.2 格式，无 OCI 索引兼容问题），直接上传到外接盘即可导入。' \
             '' \
             '<details>' \
-            '<summary><b>下载 RouterOS 容器离线包（AMD64 / ARM64 / ARMv7）</b></summary>' \
+            '<summary><b>下载 RouterOS 容器离线包（AMD64 / ARM64）</b></summary>' \
             '' \
             '| 架构 | 适用机型 | 文件 |' \
             '|------|------|------|')"
@@ -1142,10 +1089,6 @@ jobs:
               *-routeros-arm64.tar)
                 ros_arch="**arm64**"
                 ros_desc="RB5009 / CCR2004 / CCR2116 / hAP ax"
-                ;;
-              *-routeros-armv7.tar)
-                ros_arch="**armv7**"
-                ros_desc="RB4011 / hAP ac / L009"
                 ;;
             esac
             ROUTEROS_SECTION="${ROUTEROS_SECTION}
@@ -1330,10 +1273,8 @@ jobs:
             | **amd64-musl-v3** | [`msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl-v3.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-amd64-musl-v3.tar.gz) | 静态优化版（需 AVX2） |
             | **arm64** | [`msm-${{ needs.prepare.outputs.version }}-linux-arm64.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-arm64.tar.gz) | ARM 64位（glibc ≥ 2.34） |
             | **arm64-musl** | [`msm-${{ needs.prepare.outputs.version }}-linux-arm64-musl.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-arm64-musl.tar.gz) | ARM 64位静态版（Alpine / 旧 glibc） |
-            | **armv7** | [`msm-${{ needs.prepare.outputs.version }}-linux-armv7.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-armv7.tar.gz) | ARM 32位 (v7，glibc ≥ 2.34) |
-            | **armv7-musl** | [`msm-${{ needs.prepare.outputs.version }}-linux-armv7-musl.tar.gz`](https://github.com/msm9527/msm-wiki/releases/download/${{ needs.prepare.outputs.version }}/msm-${{ needs.prepare.outputs.version }}-linux-armv7-musl.tar.gz) | ARM 32位静态版 (v7，Alpine / OpenWrt) |
 
-            > **💡 提示：** amd64-v3 版本针对较新的 CPU 进行了优化（需要支持 AVX、AVX2 等指令集），性能更好但兼容性较低。glibc 版本要求系统 glibc ≥ 2.34；旧系统（如 Debian 11 / Ubuntu 20.04 / CentOS 7）与 Alpine 请使用 `-musl` 静态版（一键安装脚本会自动识别）。
+            > **💡 提示：** amd64-v3 版本针对较新的 CPU 进行了优化（需要支持 AVX、AVX2 等指令集），性能更好但兼容性较低。glibc 版本要求系统 glibc ≥ 2.34；旧系统（如 Debian 11 / Ubuntu 20.04 / CentOS 7）与 Alpine 请使用 `-musl` 静态版（一键安装脚本会自动识别）。3.0 起仅支持 64 位架构（不再支持 32 位 ARM）。
 
             </details>
 
@@ -1600,7 +1541,7 @@ jobs:
           VERSION="${{ needs.prepare.outputs.version }}"
 
           # 创建目录结构 binaries/{platform}/msm
-          mkdir -p binaries/linux/amd64 binaries/linux/arm64 binaries/linux/arm/v7
+          mkdir -p binaries/linux/amd64 binaries/linux/arm64
 
           # 解压并复制各架构的二进制文件
           echo "准备 linux/amd64 二进制..."
@@ -1608,9 +1549,6 @@ jobs:
 
           echo "准备 linux/arm64 二进制..."
           tar -xzf "dist/msm-${VERSION}-linux-arm64/msm-${VERSION}-linux-arm64.tar.gz" -C binaries/linux/arm64
-
-          echo "准备 linux/arm/v7 二进制..."
-          tar -xzf "dist/msm-${VERSION}-linux-armv7/msm-${VERSION}-linux-armv7.tar.gz" -C binaries/linux/arm/v7
 
           # 验证文件结构
           echo "验证二进制文件:"
@@ -1635,7 +1573,7 @@ jobs:
           file: ./Dockerfile.binary
           build-args: |
             MSM_DOCKER_CLI_IMAGE=${{ steps.docker_cli.outputs.image || 'docker:29.6.2-cli@sha256:be132a9f282288de4afaf63379dff75711fda0147c6b72a9df44e51841402144' }}
-          platforms: linux/amd64,linux/arm64,linux/arm/v7
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: msmbox/msm:${{ needs.prepare.outputs.version }},msmbox/msm:${{ needs.prepare.outputs.docker_channel_tag }}
           labels: |
@@ -1696,7 +1634,6 @@ jobs:
           echo "支持的架构:"
           echo "  - linux/amd64"
           echo "  - linux/arm64"
-          echo "  - linux/arm/v7"
           echo ""
           echo "注意: Docker 镜像使用标准 amd64 版本，amd64-v3 优化版仅作为独立二进制文件提供"
           echo ""

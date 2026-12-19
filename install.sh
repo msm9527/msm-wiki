@@ -208,18 +208,15 @@ detect_arch() {
         aarch64|arm64)
             echo "arm64"
             ;;
-        armv7l|armv7)
-            echo "armv7"
-            ;;
-        armv6l|armv6|armv5*)
+        armv7l|armv7|armv6l|armv6|armv5*)
             print_error "不支持的系统架构: $arch"
-            print_info "MSM 3.x 内置 Rust mdns 仅支持 amd64、arm64 和 armv7（不支持 ARMv6/ARMv5）"
-            print_info "老旧 ARMv6 设备请下载 2.x 历史版本发布包"
+            print_info "MSM 3.x 仅支持 64 位架构（amd64 / arm64），不再支持 32 位 ARM"
+            print_info "32 位 ARM 设备请下载 2.x 历史版本发布包"
             exit 1
             ;;
         *)
             print_error "不支持的系统架构: $arch"
-            print_info "目前仅支持 amd64、arm64 和 armv7 架构"
+            print_info "目前仅支持 amd64 和 arm64 架构"
             exit 1
             ;;
     esac

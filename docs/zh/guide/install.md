@@ -14,9 +14,9 @@ MSM 是自托管管理平台。请仅用于自有或已获明确授权的设备�
 | macOS 主机（macOS 26+） | [macOS 安装](/zh/guide/install-macos) | 原生 SwiftUI 桌面应用（多服务器 + LaunchDaemon）或 CLI 版 |
 | OpenWrt 路由器 | [OpenWrt 安装](/zh/guide/install-openwrt) | 原生 `.ipk` / `.apk` + LuCI 插件 + procd 服务 |
 | Alpine Linux | [Alpine 安装](/zh/guide/install-alpine) | musl 静态二进制 + `msm service install --manager openrc` |
-| Docker 环境 | [Docker 安装](/zh/guide/docker) | 多架构容器镜像 `msmbox/msm`（支持 amd64/arm64/arm/v7） |
+| Docker 环境 | [Docker 安装](/zh/guide/docker) | 多架构容器镜像 `msmbox/msm`（支持 amd64/arm64） |
 | 远端 Docker 子节点 | [Docker 管理](/zh/guide/docker-center#独立-agent-子节点) | 独立轻量镜像 `msmbox/msm-agent` 或静态二进制 |
-| MikroTik RouterOS 容器 | [Docker 安装](/zh/guide/docker#mikrotik-routeros-v7-容器离线包-tar) | 随版本发布提供 `amd64` / `arm64` / `armv7` 离线容器 `.tar` 包 |
+| MikroTik RouterOS 容器 | [Docker 安装](/zh/guide/docker#mikrotik-routeros-v7-容器离线包-tar) | 随版本发布提供 `amd64` / `arm64` 离线容器 `.tar` 包 |
 | PanaBit 网关 | [正式版发布](/zh/guide/releases) | 随版本发布提供 `.apx` 应用包 |
 | 浏览器伴随扩展 | [浏览器助手（MSM Assistant）](/zh/guide/assistant) | Chrome / Edge / Firefox 三平台扩展（可选） |
 

@@ -26,7 +26,6 @@ import tarfile
 ARCH_SPECS = {
     "amd64": {"docker_arch": "amd64", "variant": None, "elf_class": 2, "elf_machine": 62},
     "arm64": {"docker_arch": "arm64", "variant": None, "elf_class": 2, "elf_machine": 183},
-    "armv7": {"docker_arch": "arm", "variant": "v7", "elf_class": 1, "elf_machine": 40},
 }
 
 

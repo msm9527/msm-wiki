@@ -260,7 +260,7 @@ test('release summary code has a dedicated pull request validation workflow', ()
   assert.match(source, /node-version: '24'/)
 })
 
-test('3.x releases cache mdns by dns/ source digest, pass explicit libc, and build all full-platform targets without armv6', () => {
+test('3.x releases cache mdns by dns/ source digest, pass explicit libc, and build all 64-bit platform targets without 32-bit arm', () => {
   for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
     const mdnsJob = source.slice(source.indexOf('\n  mdns:\n'), source.indexOf('\n  build:\n'))
@@ -272,12 +272,13 @@ test('3.x releases cache mdns by dns/ source digest, pass explicit libc, and bui
     assert.match(mdnsJob, /key: mdns-v2-\$\{\{ matrix\.mdns_target \}\}-\$\{\{ needs\.prepare\.outputs\.mdns_toolchain \}\}-\$\{\{ needs\.prepare\.outputs\.mdns_core_source_sha256 \}\}-\$\{\{ needs\.prepare\.outputs\.mdns_cargo_lock_sha256 \}\}/)
     assert.match(mdnsJob, /python3 msm-wiki\/scripts\/prepare-mdns-cache\.py restamp/)
     assert.match(mdnsJob, /--file Dockerfile\.mdns-release/)
-    assert.match(mdnsJob, /mdns_target: linux-armv7-musl/)
-    assert.match(buildJob, /target: linux-armv7-musl/)
+    assert.match(mdnsJob, /mdns_target: linux-arm64-musl/)
+    assert.match(buildJob, /target: linux-arm64-musl/)
     assert.match(buildJob, /MSM_TARGET_LIBC: \$\{\{ matrix\.libc \}\}/)
     assert.match(buildJob, /MSM_SOURCE_SHA: \$\{\{ needs\.prepare\.outputs\.commit_sha \}\}/)
     assert.match(buildJob, /MSM_RELEASE_MDNS_BINARY/)
-    assert.doesNotMatch(buildJob, /linux-armv6/)
+    assert.doesNotMatch(mdnsJob, /linux-armv7|linux-armv6|setup-qemu-action/)
+    assert.doesNotMatch(buildJob, /linux-armv7|linux-armv6/)
   }
 })
 
@@ -289,7 +290,7 @@ test('OpenWrt and RouterOS packaging are mandatory in both stable and Beta and r
     const release = source.slice(source.indexOf('\n  release:\n'), source.indexOf('\n  docker:\n'))
 
     assert.match(openwrt, /needs: \[prepare, build\]/)
-    assert.match(openwrt, /target: \[linux-amd64-musl, linux-arm64-musl, linux-armv7-musl\]/)
+    assert.match(openwrt, /target: \[linux-amd64-musl, linux-arm64-musl\]/)
     assert.match(openwrt, /name: msm-\$\{\{ needs\.prepare\.outputs\.version \}\}-\$\{\{ matrix\.target \}\}/)
     assert.match(openwrt, /python3 \.github\/openwrt\/build-packages\.py[\s\S]*?--format all/)
     assert.match(openwrt, /dist\/openwrt\/\*\.ipk\n\s+dist\/openwrt\/\*\.apk/)
@@ -299,7 +300,7 @@ test('OpenWrt and RouterOS packaging are mandatory in both stable and Beta and r
     assert.match(routeros, /needs: \[prepare, build\]/)
     assert.match(routeros, /source_target: linux-amd64-musl/)
     assert.match(routeros, /source_target: linux-arm64-musl/)
-    assert.match(routeros, /source_target: linux-armv7-musl/)
+    assert.doesNotMatch(routeros, /linux-armv7|setup-qemu-action/)
     assert.match(routeros, /--file \.\/Dockerfile\.routeros/)
     assert.match(routeros, /python3 scripts\/export-routeros-tar\.py convert/)
     assert.match(routeros, /python3 scripts\/export-routeros-tar\.py verify/)
@@ -336,7 +337,6 @@ function withReleaseFixture(workflow, callback) {
     `msm-${version}-linux-amd64-panabit.apx`,
     `msm-${version}-routeros-amd64.tar`,
     `msm-${version}-routeros-arm64.tar`,
-    `msm-${version}-routeros-armv7.tar`,
     `msm_${ipkVersion}-r1_x86_64.ipk`,
     `msm-${apkVersion}-r1_x86_64.apk`,
     `msm_${ipkVersion}-r1_aarch64_generic.ipk`,

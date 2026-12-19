@@ -96,9 +96,9 @@ test('Dockerfile.routeros defines a lean Alpine static-musl RouterOS container w
   assert.doesNotMatch(dockerfile, /FROM\s+.*docker.*cli|COPY\s+--from=docker-cli|Mihomo/u);
 });
 
-test('export-routeros-tar converts OCI-hybrid Buildx output into classic Docker v1.2 tar for all RouterOS arches', (t) => {
+test('export-routeros-tar converts OCI-hybrid Buildx output into classic Docker v1.2 tar for all 64-bit RouterOS arches', (t) => {
   const dir = scratch(t);
-  for (const arch of ['amd64', 'arm64', 'armv7']) {
+  for (const arch of ['amd64', 'arm64']) {
     const rawTar = path.join(dir, `raw-${arch}.tar`);
     const outTar = path.join(dir, `msm-3.0.0-routeros-${arch}.tar`);
     makeFixtureBuildxTar(rawTar, arch);

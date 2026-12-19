@@ -122,12 +122,12 @@ test('installers accept 3.x Linux single-binary, macOS mdns companion, and legac
   }
 });
 
-test('installers auto-select static musl when glibc < 2.34, respect MSM_FORCE_LIBC, and reject ARMv6', () => {
+test('installers auto-select static musl when glibc < 2.34, respect MSM_FORCE_LIBC, and reject 32-bit ARM', () => {
   for (const script of scripts) {
     assert.equal(callFunction(script, 'detect_arch x86_64'), 'amd64');
     assert.equal(callFunction(script, 'detect_arch aarch64'), 'arm64');
-    assert.equal(callFunction(script, 'detect_arch armv7l'), 'armv7');
-    assert.throws(() => callFunction(script, 'detect_arch armv6l'), /ARMv6/);
+    assert.throws(() => callFunction(script, 'detect_arch armv7l'), /32 位 ARM/);
+    assert.throws(() => callFunction(script, 'detect_arch armv6l'), /32 位 ARM/);
 
     for (const oldGlibc of ['2.17', '2.28', '2.31', '2.33']) {
       assert.equal(callFunction(script, `select_linux_libc_for_glibc ${oldGlibc}`), 'musl');

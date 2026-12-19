@@ -226,7 +226,6 @@ ss -lntup | grep ':53 '
 | --- | --- | --- |
 | `amd64` | CHR / x86_64 软路由 | `msm-<版本>-routeros-amd64.tar` |
 | `arm64` | RB5009 / CCR2004 / CCR2116 / hAP ax | `msm-<版本>-routeros-arm64.tar` |
-| `armv7` | RB4011 / hAP ac / L009 | `msm-<版本>-routeros-armv7.tar` |
 
 快速导入示例（建议将文件与 `root-dir` 放在外接 `ext4` 磁盘，避免耗尽路由器内置闪存）：
 
@@ -248,11 +247,12 @@ ss -lntup | grep ':53 '
 
 ## 支持的架构
 
-MSM 官方多架构镜像（`msmbox/msm` 与 `msmbox/msm-agent`）当前支持：
+MSM 3.x 官方主镜像（`msmbox/msm`）当前支持 64 位架构：
 
 - `linux/amd64`
 - `linux/arm64`
-- `linux/arm/v7`
+
+（独立子节点镜像 `msmbox/msm-agent` 额外兼容 `linux/arm/v7`。）
 
 Docker 会按宿主架构自动选择匹配清单。如需在非容器环境中部署上述架构，也可参考 [Linux 安装](/zh/guide/install-linux) 或 [OpenWrt 安装](/zh/guide/install-openwrt) 获取静态二进制或软件包。
 

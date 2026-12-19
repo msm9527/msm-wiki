@@ -56,8 +56,8 @@ test('stamp-native, verify, and restamp reuse cached mdns across commits and ver
   for (const [target, glibcMin, dynamic] of [
     ['linux-amd64', '2.34', true],
     ['linux-amd64-musl', 'none', false],
+    ['linux-arm64', '2.34', true],
     ['linux-arm64-musl', 'none', false],
-    ['linux-armv7-musl', 'none', false],
     ['darwin-amd64', 'none', false],
     ['darwin-arm64', 'none', false],
   ]) {

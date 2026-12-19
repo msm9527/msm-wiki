@@ -31,8 +31,6 @@ TARGET_SPECS = {
     "linux-amd64-musl": ("linux/amd64", "x86_64-unknown-linux-musl", "musl", "jemalloc,portable-roots"),
     "linux-arm64": ("linux/arm64", "aarch64-unknown-linux-gnu", "glibc", "jemalloc,platform-roots,systemd"),
     "linux-arm64-musl": ("linux/arm64", "aarch64-unknown-linux-musl", "musl", "jemalloc,portable-roots"),
-    "linux-armv7": ("linux/arm/v7", "armv7-unknown-linux-gnueabihf", "glibc", "jemalloc,platform-roots,systemd"),
-    "linux-armv7-musl": ("linux/arm/v7", "armv7-unknown-linux-musleabihf", "musl", "jemalloc,portable-roots"),
     "darwin-amd64": ("darwin/amd64", "x86_64-apple-darwin", "darwin", "jemalloc,platform-roots,systemd"),
     "darwin-arm64": ("darwin/arm64", "aarch64-apple-darwin", "darwin", "jemalloc,platform-roots,systemd"),
 }
@@ -130,7 +128,6 @@ def validate_binary_header(binary_path: Path, target_key: str) -> None:
         expected = {
             "linux/amd64": (2, 62),
             "linux/arm64": (2, 183),
-            "linux/arm/v7": (1, 40),
         }[platform]
         elf_class, machine = data[4], struct.unpack_from("<H", data, 18)[0]
         if (elf_class, machine) != expected:

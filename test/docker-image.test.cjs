@@ -37,18 +37,19 @@ test('binary image contains the managed networking runtime', () => {
   assert.doesNotMatch(dockerfile, /EXPOSE [^\n]*\b6666\b/)
 })
 
-test('release image jobs enable QEMU before Buildx', () => {
+test('release image jobs enable QEMU before Buildx and publish 64-bit platforms only', () => {
   for (const workflow of workflows) {
     const source = fs.readFileSync(path.join(root, workflow), 'utf8')
-    const qemu = source.indexOf('uses: docker/setup-qemu-action@v3')
-    const buildx = source.indexOf('uses: docker/setup-buildx-action@v3')
+    const docker = source.slice(source.indexOf('\n  docker:\n'), source.indexOf('\n  upload:\n'))
+    const qemu = docker.indexOf('uses: docker/setup-qemu-action@v3')
+    const buildx = docker.indexOf('uses: docker/setup-buildx-action@v3')
 
-    assert.notEqual(qemu, -1, `${workflow} must configure QEMU`)
-    assert.notEqual(buildx, -1, `${workflow} must configure Buildx`)
-    assert.ok(qemu < buildx, `${workflow} must configure QEMU before Buildx`)
-    assert.match(source, /file: \.\/Dockerfile\.binary/)
-    assert.match(source, /platforms: linux\/amd64,linux\/arm64,linux\/arm\/v7/)
-    assert.doesNotMatch(source, /platforms: [^\n]*linux\/arm\/v6/)
+    assert.notEqual(qemu, -1, `${workflow} docker job must configure QEMU`)
+    assert.notEqual(buildx, -1, `${workflow} docker job must configure Buildx`)
+    assert.ok(qemu < buildx, `${workflow} docker job must configure QEMU before Buildx`)
+    assert.match(docker, /file: \.\/Dockerfile\.binary/)
+    assert.match(docker, /platforms: linux\/amd64,linux\/arm64\b/)
+    assert.doesNotMatch(docker, /platforms: [^\n]*linux\/arm\/v[67]/)
   }
 })
 

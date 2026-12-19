@@ -29,10 +29,9 @@ free -m
 | --- | --- | --- |
 | Intel / AMD 64 位软路由 | `x86_64` | Linux amd64-musl，兼容基础 x86-64 指令集 |
 | ARM64 路由器、开发板 | `aarch64_generic`、`aarch64_cortex-a53`、`aarch64_cortex-a72` | Linux arm64-musl |
-| ARMv7 设备 | `arm_cortex-a7_neon-vfpv4`、`arm_cortex-a9_vfpv3-d16`、`arm_cortex-a9_neon`、`arm_cortex-a15_neon-vfpv4` | Linux armv7-musl |
 | LuCI 插件 | `all` | 所有受支持架构通用 |
 
-没有匹配架构时，不要通过强制架构参数安装其他 CPU 的包。MSM 3.x 内置 Rust `mdns` 不再提供 ARMv6、MIPS 或 32 位 x86 软件包（老旧 ARMv6 设备请使用 2.x 历史版本）。
+没有匹配架构时，不要通过强制架构参数安装其他 CPU 的包。MSM 3.x 内置 Rust `mdns` 仅支持 64 位架构，不再提供 32 位 ARM（ARMv7/ARMv6）、MIPS 或 32 位 x86 软件包（老旧 32 位设备请使用 2.x 历史版本）。
 
 程序使用静态 Go 构建，不依赖 glibc。安装后，数据库和下载的 DNS / 代理内核仍需要额外的持久化空间；小容量闪存设备可以先准备外接存储，再配置数据目录。
 
