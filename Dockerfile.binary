@@ -2,8 +2,8 @@
 ARG MSM_DOCKER_CLI_IMAGE=docker:29.6.2-cli@sha256:be132a9f282288de4afaf63379dff75711fda0147c6b72a9df44e51841402144
 FROM ${MSM_DOCKER_CLI_IMAGE} AS docker-cli
 
-# 整理发布归档，最终镜像只复制一份主程序和随附声明。
-FROM debian:13.6-slim@sha256:020c0d20b9880058cbe785a9db107156c3c75c2ac944a6aa7ab59f2add76a7bd AS release-payload
+# 在构建机原生架构整理发布归档（避免 arm64 阶段走 QEMU），最终镜像只复制一份主程序和随附声明。
+FROM --platform=$BUILDPLATFORM debian:13.6-slim@sha256:020c0d20b9880058cbe785a9db107156c3c75c2ac944a6aa7ab59f2add76a7bd AS release-payload
 ARG TARGETPLATFORM
 COPY binaries/${TARGETPLATFORM}/ /tmp/msm-release/
 RUN set -eu; \
@@ -24,8 +24,11 @@ FROM debian:13.6-slim@sha256:020c0d20b9880058cbe785a9db107156c3c75c2ac944a6aa7ab
 
 ARG TARGETPLATFORM
 
-# 安装运行依赖、网络诊断工具与 Tunnel/Mesh 动态库，并移除不需要的 perl-base。
-RUN export DEBIAN_FRONTEND=noninteractive && \
+# 安装运行依赖、网络诊断工具与 Tunnel/Mesh 动态库，移除不需要的 perl-base 与冗余文档并在构建期校验命令可用性。
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    set -eu && \
+    export DEBIAN_FRONTEND=noninteractive && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
     bash \
@@ -52,18 +55,16 @@ RUN export DEBIAN_FRONTEND=noninteractive && \
     wireguard-go \
     wireguard-tools \
     && apt-get purge -y --allow-remove-essential perl-base \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN set -eu; \
-    for command in bash ip sysctl iptables ip6tables nft wg wg-quick wireguard-go resolvconf; do \
+    && apt-get autoremove --purge -y \
+    && rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/info/* /var/tmp/* /tmp/* \
+    && for command in bash ip sysctl iptables ip6tables nft wg wg-quick wireguard-go resolvconf; do \
       command -v "${command}" >/dev/null || { echo "missing runtime command: ${command}" >&2; exit 1; }; \
-    done; \
-    wg --version >/dev/null; \
-    bash "$(command -v wg-quick)" --help >/dev/null
+    done \
+    && wg --version >/dev/null \
+    && bash "$(command -v wg-quick)" --help >/dev/null \
+    && mkdir -p /opt/msm /var/log/msm /usr/share/doc/msm
 
-RUN mkdir -p /opt/msm /var/log/msm
-
-# TARGETPLATFORM 格式: linux/amd64, linux/arm64, linux/arm/v7
+# TARGETPLATFORM 格式: linux/amd64, linux/arm64
 COPY --from=release-payload /usr/local/bin/msm /usr/local/bin/msm
 COPY --from=release-payload /usr/share/doc/msm/ /usr/share/doc/msm/
 COPY --from=docker-cli /usr/local/bin/docker /usr/local/bin/docker
@@ -76,7 +77,7 @@ WORKDIR /opt/msm
 # 暴露端口
 # 7777: MSM Web 管理界面
 # 7778: 可选 gRPC 接口
-# 53: DNS (MosDNS) - UDP 和 TCP
+# 53: DNS (内置 Rust mdns) - UDP 和 TCP
 # 1053: DNS 备用端口
 # 7890: HTTP 代理 (SingBox/Clash)
 # 7891: SOCKS5 代理 (SingBox/Clash)
@@ -84,11 +85,12 @@ WORKDIR /opt/msm
 # 80/443: Edge 内置反向代理网关
 EXPOSE 7777 7778 53/tcp 53/udp 1053 7890 7891 7892 80 443
 
-ENV JWT_SECRET="" \
-    MSM_PORT="7777" \
+ENV MSM_PORT="7777" \
     MSM_CONFIG_DIR="/opt/msm" \
     MSM_DOCKER="1" \
     TZ="Asia/Shanghai"
+
+STOPSIGNAL SIGTERM
 
 # 健康检查（兼容 HTTP 与启用管理面板 HTTPS 两种模式）
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \

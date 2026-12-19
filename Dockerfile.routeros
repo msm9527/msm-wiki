@@ -23,7 +23,8 @@ FROM alpine:3.23
 
 ARG TARGETPLATFORM
 
-RUN apk add --no-cache \
+RUN set -eu; \
+    apk add --no-cache \
       bash \
       ca-certificates \
       curl \
@@ -35,13 +36,12 @@ RUN apk add --no-cache \
       nftables \
       procps \
       tzdata \
-      wireguard-tools
-
-RUN set -eu; \
+      wireguard-tools; \
+    rm -rf /usr/share/man/* /usr/share/doc/* /tmp/* /var/tmp/*; \
     for command in bash ip iptables ip6tables nft curl wg; do \
       command -v "${command}" >/dev/null || { echo "missing runtime command: ${command}" >&2; exit 1; }; \
     done; \
-    mkdir -p /opt/msm /var/log/msm
+    mkdir -p /opt/msm /var/log/msm /usr/share/doc/msm
 
 COPY --from=release-payload /usr/local/bin/msm /usr/local/bin/msm
 COPY --from=release-payload /usr/share/doc/msm/ /usr/share/doc/msm/
@@ -60,11 +60,12 @@ WORKDIR /opt/msm
 
 EXPOSE 7777 7778 53/tcp 53/udp 1053 7890 7891 7892 80 443
 
-ENV JWT_SECRET="" \
-    MSM_PORT="7777" \
+ENV MSM_PORT="7777" \
     MSM_CONFIG_DIR="/opt/msm" \
     MSM_DOCKER="1" \
     MSM_ROUTEROS_CONTAINER="1" \
     TZ="Asia/Shanghai"
+
+STOPSIGNAL SIGTERM
 
 ENTRYPOINT ["/usr/local/bin/msm-entrypoint"]
