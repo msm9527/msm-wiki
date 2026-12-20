@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+. /etc/PG.conf
+
+APPNAME="msm"
+WORKDIR="${DATAPATH}/${APPNAME}"
+
+# Remove only the extracted binary on standard App Store uninstall;
+# preserve user configs and database under ${WORKDIR} for safe reinstall.
+rm -f "${WORKDIR}/bin/msm" "${WORKDIR}/bin/msm.new" "${WORKDIR}/msm.pid"
+
+exit 0

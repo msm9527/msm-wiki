@@ -1,35 +1,79 @@
-<div class="layui-tab layui-tab-brief paui--tab" lay-filter="menu_msm">
-  <ul class="layui-tab-title paui-bg-white">
-    <li class="paui-msm-page-li">控制台</li>
-    <li class="paui-msm-page-li">日志</li>
-  </ul>
-  <div class="layui-tab-content">
-    <div class="layui-tab-item paui-msm-page-item"></div>
-    <div class="layui-tab-item paui-msm-page-item"></div>
+<style>
+.msm-pa-shell {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1e293b;
+  background: #f4f6f9;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.msm-pa-shell * {
+  box-sizing: border-box;
+}
+.msm-pa-shell .layui-tab {
+  margin: 0;
+}
+.msm-pa-shell .layui-tab-title {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 20px;
+  height: 46px;
+}
+.msm-pa-shell .layui-tab-title li {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  line-height: 46px;
+  padding: 0 18px;
+  transition: color 0.15s ease;
+}
+.msm-pa-shell .layui-tab-title .layui-this {
+  color: #1d4ed8;
+}
+.msm-pa-shell .layui-tab-title .layui-this:after {
+  height: 47px;
+  border-bottom: 2px solid #2563eb;
+}
+.msm-pa-shell .layui-tab-content {
+  padding: 18px 20px 24px;
+}
+</style>
+
+<div class="msm-pa-shell">
+  <div class="layui-tab layui-tab-brief paui--tab" lay-filter="menu_msm">
+    <ul class="layui-tab-title">
+      <li class="paui-msm-page-li">服务总览</li>
+      <li class="paui-msm-page-li">运行日志</li>
+    </ul>
+    <div class="layui-tab-content">
+      <div class="layui-tab-item paui-msm-page-item"></div>
+      <div class="layui-tab-item paui-msm-page-item"></div>
+    </div>
   </div>
 </div>
 
 <script>
 layui.use(function(){
-    var $ = layui.$,
-    laytpl = layui.laytpl,
-    element = layui.element;
+  var $ = layui.$,
+      laytpl = layui.laytpl,
+      element = layui.element;
 
-    var page_target = ['server_config', 'server_log'];
+  var page_target = ['server_config', 'server_log'];
 
-    element.on('tab(menu_msm)', function(obj){
-        var page = '/html/App/msm/' + page_target[obj.index] + '.html';
-        var dobj = $(".paui-msm-page-item").eq(obj.index);
+  element.on('tab(menu_msm)', function(obj){
+    var page = '/html/App/msm/' + page_target[obj.index] + '.html';
+    var dobj = $(".paui-msm-page-item").eq(obj.index);
 
-        paui_clear_interval();
-        g_Intervaltimer = [];
-        dobj.html("");
+    if (typeof paui_clear_interval === 'function') {
+      paui_clear_interval();
+    }
+    g_Intervaltimer = [];
+    dobj.html("");
 
-        pa_get_html(page, function(tpl){
-            dobj.html(laytpl(tpl).render({}))
-        });
+    pa_get_html(page, function(tpl){
+      dobj.html(laytpl(tpl).render({}));
     });
+  });
 
-    $(".paui-msm-page-li").eq(0).click();
+  $(".paui-msm-page-li").eq(0).click();
 });
 </script>

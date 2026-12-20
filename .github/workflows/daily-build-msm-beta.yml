@@ -550,14 +550,14 @@ jobs:
           token: ${{ secrets.MSM_REPO_TOKEN }}
 
       - name: Checkout 当前仓库（msm-wiki）用于派网 APX 模板
-        if: matrix.target == 'linux-amd64' || matrix.target == 'linux-arm64'
+        if: matrix.target == 'linux-amd64-musl' || matrix.target == 'linux-arm64-musl'
         continue-on-error: true
         uses: actions/checkout@v4
         with:
           path: msm-wiki
 
       - name: 检测派网 APX 构建器
-        if: matrix.target == 'linux-amd64' || matrix.target == 'linux-arm64'
+        if: matrix.target == 'linux-amd64-musl' || matrix.target == 'linux-arm64-musl'
         id: panabit_builder
         shell: bash
         run: |
@@ -756,18 +756,19 @@ jobs:
           rm -rf dist/msm dist/mdns dist/mdns.sha256 dist/mdns.manifest dist/Resources
 
       - name: 生成派网 APX 安装包
-        if: (matrix.target == 'linux-amd64' || matrix.target == 'linux-arm64') && steps.panabit_builder.outputs.available == 'true'
-        continue-on-error: true
+        if: (matrix.target == 'linux-amd64-musl' || matrix.target == 'linux-arm64-musl') && steps.panabit_builder.outputs.available == 'true'
         shell: bash
         run: |
           set -euo pipefail
           VERSION="${{ needs.prepare.outputs.version }}"
-          INPUT_TARBALL="dist/msm-${VERSION}-${{ matrix.target }}.tar.gz"
-          OUTPUT_APX="dist/msm-${VERSION}-${{ matrix.target }}-panabit.apx"
+          RAW_TARGET="${{ matrix.target }}"
+          APX_TARGET="${RAW_TARGET%-musl}"
+          INPUT_TARBALL="dist/msm-${VERSION}-${RAW_TARGET}.tar.gz"
+          OUTPUT_APX="dist/msm-${VERSION}-${APX_TARGET}-panabit.apx"
 
           bash msm-wiki/.github/panabit/build-apx.sh \
             "${VERSION}" \
-            "${{ matrix.target }}" \
+            "${APX_TARGET}" \
             "${INPUT_TARBALL}" \
             "${OUTPUT_APX}"
 
@@ -788,13 +789,12 @@ jobs:
           if-no-files-found: error
 
       - name: 上传构建产物 (派网 APX)
-        if: (matrix.target == 'linux-amd64' || matrix.target == 'linux-arm64') && steps.panabit_builder.outputs.available == 'true'
-        continue-on-error: true
+        if: (matrix.target == 'linux-amd64-musl' || matrix.target == 'linux-arm64-musl') && steps.panabit_builder.outputs.available == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: msm-${{ needs.prepare.outputs.version }}-${{ matrix.target }}-panabit
-          path: dist/msm-${{ needs.prepare.outputs.version }}-${{ matrix.target }}-panabit.apx
-          if-no-files-found: ignore
+          path: dist/msm-${{ needs.prepare.outputs.version }}-*-panabit.apx
+          if-no-files-found: error
 
   frontend:
     name: 构建前端资源（单次构建供全平台复用）
@@ -1139,11 +1139,11 @@ jobs:
             case "${base}" in
               *linux-amd64-panabit.apx)
                 arch="**amd64**"
-                desc="派网 x86_64 安装包"
+                desc="派网 x86_64 安装包（musl 静态版，兼容 glibc 2.31+）"
                 ;;
               *linux-arm64-panabit.apx)
                 arch="**arm64**"
-                desc="派网 ARM64 安装包"
+                desc="派网 ARM64 安装包（musl 静态版）"
                 ;;
             esac
             SECTION="${SECTION}
@@ -1153,9 +1153,9 @@ jobs:
           SECTION="${SECTION}
 
           **说明：**
-          1. \`.apx\` 安装后会在派网页面中提供 MSM 控制入口
-          2. 实际管理界面由派网入口页跳转到 MSM 自身 Web 控制台
-          3. 如果派网设备已有服务占用目标端口，请先处理端口冲突
+          1. \`.apx\` 通过派网「应用商店 → 安装升级」离线上传安装，程序与数据自动落盘到 \`/usr/panalog/msm\`（不占内存盘），重复上传新版可无损覆盖升级
+          2. 派网内嵌页提供服务启停、健康状态与日志排查入口，完整管理与派网主路由一键接管在 MSM Web 控制台完成
+          3. 如目标端口被其他服务占用，请在 \`/usr/panalog/msm/configs/app.yaml\` 调整监听端口后重启
 
           </details>"
 

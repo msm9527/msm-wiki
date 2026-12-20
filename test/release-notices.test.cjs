@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
+const zlib = require('node:zlib')
 const { execFileSync } = require('node:child_process')
 const test = require('node:test')
 
@@ -31,7 +32,8 @@ test('APX packages preserve upstream notices and remain compatible with old arch
     const output = path.join(temp, 'release.apx')
     execFileSync('tar', ['-czf', archive, '-C', payload, 'msm', ...(notices ? documents : [])])
     execFileSync('bash', [path.join(root, '.github/panabit/build-apx.sh'), 'beta-2.0.6', 'linux-amd64', archive, output])
-    assert.equal(execFileSync('tar', ['-xOzf', output, './bin/msm'], { encoding: 'utf8' }),
+    const gzBin = execFileSync('tar', ['-xOzf', output, './bin/msm.gz'])
+    assert.equal(zlib.gunzipSync(gzBin).toString('utf8'),
       fs.readFileSync(path.join(payload, 'msm'), 'utf8'))
     if (notices) {
       for (const name of documents) {

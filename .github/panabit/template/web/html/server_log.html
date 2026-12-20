@@ -1,31 +1,147 @@
-<div class="layui-card">
-  <div class="layui-card-header" style="display:flex;align-items:center;justify-content:space-between;">
-    <div style="display:flex;flex-direction:column;gap:4px;">
-      <span>MSM 日志</span>
-      <span id="paui-log-source" style="font-size:12px;color:#999;">来源: 自动检测</span>
+<style>
+.msm-log-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.msm-log-bar {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+}
+.msm-log-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.msm-log-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.msm-log-sub {
+  font-size: 12px;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.msm-log-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.msm-log-input,
+.msm-log-select {
+  height: 30px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #1e293b;
+  background: #ffffff;
+  outline: none;
+}
+.msm-log-input {
+  width: 180px;
+}
+.msm-log-input:focus,
+.msm-log-select:focus {
+  border-color: #2563eb;
+}
+.msm-log-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.msm-log-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.msm-log-btn-danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+.msm-log-btn-danger:hover {
+  background: #fee2e2;
+}
+.msm-log-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #475569;
+  cursor: pointer;
+  user-select: none;
+}
+.msm-log-pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0;
+  padding: 14px 16px;
+  height: 520px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.msm-log-foot {
+  padding: 8px 16px;
+  border-top: 1px solid #1e293b;
+  background: #1e293b;
+  color: #94a3b8;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+</style>
+
+<div class="msm-log-wrap">
+  <div class="msm-log-bar">
+    <div class="msm-log-meta">
+      <span class="msm-log-title">MSM 运行日志</span>
+      <span id="paui-log-source" class="msm-log-sub">来源: 自动检测</span>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <span id="paui-log-status" style="font-size:12px;color:#999;">等待刷新...</span>
-      <button type="button" class="layui-btn layui-btn-xs" id="btn-log-refresh">刷新</button>
-      <label style="font-size:12px;color:#666;cursor:pointer;">
-        <input type="checkbox" id="chk-log-autoscroll" checked style="margin-right:4px;">自动滚动
+    <div class="msm-log-tools">
+      <input type="text" id="ipt-log-filter" class="msm-log-input" placeholder="关键字过滤（如 error / dns）">
+      <select id="sel-log-lines" class="msm-log-select">
+        <option value="100">最近 100 行</option>
+        <option value="200" selected>最近 200 行</option>
+        <option value="500">最近 500 行</option>
+      </select>
+      <button type="button" class="msm-log-btn" id="btn-log-refresh">刷新</button>
+      <button type="button" class="msm-log-btn" id="btn-log-pause">暂停自动刷新</button>
+      <button type="button" class="msm-log-btn" id="btn-log-copy">复制日志</button>
+      <button type="button" class="msm-log-btn msm-log-btn-danger" id="btn-log-clear">清空</button>
+      <label class="msm-log-check">
+        <input type="checkbox" id="chk-log-autoscroll" checked>自动滚底
       </label>
     </div>
   </div>
-  <div class="layui-card-body" style="padding:0;">
-    <pre id="paui-log-content" style="
-      background:#1e1e1e;
-      color:#d4d4d4;
-      font-family:'Courier New',Consolas,monospace;
-      font-size:12px;
-      line-height:1.6;
-      margin:0;
-      padding:12px 15px;
-      height:360px;
-      overflow-y:auto;
-      white-space:pre-wrap;
-      word-break:break-all;
-    ">正在加载日志...</pre>
+  <pre id="paui-log-content" class="msm-log-pre">正在加载日志...</pre>
+  <div class="msm-log-foot">
+    <span id="paui-log-stats">行数: -</span>
+    <span id="paui-log-status">等待刷新...</span>
   </div>
 </div>
 
@@ -33,74 +149,151 @@
 layui.use(function(){
   var $ = layui.$;
   var api = "/cgi-bin/App/msm/ajax_msm";
-  var logEl = document.getElementById('paui-log-content');
-  var statusEl = document.getElementById('paui-log-status');
-  var sourceEl = document.getElementById('paui-log-source');
+  var logEl = document.getElementById("paui-log-content");
+  var statusEl = document.getElementById("paui-log-status");
+  var sourceEl = document.getElementById("paui-log-source");
+  var statsEl = document.getElementById("paui-log-stats");
+  var rawText = "";
+  var paused = false;
+
+  function formatBytes(n) {
+    n = Number(n || 0);
+    if (!n || n <= 0) return "0 B";
+    if (n >= 1048576) return (n / 1048576).toFixed(2) + " MB";
+    if (n >= 1024) return (n / 1024).toFixed(1) + " KB";
+    return n + " B";
+  }
 
   function normalizeLogPayload(data) {
-    if (!data) {
-      return null;
-    }
-
-    if (typeof data === 'string') {
+    if (!data) return null;
+    if (typeof data === "string") {
       var trimmed = data.trim();
-
-      if (!trimmed) {
-        return {log_content: ''};
-      }
-
+      if (!trimmed) return {log_content: ""};
       try {
         return JSON.parse(trimmed);
-      } catch (error) {
+      } catch (e) {
         return {log_content: data};
       }
     }
-
     return data;
   }
 
+  function applyFilter() {
+    var kw = ($("#ipt-log-filter").val() || "").trim().toLowerCase();
+    var lines = rawText ? rawText.split("\n") : [];
+    var filtered = kw
+      ? lines.filter(function(line){ return line.toLowerCase().indexOf(kw) >= 0; })
+      : lines;
+
+    logEl.textContent = filtered.length > 0 ? filtered.join("\n") : (kw ? "无匹配日志行" : "日志为空");
+    statsEl.textContent = kw
+      ? ("匹配 " + filtered.length + " / " + lines.length + " 行")
+      : ("当前显示 " + lines.length + " 行");
+
+    if ($("#chk-log-autoscroll").prop("checked")) {
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+  }
+
   function loadLog() {
+    var reqLines = $("#sel-log-lines").val() || "200";
     pa_ajax({
       url: api,
-      data: {action: 'get_log'},
+      data: {action: "get_log", lines: reqLines},
       success: function(json){
         var now = new Date();
-        var timeStr = now.getHours().toString().padStart(2, '0') + ':'
-          + now.getMinutes().toString().padStart(2, '0') + ':'
-          + now.getSeconds().toString().padStart(2, '0');
+        var timeStr = now.getHours().toString().padStart(2, "0") + ":" +
+                      now.getMinutes().toString().padStart(2, "0") + ":" +
+                      now.getSeconds().toString().padStart(2, "0");
 
         var payload = normalizeLogPayload(json && json.data ? json.data : null);
 
         if (payload && payload.log_content !== undefined) {
-          logEl.textContent = String(payload.log_content || '日志为空')
-            .replace(/\\n/g, '\n')
-            .replace(/\n+$/, '');
-          sourceEl.textContent = payload.log_file
-            ? '来源: ' + payload.log_file
-            : '来源: 自动检测';
+          rawText = String(payload.log_content || "")
+            .replace(/\\n/g, "\n")
+            .replace(/\n+$/, "");
+          var src = payload.log_file ? ("来源: " + payload.log_file) : "来源: 自动检测";
+          if (payload.file_size !== undefined) {
+            src += " (" + formatBytes(payload.file_size) + ")";
+          }
+          sourceEl.textContent = src;
+          applyFilter();
         } else {
-          logEl.textContent = '未获取到日志内容';
-          sourceEl.textContent = '来源: 未知';
+          rawText = "";
+          logEl.textContent = "未获取到日志内容";
+          sourceEl.textContent = "来源: 未知";
         }
 
-        statusEl.textContent = '最近刷新: ' + timeStr;
-
-        if ($('#chk-log-autoscroll').prop('checked')) {
-          logEl.scrollTop = logEl.scrollHeight;
-        }
+        statusEl.textContent = (paused ? "已暂停自动刷新 / " : "") + "最近刷新: " + timeStr;
       },
       error: function(){
-        statusEl.textContent = '刷新失败';
-        sourceEl.textContent = '来源: 刷新失败';
+        statusEl.textContent = "刷新失败";
       }
     });
   }
 
   loadLog();
-  $('#btn-log-refresh').on('click', loadLog);
+  $("#btn-log-refresh").on("click", loadLog);
+  $("#sel-log-lines").on("change", loadLog);
+  $("#ipt-log-filter").on("input", applyFilter);
 
-  var timer = setInterval(loadLog, 5000);
-  if (typeof g_Intervaltimer !== 'undefined') {
+  $("#btn-log-pause").on("click", function(){
+    paused = !paused;
+    $(this).text(paused ? "恢复自动刷新" : "暂停自动刷新");
+    statusEl.textContent = paused ? "已暂停自动刷新" : "自动刷新已恢复";
+  });
+
+  $("#btn-log-copy").on("click", function(){
+    var text = logEl.textContent || "";
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        alert_ok("当前日志已复制");
+      }).catch(function(){
+        alert_err("复制失败，请手动选中复制");
+      });
+      return;
+    }
+    var tmp = document.createElement("textarea");
+    tmp.value = text;
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.appendChild(tmp);
+    tmp.select();
+    try {
+      document.execCommand("copy");
+      alert_ok("当前日志已复制");
+    } catch (e) {
+      alert_err("复制失败，请手动选中复制");
+    }
+    document.body.removeChild(tmp);
+  });
+
+  $("#btn-log-clear").on("click", function(){
+    pa_confirm("确认清空当前运行日志吗？", function(index){
+      layer.close(index);
+      pa_ajax({
+        url: api,
+        data: {action: "clear_log"},
+        success: function(json){
+          if (json && json.code != 0) {
+            alert_err(json.msg || "清空失败");
+            return;
+          }
+          alert_ok("日志已清空");
+          loadLog();
+        },
+        error: function(){
+          alert_err("清空日志失败");
+        }
+      });
+    });
+  });
+
+  var timer = setInterval(function(){
+    if (!paused) loadLog();
+  }, 5000);
+  if (typeof g_Intervaltimer !== "undefined") {
     g_Intervaltimer.push(timer);
   }
 });

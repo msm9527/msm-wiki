@@ -7,23 +7,62 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
 APPNAME="msm"
 APPROOT="${SCRIPT_DIR}"
+PGAPP="${PGPATH}/app/${APPNAME}"
+RAMAPP="/usr/ramdisk/app/${APPNAME}"
 WEBROOT="/usr/ramdisk/admin"
 WORKDIR="${DATAPATH}/${APPNAME}"
+BINDIR="${WORKDIR}/bin"
 CONFDIR="${PGETC}/App/${APPNAME}"
 APPCONF="${CONFDIR}/app.conf"
 PIDFILE="${WORKDIR}/msm.pid"
 LOGFILE="${WORKDIR}/logs/msm.log"
 DEFAULT_PORT="7777"
+MAX_LOG_BYTES=5242880
 RUNNING_PID=""
 
 ensure_dirs() {
-  mkdir -p "${WORKDIR}" "${WORKDIR}/logs" "${CONFDIR}"
+  mkdir -p "${WORKDIR}" "${BINDIR}" "${WORKDIR}/logs" "${CONFDIR}"
 }
 
 ensure_appconf() {
   if [ ! -f "${APPCONF}" ]; then
     printf 'status=enable\n' > "${APPCONF}"
   fi
+}
+
+json_escape() {
+  printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g' | tr -d '\r\n'
+}
+
+resolve_binary() {
+  if [ -x "${BINDIR}/msm" ]; then
+    printf '%s\n' "${BINDIR}/msm"
+    return 0
+  fi
+
+  # Lazy-extract if payload was somehow restored after firmware sync.
+  for gz in "${APPROOT}/bin/msm.gz" "${PGAPP}/bin/msm.gz" "${RAMAPP}/bin/msm.gz"; do
+    if [ -f "${gz}" ]; then
+      ensure_dirs
+      if gzip -dc "${gz}" > "${BINDIR}/msm.new" 2>/dev/null; then
+        chmod 0755 "${BINDIR}/msm.new"
+        mv -f "${BINDIR}/msm.new" "${BINDIR}/msm"
+        rm -f "${PGAPP}/bin/msm.gz" "${RAMAPP}/bin/msm.gz"
+        printf '%s\n' "${BINDIR}/msm"
+        return 0
+      fi
+      rm -f "${BINDIR}/msm.new"
+    fi
+  done
+
+  for legacy in "${APPROOT}/bin/msm" "${PGAPP}/bin/msm" "${RAMAPP}/bin/msm"; do
+    if [ -x "${legacy}" ]; then
+      printf '%s\n' "${legacy}"
+      return 0
+    fi
+  done
+
+  return 1
 }
 
 read_status() {
@@ -80,8 +119,18 @@ write_pidfile() {
 current_pid() {
   pid="$(read_pidfile_pid || true)"
   if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then
-    printf '%s\n' "${pid}"
-    return 0
+    if [ -r "/proc/${pid}/cmdline" ]; then
+      cmdline="$(tr '\000' ' ' < "/proc/${pid}/cmdline" 2>/dev/null || true)"
+      case "${cmdline}" in
+        *"msm serve"*)
+          printf '%s\n' "${pid}"
+          return 0
+          ;;
+      esac
+    else
+      printf '%s\n' "${pid}"
+      return 0
+    fi
   fi
 
   rm -f "${PIDFILE}"
@@ -117,8 +166,9 @@ admin_ip() {
 }
 
 ensure_config() {
+  bin_path="$1"
   if [ ! -f "${WORKDIR}/configs/app.yaml" ]; then
-    "${APPROOT}/bin/msm" init -c "${WORKDIR}" >/dev/null
+    "${bin_path}" init -c "${WORKDIR}" >/dev/null
   fi
 }
 
@@ -146,12 +196,113 @@ config_port() {
   ' "${CONFIG_FILE}"
 }
 
+config_scheme() {
+  CONFIG_FILE="${WORKDIR}/configs/app.yaml"
+  if [ ! -f "${CONFIG_FILE}" ]; then
+    printf '%s\n' "http"
+    return 0
+  fi
+
+  tls_on="$(awk '
+    /^server:[[:space:]]*$/ { in_server=1; next }
+    in_server && /^[[:space:]]+tls:[[:space:]]*$/ { in_tls=1; next }
+    in_server && in_tls && $1 == "enabled:" {
+      val = tolower($2)
+      gsub(/"/, "", val)
+      print val
+      exit
+    }
+    in_server && /^[A-Za-z_][A-Za-z0-9_]*:[[:space:]]*$/ { in_server=0; in_tls=0 }
+  ' "${CONFIG_FILE}" 2>/dev/null || true)"
+
+  if [ "${tls_on}" = "true" ]; then
+    printf '%s\n' "https"
+  else
+    printf '%s\n' "http"
+  fi
+}
+
+read_app_inf_field() {
+  field="$1"
+  for inf in "${APPROOT}/app.inf" "${PGAPP}/app.inf" "${RAMAPP}/app.inf"; do
+    if [ -f "${inf}" ]; then
+      awk -F '=' -v key="${field}" '$1 == key { gsub(/"/, "", $2); print $2; exit }' "${inf}" 2>/dev/null || true
+      return 0
+    fi
+  done
+}
+
+process_uptime_sec() {
+  pid="$1"
+  [ -r "/proc/${pid}/stat" ] && [ -r "/proc/uptime" ] || { printf '0\n'; return 0; }
+  hz="$(getconf CLK_TCK 2>/dev/null || echo 100)"
+  case "${hz}" in
+    ''|*[!0-9]*|0) hz=100 ;;
+  esac
+  up_sec="$(awk '{print int($1)}' /proc/uptime 2>/dev/null || echo 0)"
+  start_ticks="$(awk -F') ' '{print $2}' "/proc/${pid}/stat" 2>/dev/null | awk '{print $20}' || echo 0)"
+  case "${start_ticks}" in
+    ''|*[!0-9]*) printf '0\n'; return 0 ;;
+  esac
+  proc_sec=$((up_sec - start_ticks / hz))
+  [ "${proc_sec}" -lt 0 ] && proc_sec=0
+  printf '%s\n' "${proc_sec}"
+}
+
+process_rss_kb() {
+  pid="$1"
+  [ -r "/proc/${pid}/status" ] || { printf '0\n'; return 0; }
+  rss="$(awk '/^VmRSS:/ {print $2; exit}' "/proc/${pid}/status" 2>/dev/null || true)"
+  case "${rss}" in
+    ''|*[!0-9]*) printf '0\n' ;;
+    *) printf '%s\n' "${rss}" ;;
+  esac
+}
+
+disk_avail_mb() {
+  avail_kb="$(df -k "${WORKDIR}" 2>/dev/null | awk 'NR==2 {print $4}' || true)"
+  case "${avail_kb}" in
+    ''|*[!0-9]*) printf '0\n' ;;
+    *) printf '%s\n' "$((avail_kb / 1024))" ;;
+  esac
+}
+
+probe_health() {
+  scheme="$1"
+  port="$2"
+  url="${scheme}://127.0.0.1:${port}/api/v1/version"
+  body=""
+  if command -v curl >/dev/null 2>&1; then
+    body="$(curl -sk --max-time 2 "${url}" 2>/dev/null || true)"
+  elif command -v wget >/dev/null 2>&1; then
+    body="$(wget -qO- --no-check-certificate -T 2 "${url}" 2>/dev/null || true)"
+  fi
+  case "${body}" in
+    *'"success":true'*)
+      printf 'true\n'
+      return 0
+      ;;
+  esac
+  printf 'false\n'
+}
+
+rotate_log_if_needed() {
+  [ -f "${LOGFILE}" ] || return 0
+  log_bytes="$(wc -c < "${LOGFILE}" 2>/dev/null | tr -d ' ' || echo 0)"
+  case "${log_bytes}" in
+    ''|*[!0-9]*) return 0 ;;
+  esac
+  if [ "${log_bytes}" -ge "${MAX_LOG_BYTES}" ]; then
+    mv -f "${LOGFILE}" "${LOGFILE}.1" 2>/dev/null || true
+  fi
+}
+
 web_start() {
   HTMLDIR="${WEBROOT}/html/App/${APPNAME}"
   CGIDIR="${WEBROOT}/cgi-bin/App/${APPNAME}"
 
   mkdir -p "${HTMLDIR}" "${CGIDIR}"
-  chmod +x "${APPROOT}/web/cgi/"*
+  chmod +x "${APPROOT}/web/cgi/"* 2>/dev/null || true
 
   cp -Rf "${APPROOT}/web/cgi/"* "${CGIDIR}/"
   cp -Rf "${APPROOT}/web/html/"* "${HTMLDIR}/"
@@ -192,8 +343,11 @@ wait_pid_exit() {
 
 stop_service() {
   pid="$(current_pid 2>/dev/null || true)"
+  bin_path="$(resolve_binary 2>/dev/null || true)"
 
-  "${APPROOT}/bin/msm" stop -c "${WORKDIR}" >/dev/null 2>&1 || true
+  if [ -n "${bin_path}" ]; then
+    "${bin_path}" stop -c "${WORKDIR}" >/dev/null 2>&1 || true
+  fi
 
   if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then
     terminate_pid "${pid}" TERM
@@ -207,13 +361,22 @@ stop_service() {
 }
 
 start_service() {
-  ensure_config
+  ensure_dirs
+  bin_path="$(resolve_binary 2>/dev/null || true)"
+  if [ -z "${bin_path}" ]; then
+    echo "ERROR: MSM binary not found in ${BINDIR}" >&2
+    return 1
+  fi
+
+  ensure_config "${bin_path}"
 
   if is_running; then
     return 0
   fi
 
-  "${APPROOT}/bin/msm" serve -c "${WORKDIR}" >>"${LOGFILE}" 2>&1 &
+  rotate_log_if_needed
+
+  MSM_DISABLE_CONSOLE_LOG=1 "${bin_path}" serve -c "${WORKDIR}" >>"${LOGFILE}" 2>&1 &
 
   i=0
   while [ "${i}" -lt 15 ]; do
@@ -232,22 +395,44 @@ status_json() {
   STATUS="$(read_status)"
   RUNNING="false"
   PID=""
+  UPTIME_SEC="0"
+  MEM_RSS_KB="0"
+  HEALTH_OK="false"
+
+  IP="$(admin_ip)"
+  SCHEME="$(config_scheme)"
+  PORT="$(config_port)"
+  APP_VER="$(read_app_inf_field app_version)"
+  APP_TGT="$(read_app_inf_field app_target)"
+  ARCH="$(uname -m 2>/dev/null || echo unknown)"
+  BIN_PATH="$(resolve_binary 2>/dev/null || true)"
+  DISK_MB="$(disk_avail_mb)"
 
   if is_running; then
     RUNNING="true"
     PID="${RUNNING_PID}"
+    UPTIME_SEC="$(process_uptime_sec "${PID}")"
+    MEM_RSS_KB="$(process_rss_kb "${PID}")"
+    HEALTH_OK="$(probe_health "${SCHEME}" "${PORT}")"
   fi
 
-  IP="$(admin_ip)"
-  PORT="$(config_port)"
   printf '{'
-  printf '"status":"%s",' "${STATUS}"
+  printf '"status":"%s",' "$(json_escape "${STATUS}")"
   printf '"running":%s,' "${RUNNING}"
-  printf '"pid":"%s",' "${PID}"
-  printf '"admin_ip":"%s",' "${IP}"
-  printf '"port":"%s",' "${PORT}"
-  printf '"config_dir":"%s",' "${WORKDIR}"
-  printf '"app_url":"http://%s:%s"' "${IP}" "${PORT}"
+  printf '"health_ok":%s,' "${HEALTH_OK}"
+  printf '"pid":"%s",' "$(json_escape "${PID}")"
+  printf '"uptime_sec":%s,' "${UPTIME_SEC}"
+  printf '"mem_rss_kb":%s,' "${MEM_RSS_KB}"
+  printf '"disk_avail_mb":%s,' "${DISK_MB}"
+  printf '"admin_ip":"%s",' "$(json_escape "${IP}")"
+  printf '"scheme":"%s",' "$(json_escape "${SCHEME}")"
+  printf '"port":"%s",' "$(json_escape "${PORT}")"
+  printf '"app_url":"%s://%s:%s",' "$(json_escape "${SCHEME}")" "$(json_escape "${IP}")" "$(json_escape "${PORT}")"
+  printf '"config_dir":"%s",' "$(json_escape "${WORKDIR}")"
+  printf '"bin_path":"%s",' "$(json_escape "${BIN_PATH}")"
+  printf '"app_version":"%s",' "$(json_escape "${APP_VER}")"
+  printf '"app_target":"%s",' "$(json_escape "${APP_TGT}")"
+  printf '"arch":"%s"' "$(json_escape "${ARCH}")"
   printf '}'
 }
 

@@ -1,153 +1,661 @@
-<div class="layui-card">
-  <div class="layui-card-header">MSM 服务控制</div>
-  <div class="layui-card-body" style="padding: 18px 20px 8px;">
-    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px;">
-      <div style="background:#f7f8fa;border:1px solid #ebeef5;border-radius:10px;padding:14px 16px;">
-        <div style="font-size:12px;color:#909399;margin-bottom:8px;">服务状态</div>
-        <div id="paui-msm-status" style="font-size:18px;font-weight:700;color:#303133;">检测中...</div>
+<style>
+.msm-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.msm-hero {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 60%, #eef4ff 100%);
+  border: 1px solid #dbe4f3;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.msm-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 260px;
+  flex: 1;
+}
+.msm-logo-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.msm-logo-box img {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+.msm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.msm-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+.msm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+.msm-pill-ok {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+.msm-pill-warn {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+.msm-pill-stop {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+.msm-pill-muted {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #e2e8f0;
+}
+.msm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: currentColor;
+}
+.msm-subtitle {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+}
+.msm-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.msm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.msm-btn:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+  color: #0f172a;
+}
+.msm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.msm-btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+}
+.msm-btn-primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+.msm-btn-success {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+.msm-btn-success:hover {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+.msm-btn-danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+.msm-btn-danger:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+.msm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 960px) {
+  .msm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.msm-metric {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.msm-metric-label {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.msm-metric-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  word-break: break-all;
+  line-height: 1.45;
+}
+.msm-metric-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+  word-break: break-all;
+}
+.msm-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.msm-card-head {
+  padding: 13px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.msm-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.msm-card-body {
+  padding: 16px 18px;
+}
+.msm-control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.msm-control-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.msm-autostart-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.msm-autostart-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+.msm-autostart-hint {
+  font-size: 12px;
+  color: #64748b;
+}
+.msm-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .msm-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.msm-guide-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 13px 14px;
+}
+.msm-guide-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.msm-guide-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+.msm-guide-desc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #475569;
+}
+.msm-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.msm-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+.msm-link:hover {
+  text-decoration: underline;
+}
+.msm-host-note {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  font-size: 12px;
+  color: #0369a1;
+  display: none;
+}
+</style>
+
+<div class="msm-wrap">
+  <div class="msm-hero">
+    <div class="msm-hero-left">
+      <div class="msm-logo-box">
+        <img src="/app_img/msm.png" alt="MSM" onerror="this.style.display='none'">
       </div>
-      <div style="background:#f7f8fa;border:1px solid #ebeef5;border-radius:10px;padding:14px 16px;">
-        <div style="font-size:12px;color:#909399;margin-bottom:8px;">访问地址</div>
-        <div id="paui-admin-url" style="font-size:14px;word-break:break-all;">-</div>
-      </div>
-      <div style="background:#f7f8fa;border:1px solid #ebeef5;border-radius:10px;padding:14px 16px;">
-        <div style="font-size:12px;color:#909399;margin-bottom:8px;">配置目录</div>
-        <div id="paui-config-dir" style="font-size:14px;word-break:break-all;">-</div>
+      <div>
+        <div class="msm-title-row">
+          <span class="msm-title">MSM 统一网络管理平台</span>
+          <span id="paui-msm-status-pill" class="msm-pill msm-pill-muted">
+            <span class="msm-dot"></span>检测中...
+          </span>
+          <span id="paui-msm-ver-pill" class="msm-pill msm-pill-muted msm-mono" style="display:none;"></span>
+          <span id="paui-msm-arch-pill" class="msm-pill msm-pill-muted msm-mono" style="display:none;"></span>
+        </div>
+        <div class="msm-subtitle">
+          派网页面负责服务生命周期管理与日志诊断；完整 DNS 分流、代理核心、Edge 网关与主路由一键接管请在 MSM 控制台完成。
+        </div>
       </div>
     </div>
+    <div class="msm-hero-actions">
+      <button type="button" class="msm-btn msm-btn-primary" id="btn-open-console">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        打开管理界面
+      </button>
+      <button type="button" class="msm-btn" id="btn-copy-url">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        复制地址
+      </button>
+      <button type="button" class="msm-btn" id="btn-refresh-status">刷新状态</button>
+    </div>
+  </div>
 
-    <div style="background:linear-gradient(135deg,#f5f7ff 0%,#eef5ff 100%);border:1px solid #dbe7ff;border-radius:12px;padding:16px 18px;margin-bottom:18px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
-        <div>
-          <div style="font-size:16px;font-weight:700;color:#303133;margin-bottom:8px;">打开 MSM 管理界面</div>
-          <div style="font-size:13px;line-height:1.8;color:#606266;">
-            派网页面只负责应用状态和服务开关，完整配置、初始化向导和后续管理都在 MSM 自身 Web 页面中完成。<br>
-            当前将跳转到 <span id="paui-url-inline" style="font-weight:700;color:#1e6fff;">http://127.0.0.1:7777</span>
+  <div class="msm-grid">
+    <div class="msm-metric">
+      <div class="msm-metric-label"><span>进程与健康状态</span><span id="paui-msm-health" class="msm-mono">-</span></div>
+      <div class="msm-metric-value" id="paui-msm-status">检测中...</div>
+      <div class="msm-metric-sub" id="paui-msm-pid-uptime">PID: -</div>
+    </div>
+    <div class="msm-metric">
+      <div class="msm-metric-label"><span>控制台访问地址</span><span id="paui-msm-scheme" class="msm-mono">-</span></div>
+      <div class="msm-metric-value msm-mono" id="paui-admin-url">-</div>
+      <div class="msm-metric-sub" id="paui-msm-port-hint">监听端口: 7777</div>
+    </div>
+    <div class="msm-metric">
+      <div class="msm-metric-label"><span>资源占用与磁盘</span><span class="msm-mono">/usr/panalog</span></div>
+      <div class="msm-metric-value msm-mono" id="paui-msm-mem">-</div>
+      <div class="msm-metric-sub" id="paui-msm-disk">数据盘剩余: -</div>
+    </div>
+    <div class="msm-metric">
+      <div class="msm-metric-label"><span>配置与数据目录</span><span class="msm-mono">持久化</span></div>
+      <div class="msm-metric-value msm-mono" id="paui-config-dir" style="font-size:13px;">-</div>
+      <div class="msm-metric-sub" id="paui-bin-path">程序路径: -</div>
+    </div>
+  </div>
+
+  <div class="msm-card">
+    <div class="msm-card-head">
+      <span class="msm-card-title">服务启停与开机自启</span>
+      <span id="paui-last-updated" style="font-size:12px;color:#64748b;">等待刷新...</span>
+    </div>
+    <div class="msm-card-body">
+      <div class="msm-control-bar">
+        <div class="msm-control-group">
+          <button type="button" class="msm-btn msm-btn-success" id="btn-svc-start">启动服务</button>
+          <button type="button" class="msm-btn" id="btn-svc-restart">重启服务</button>
+          <button type="button" class="msm-btn msm-btn-danger" id="btn-svc-stop">停止服务</button>
+        </div>
+        <form class="layui-form" lay-filter="form_server_config">
+          <div class="msm-autostart-box">
+            <div>
+              <div class="msm-autostart-label">开机自启</div>
+              <div class="msm-autostart-hint">停用后不随派网重启拉起，保留数据</div>
+            </div>
+            <input type="checkbox" name="status" lay-skin="switch" lay-text="启用|停用" lay-filter="status_switch">
+            <button type="button" class="msm-btn" style="height:30px;padding:0 12px;font-size:12px;" lay-submit lay-filter="submit_server_config">保存</button>
+          </div>
+        </form>
+      </div>
+      <div id="paui-host-note" class="msm-host-note"></div>
+    </div>
+  </div>
+
+  <div class="msm-card">
+    <div class="msm-card-head">
+      <span class="msm-card-title">快速上手与升级说明</span>
+    </div>
+    <div class="msm-card-body">
+      <div class="msm-guide-grid">
+        <div class="msm-guide-item">
+          <div class="msm-guide-title"><span class="msm-guide-step">1</span>完成初始化向导</div>
+          <div class="msm-guide-desc">
+            首次启动后点击上方“打开管理界面”进入初始化向导；端口自动读取配置文件，未初始化时默认为 7777。
           </div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="layui-btn layui-btn-normal" id="btn-open-console">打开管理界面</button>
-          <button type="button" class="layui-btn layui-btn-primary" id="btn-copy-url">复制地址</button>
+        <div class="msm-guide-item">
+          <div class="msm-guide-title"><span class="msm-guide-step">2</span>主路由一键接管</div>
+          <div class="msm-guide-desc">
+            在 MSM“主路由接管”向导中可直接选择“派网 Panabit”，自动下发 DHCP DNS 与双栈 FakeIP 策略路由，支持 180 秒自动回滚保护。
+          </div>
+        </div>
+        <div class="msm-guide-item">
+          <div class="msm-guide-title"><span class="msm-guide-step">3</span>无损升级与排障</div>
+          <div class="msm-guide-desc">
+            程序与数据均持久化在 /usr/panalog/msm，不占用派网小容量内存盘；直接上传新版 APX 即可平滑覆盖升级，异常请查看“运行日志”。
+          </div>
         </div>
       </div>
     </div>
-
-    <form class="layui-form paui-form" lay-filter="form_server_config">
-      <div class="layui-form-item">
-        <label class="layui-form-label">服务开关</label>
-        <div class="layui-input-inline" style="width:auto;">
-          <input type="checkbox" name="status" lay-skin="switch" lay-text="启用|停用" lay-filter="status_switch">
-        </div>
-        <div class="layui-form-mid" style="color:#909399;">停用后不会自动拉起 MSM，但配置和数据会保留。</div>
-        <div class="layui-input-inline" style="width:auto;">
-          <button class="layui-btn layui-btn-sm" lay-submit lay-filter="submit_server_config">保存开关</button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
-
-<div class="layui-card" style="margin-top: 10px;">
-  <div class="layui-card-header">使用说明</div>
-  <div class="layui-card-body" style="padding: 14px 18px;color:#606266;line-height:1.9;">
-    <div>1. 首次启动 MSM 后会进入初始化向导，请点击“打开管理界面”完成设置。</div>
-    <div>2. 端口优先取 MSM 配置文件中的实际值；如果尚未生成配置，则默认使用 `7777`。</div>
-    <div>3. 如果地址无法访问，先检查派网设备防火墙与端口占用，再看“日志”页排查启动错误。</div>
   </div>
 </div>
 
 <script>
 layui.use(function(){
   var $ = layui.$,
-  form = layui.form;
+      form = layui.form;
 
   var api = "/cgi-bin/App/msm/ajax_msm";
   var currentUrl = "";
+  var busy = false;
+
+  function formatUptime(sec) {
+    sec = Number(sec || 0);
+    if (!sec || sec < 0) return "-";
+    var d = Math.floor(sec / 86400);
+    var h = Math.floor((sec % 86400) / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    if (d > 0) return d + "天 " + h + "小时 " + m + "分";
+    if (h > 0) return h + "小时 " + m + "分";
+    if (m > 0) return m + "分 " + s + "秒";
+    return s + "秒";
+  }
+
+  function formatMem(kb) {
+    kb = Number(kb || 0);
+    if (!kb || kb <= 0) return "-";
+    if (kb >= 1024) return (kb / 1024).toFixed(1) + " MB";
+    return kb + " KB";
+  }
+
+  function buildBrowserUrl(scheme, port, fallbackUrl) {
+    var host = window.location && window.location.hostname ? window.location.hostname : "";
+    if (!host) return fallbackUrl || "";
+    var formattedHost = host.indexOf(":") >= 0 && host.charAt(0) !== "[" ? "[" + host + "]" : host;
+    return (scheme || "http") + "://" + formattedHost + ":" + (port || "7777");
+  }
+
+  function setBusy(state) {
+    busy = state;
+    $("#btn-svc-start, #btn-svc-restart, #btn-svc-stop, #btn-refresh-status").prop("disabled", state);
+  }
 
   function renderStatus(data) {
     var running = !!data.running;
-    var enabled = data.status === 'enable';
-    currentUrl = data.app_url || "";
+    var healthOk = !!data.health_ok;
+    var enabled = data.status === "enable";
+    var scheme = data.scheme || "http";
+    var port = data.port || "7777";
+    var browserUrl = buildBrowserUrl(scheme, port, data.app_url || "");
+    currentUrl = browserUrl || data.app_url || "";
 
-    $("#paui-msm-status").html(
-      running
-        ? '<span style="color:#5FB878;">运行中</span>'
-        : '<span style="color:#FF5722;">已停止</span>'
-    );
-
-    if (currentUrl) {
-      $("#paui-admin-url").html('<a href="' + currentUrl + '" target="_blank" style="color:#01AAED;">' + currentUrl + '</a>');
-      $("#paui-url-inline").text(currentUrl);
+    var pill = $("#paui-msm-status-pill");
+    if (running && healthOk) {
+      pill.attr("class", "msm-pill msm-pill-ok").html('<span class="msm-dot"></span>运行正常');
+      $("#paui-msm-status").html('<span style="color:#047857;">运行中</span>');
+      $("#paui-msm-health").text("HTTP OK");
+    } else if (running) {
+      pill.attr("class", "msm-pill msm-pill-warn").html('<span class="msm-dot"></span>启动中');
+      $("#paui-msm-status").html('<span style="color:#b45309;">进程已启动</span>');
+      $("#paui-msm-health").text("初始化中");
     } else {
-      $("#paui-admin-url").text("-");
-      $("#paui-url-inline").text("http://127.0.0.1:7777");
+      pill.attr("class", "msm-pill msm-pill-stop").html('<span class="msm-dot"></span>已停止');
+      $("#paui-msm-status").html('<span style="color:#b91c1c;">已停止</span>');
+      $("#paui-msm-health").text("OFFLINE");
     }
 
+    if (data.app_version) {
+      $("#paui-msm-ver-pill").text("v" + data.app_version).show();
+    }
+    if (data.arch) {
+      $("#paui-msm-arch-pill").text(data.arch).show();
+    }
+
+    $("#paui-msm-pid-uptime").text(
+      running
+        ? ("PID: " + (data.pid || "-") + " / 运行 " + formatUptime(data.uptime_sec))
+        : "服务当前未运行"
+    );
+
+    $("#paui-msm-scheme").text(scheme.toUpperCase() + " :" + port);
+    if (currentUrl) {
+      $("#paui-admin-url").html('<a class="msm-link" href="' + currentUrl + '" target="_blank" rel="noopener">' + currentUrl + '</a>');
+    } else {
+      $("#paui-admin-url").text("-");
+    }
+    $("#paui-msm-port-hint").text("管理口地址: " + (data.app_url || "-"));
+
+    var noteEl = $("#paui-host-note");
+    if (data.app_url && currentUrl && data.app_url !== currentUrl) {
+      noteEl.html('当前通过 <span class="msm-mono">' + window.location.hostname + '</span> 访问派网，快捷入口已自动适配为 <span class="msm-mono">' + currentUrl + '</span>（派网管理口本机地址为 <span class="msm-mono">' + data.app_url + '</span>）。').show();
+    } else {
+      noteEl.hide();
+    }
+
+    $("#paui-msm-mem").text(running ? ("内存 " + formatMem(data.mem_rss_kb)) : "未占用");
+    $("#paui-msm-disk").text("数据盘可用: " + (data.disk_avail_mb ? (data.disk_avail_mb + " MB") : "-"));
     $("#paui-config-dir").text(data.config_dir || "-");
-    $('input[name="status"]').prop('checked', enabled);
-    form.render('checkbox');
+    $("#paui-bin-path").text("程序: " + (data.bin_path || "-"));
+
+    $('input[name="status"]').prop("checked", enabled);
+    form.render("checkbox");
+
+    var now = new Date();
+    var ts = now.getHours().toString().padStart(2, "0") + ":" +
+             now.getMinutes().toString().padStart(2, "0") + ":" +
+             now.getSeconds().toString().padStart(2, "0");
+    $("#paui-last-updated").text("更新于 " + ts);
   }
 
   function loadConfig() {
     pa_ajax({
       url: api,
-      data: {action: 'load_config'},
+      data: {action: "load_config"},
       success: function(json) {
         if (json && json.data) {
           renderStatus(json.data);
         }
       }
+    });
+  }
+
+  function runServiceAction(actionName, confirmText) {
+    if (busy) return;
+    pa_confirm(confirmText, function(index){
+      layer.close(index);
+      setBusy(true);
+      pa_ajax({
+        url: api,
+        data: {action: actionName},
+        success: function(json){
+          setBusy(false);
+          if (json.code != 0) {
+            alert_err(json.msg || "操作失败");
+          } else {
+            alert_ok(json.msg || "操作成功");
+            if (json.data) renderStatus(json.data);
+          }
+          setTimeout(loadConfig, 1200);
+        },
+        error: function(){
+          setBusy(false);
+          alert_err("请求失败，请检查派网后台连接");
+        }
       });
+    });
   }
 
   form.render();
   loadConfig();
 
-  $('#btn-open-console').on('click', function(){
+  var timer = setInterval(loadConfig, 8000);
+  if (typeof g_Intervaltimer !== "undefined") {
+    g_Intervaltimer.push(timer);
+  }
+
+  $("#btn-refresh-status").on("click", loadConfig);
+
+  $("#btn-open-console").on("click", function(){
     if (!currentUrl) {
-      alert_err('当前没有可用的管理地址');
+      alert_err("当前没有可用的管理地址");
       return;
     }
-    window.open(currentUrl, '_blank');
+    window.open(currentUrl, "_blank");
   });
 
-  $('#btn-copy-url').on('click', function(){
+  $("#btn-copy-url").on("click", function(){
     if (!currentUrl) {
-      alert_err('当前没有可用的管理地址');
+      alert_err("当前没有可用的管理地址");
       return;
     }
-
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(currentUrl).then(function(){
-        alert_ok('地址已复制');
+        alert_ok("访问地址已复制");
       }).catch(function(){
-        layer.alert(currentUrl, {title: '请手动复制'});
+        layer.alert(currentUrl, {title: "请手动复制地址"});
       });
       return;
     }
-
-    layer.alert(currentUrl, {title: '请手动复制'});
+    var tmp = document.createElement("textarea");
+    tmp.value = currentUrl;
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.appendChild(tmp);
+    tmp.select();
+    try {
+      document.execCommand("copy");
+      alert_ok("访问地址已复制");
+    } catch (e) {
+      layer.alert(currentUrl, {title: "请手动复制地址"});
+    }
+    document.body.removeChild(tmp);
   });
 
-  form.on('submit(submit_server_config)', function(obj){
-    obj.field.action = 'submit_config';
-    obj.field.status = obj.field.status === 'on' ? 'enable' : 'disable';
+  $("#btn-svc-start").on("click", function(){
+    runServiceAction("start_service", "确认启动 MSM 服务吗？");
+  });
+  $("#btn-svc-restart").on("click", function(){
+    runServiceAction("restart_service", "确认重启 MSM 服务吗？重启期间面板会短暂中断。");
+  });
+  $("#btn-svc-stop").on("click", function(){
+    runServiceAction("stop_service", "确认停止 MSM 服务吗？停止后 DNS 与代理面板将暂停。");
+  });
 
-    pa_confirm('确认保存派网侧服务开关吗？', function(index){
+  form.on("submit(submit_server_config)", function(obj){
+    obj.field.action = "submit_config";
+    obj.field.status = obj.field.status === "on" ? "enable" : "disable";
+
+    pa_confirm("确认保存开机自启开关并立即生效吗？", function(index){
       layer.close(index);
+      setBusy(true);
       pa_ajax({
         url: api,
         data: obj.field,
         success: function(json){
+          setBusy(false);
           if (json.code != 0) {
-            alert_err(json.msg);
+            alert_err(json.msg || "保存失败");
             return;
           }
-          alert_ok(json.msg);
-          setTimeout(loadConfig, 800);
+          alert_ok(json.msg || "保存成功");
+          if (json.data) renderStatus(json.data);
+          setTimeout(loadConfig, 1000);
         },
         error: function(){
-          alert_err('保存失败，请稍后重试');
+          setBusy(false);
+          alert_err("保存失败，请稍后重试");
         }
       });
     });

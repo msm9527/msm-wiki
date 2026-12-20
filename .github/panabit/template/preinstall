@@ -4,20 +4,73 @@ set -eu
 . /etc/PG.conf
 
 APPNAME="msm"
+APP_TARGET="__APP_TARGET__"
 WEBROOT="/usr/ramdisk/admin"
 RAMROOT="/usr/ramdisk/app/${APPNAME}"
 APPROOT="${PGPATH}/app/${APPNAME}"
+WORKDIR="${DATAPATH}/${APPNAME}"
 
+# 1. Verify OS & CPU architecture match package target.
+host_os="$(uname -s 2>/dev/null || echo unknown)"
+if [ "${host_os}" != "Linux" ]; then
+  echo "仅支持 Linux 内核派网系统（当前系统: ${host_os}）"
+  exit 1
+fi
+
+host_arch="$(uname -m 2>/dev/null || echo unknown)"
+case "${APP_TARGET}" in
+  linux-amd64)
+    case "${host_arch}" in
+      x86_64|amd64) ;;
+      *)
+        echo "架构不匹配：当前安装包为 amd64，设备架构为 ${host_arch}"
+        exit 1
+        ;;
+    esac
+    ;;
+  linux-arm64)
+    case "${host_arch}" in
+      aarch64|arm64) ;;
+      *)
+        echo "架构不匹配：当前安装包为 arm64，设备架构为 ${host_arch}"
+        exit 1
+        ;;
+    esac
+    ;;
+esac
+
+# 2. Verify data partition (/usr/panalog) has enough space for binary + runtime state.
+if [ -d "${DATAPATH}" ]; then
+  avail_kb="$(df -k "${DATAPATH}" 2>/dev/null | awk 'NR==2 {print $4}' || true)"
+  case "${avail_kb}" in
+    ''|*[!0-9]*) ;;
+    *)
+      if [ "${avail_kb}" -lt 122880 ]; then
+        echo "数据分区 ${DATAPATH} 可用空间不足 120MB（当前约 $((avail_kb / 1024))MB），请先清理日志后重试"
+        exit 1
+      fi
+      ;;
+  esac
+fi
+
+# 3. Gracefully stop existing MSM instance (preserving user configs & database).
+if [ -x "${RAMROOT}/appctrl" ]; then
+  "${RAMROOT}/appctrl" stop >/dev/null 2>&1 || true
+fi
 if [ -x "${APPROOT}/appctrl" ]; then
   "${APPROOT}/appctrl" stop >/dev/null 2>&1 || true
 fi
 
-if [ -x "${RAMROOT}/appctrl" ]; then
-  "${RAMROOT}/appctrl" stop >/dev/null 2>&1 || true
-fi
+# 4. Reclaim space from legacy uncompressed binaries in /usr/panabit and /usr/ramdisk
+#    so upgrades never exhaust the 100MB ramdisk or 128MB /usr/panabit partition.
+rm -f "${APPROOT}/bin/msm" "${APPROOT}/bin/msm.gz" \
+      "${RAMROOT}/bin/msm" "${RAMROOT}/bin/msm.gz"
 
+# 5. Clean stale web assets before fresh copy.
 [ -d "${WEBROOT}/App/${APPNAME}" ] && rm -rf "${WEBROOT}/App/${APPNAME}"
 [ -d "${WEBROOT}/html/App/${APPNAME}" ] && rm -rf "${WEBROOT}/html/App/${APPNAME}"
 [ -d "${WEBROOT}/cgi-bin/App/${APPNAME}" ] && rm -rf "${WEBROOT}/cgi-bin/App/${APPNAME}"
+
+mkdir -p "${WORKDIR}/bin" "${WORKDIR}/logs"
 
 exit 0

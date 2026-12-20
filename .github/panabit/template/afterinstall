@@ -7,16 +7,54 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
 APPNAME="msm"
 WORKDIR="${DATAPATH}/${APPNAME}"
+BINDIR="${WORKDIR}/bin"
 CONFDIR="${PGETC}/App/${APPNAME}"
 APPCONF="${CONFDIR}/app.conf"
+PGAPP="${PGPATH}/app/${APPNAME}"
+RAMAPP="/usr/ramdisk/app/${APPNAME}"
 
-mkdir -p "${WORKDIR}" "${CONFDIR}"
+mkdir -p "${WORKDIR}" "${BINDIR}" "${WORKDIR}/logs" "${CONFDIR}"
 
+# Preserve existing enable/disable preference across upgrades.
 if [ ! -f "${APPCONF}" ]; then
   printf 'status=enable\n' > "${APPCONF}"
 fi
 
-chmod +x "${SCRIPT_DIR}/appctrl" "${SCRIPT_DIR}/bin/msm"
-chmod +x "${SCRIPT_DIR}/web/cgi/"* 2>/dev/null || true
+# Extract MSM binary directly into large data partition (/usr/panalog/msm/bin/msm)
+# and remove payload from small /usr/panabit and /usr/ramdisk partitions.
+extract_binary() {
+  if [ -f "${SCRIPT_DIR}/bin/msm.gz" ]; then
+    gzip -dc "${SCRIPT_DIR}/bin/msm.gz" > "${BINDIR}/msm.new"
+  elif [ -f "${PGAPP}/bin/msm.gz" ]; then
+    gzip -dc "${PGAPP}/bin/msm.gz" > "${BINDIR}/msm.new"
+  elif [ -f "${SCRIPT_DIR}/bin/msm" ]; then
+    cp -f "${SCRIPT_DIR}/bin/msm" "${BINDIR}/msm.new"
+  elif [ -f "${PGAPP}/bin/msm" ]; then
+    cp -f "${PGAPP}/bin/msm" "${BINDIR}/msm.new"
+  else
+    echo "ERROR: MSM binary payload not found" >&2
+    exit 1
+  fi
 
-"${SCRIPT_DIR}/appctrl" start
+  chmod 0755 "${BINDIR}/msm.new"
+  mv -f "${BINDIR}/msm.new" "${BINDIR}/msm"
+
+  rm -f "${PGAPP}/bin/msm" "${PGAPP}/bin/msm.gz" \
+        "${RAMAPP}/bin/msm" "${RAMAPP}/bin/msm.gz" \
+        "${SCRIPT_DIR}/bin/msm" "${SCRIPT_DIR}/bin/msm.gz"
+}
+
+extract_binary
+
+chmod 0755 "${SCRIPT_DIR}/appctrl" 2>/dev/null || true
+chmod 0755 "${PGAPP}/appctrl" 2>/dev/null || true
+[ -f "${SCRIPT_DIR}/afteruninstall" ] && chmod 0755 "${SCRIPT_DIR}/afteruninstall" || true
+[ -f "${PGAPP}/afteruninstall" ] && chmod 0755 "${PGAPP}/afteruninstall" || true
+chmod 0755 "${SCRIPT_DIR}/web/cgi/"* 2>/dev/null || true
+chmod 0755 "${PGAPP}/web/cgi/"* 2>/dev/null || true
+
+# Publish Web UI files immediately; ajax_app_store invokes `appctrl start` right after.
+"${SCRIPT_DIR}/appctrl" upload_ui >/dev/null 2>&1 || true
+
+sync
+exit 0

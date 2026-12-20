@@ -12,14 +12,23 @@ if [ ! -x "${APPCTRL}" ]; then
   APPCTRL="${PGPATH}/app/${APPNAME}/appctrl"
 fi
 
+convert_utf8_to_gb18030()
+{
+  if command -v iconv >/dev/null 2>&1; then
+    iconv -f UTF-8 -t GB18030//TRANSLIT//IGNORE 2>/dev/null || cat
+  else
+    cat
+  fi
+}
+
 escape_log_lines()
 {
   awk '{
     gsub(/\033\[[0-9;]*[A-Za-z]/, "");
     gsub(/\\/, "\\\\");
     gsub(/"/, "\\\"");
-    gsub(/\t/, "\\t");
-    gsub(/\r/, "\\r");
+    gsub(/\t/, "  ");
+    gsub(/\r/, "");
     gsub(/[\001-\010\013\014\016-\037]/, "");
     printf "%s\\n", $0
   }'
@@ -46,9 +55,21 @@ find_logfile()
   return 1
 }
 
+resolve_log_lines()
+{
+  n="${CGI_lines:-200}"
+  case "${n}" in
+    ''|*[!0-9]*) n=200 ;;
+  esac
+  [ "${n}" -lt 20 ] && n=20
+  [ "${n}" -gt 500 ] && n=500
+  printf '%s\n' "${n}"
+}
+
 read_log_content()
 {
-  tail -200 "$1" 2>/dev/null | escape_log_lines
+  lines="$(resolve_log_lines)"
+  tail -n "${lines}" "$1" 2>/dev/null | escape_log_lines | convert_utf8_to_gb18030
 }
 
 status_payload()
@@ -58,41 +79,71 @@ status_payload()
 
 submit_config()
 {
-  mkdir -p "${CONFDIR}"
-  printf 'status=%s\n' "${CGI_status}" > "${APPCONF}"
-
-  if [ "${CGI_status}" = "enable" ]; then
-    "${APPCTRL}" start >/dev/null 2>&1
-  else
-    "${APPCTRL}" stop >/dev/null 2>&1
+  next_status="enable"
+  if [ "${CGI_status}" = "disable" ]; then
+    next_status="disable"
   fi
 
-  retjson 0 "保存成功"
+  mkdir -p "${CONFDIR}"
+  printf 'status=%s\n' "${next_status}" > "${APPCONF}"
+
+  if [ "${next_status}" = "enable" ]; then
+    if ! "${APPCTRL}" start >/dev/null 2>&1; then
+      retjson 1 "配置已保存，但启动 MSM 失败，请查看日志"
+      return
+    fi
+  else
+    "${APPCTRL}" stop >/dev/null 2>&1 || true
+  fi
+
+  retjson 0 "保存成功" "`status_payload`"
 }
 
 start_service()
 {
-  "${APPCTRL}" start >/dev/null 2>&1
-  retjson 0 "启动成功"
+  mkdir -p "${CONFDIR}"
+  printf 'status=enable\n' > "${APPCONF}"
+  if ! "${APPCTRL}" start >/dev/null 2>&1; then
+    retjson 1 "启动失败，请查看运行日志"
+    return
+  fi
+  retjson 0 "启动成功" "`status_payload`"
 }
 
 stop_service()
 {
-  "${APPCTRL}" stop >/dev/null 2>&1
-  retjson 0 "停止成功"
+  "${APPCTRL}" stop >/dev/null 2>&1 || true
+  retjson 0 "已停止服务" "`status_payload`"
 }
 
 restart_service()
 {
-  "${APPCTRL}" restart >/dev/null 2>&1
-  retjson 0 "重启成功"
+  mkdir -p "${CONFDIR}"
+  printf 'status=enable\n' > "${APPCONF}"
+  if ! "${APPCTRL}" restart >/dev/null 2>&1; then
+    retjson 1 "重启失败，请查看运行日志"
+    return
+  fi
+  retjson 0 "重启成功" "`status_payload`"
+}
+
+clear_log()
+{
+  LOGFILE="$(find_logfile || true)"
+  if [ -n "${LOGFILE}" ] && [ -f "${LOGFILE}" ]; then
+    : > "${LOGFILE}" 2>/dev/null || true
+  fi
+  retjson 0 "日志已清空"
 }
 
 get_log()
 {
   LOGFILE="$(find_logfile || true)"
+  lines="$(resolve_log_lines)"
+  file_size="0"
 
   if [ -n "${LOGFILE}" ]; then
+    file_size="$(wc -c < "${LOGFILE}" 2>/dev/null | tr -d ' ' || echo 0)"
     log_content="$(read_log_content "${LOGFILE}")"
     if [ -z "${log_content}" ]; then
       log_content="日志为空"
@@ -101,7 +152,8 @@ get_log()
     log_content="未找到日志文件，已检查 ${WORKDIR}/logs 和 /root/.msm/logs"
   fi
 
-  printf '{"log_content":"%s","log_file":"%s"}' "${log_content}" "${LOGFILE}"
+  printf '{"log_content":"%s","log_file":"%s","lines":%s,"file_size":%s}' \
+    "${log_content}" "${LOGFILE}" "${lines}" "${file_size:-0}"
 }
 
 case "${CGI_action}" in
@@ -123,6 +175,10 @@ case "${CGI_action}" in
   "restart_service")
     action_check
     restart_service
+    ;;
+  "clear_log")
+    action_check
+    clear_log
     ;;
   "get_log")
     retjson 0 "OK" "`get_log`"

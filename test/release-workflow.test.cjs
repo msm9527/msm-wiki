@@ -128,14 +128,73 @@ test('macOS desktop workflows isolate and retry DMG creation', () => {
   }
 })
 
-test('Panabit packaging uses the merged single MSM runtime', () => {
+test('Panabit packaging uses the merged single MSM musl runtime, compressed payload, and standardized APX contract', () => {
+  const os = require('node:os')
+  const { execFileSync } = require('node:child_process')
   const builder = fs.readFileSync(path.join(root, '.github/panabit/build-apx.sh'), 'utf8')
   const afterInstall = fs.readFileSync(path.join(root, '.github/panabit/template/afterinstall'), 'utf8')
+  const afterUninstall = fs.readFileSync(path.join(root, '.github/panabit/template/afteruninstall'), 'utf8')
 
   assert.match(builder, /if \[\[ ! -f "\$\{PKG_DIR\}\/msm" \]\]/)
-  assert.match(builder, /install -m 0755 "\$\{PKG_DIR\}\/msm" "\$\{STAGE_DIR\}\/bin\/msm"/)
-  assert.doesNotMatch(builder, /msm-edge/)
+  assert.match(builder, /gzip -9 -n -c "\$\{PKG_DIR\}\/msm" > "\$\{STAGE_DIR\}\/bin\/msm\.gz"/)
+  assert.match(afterInstall, /gzip -dc "\$\{SCRIPT_DIR\}\/bin\/msm\.gz" > "\$\{BINDIR\}\/msm\.new"/)
+  assert.match(afterUninstall, /rm -f "\$\{WORKDIR\}\/bin\/msm"/)
   assert.doesNotMatch(afterInstall, /msm-edge/)
+
+  for (const workflow of workflows) {
+    const source = fs.readFileSync(path.join(root, workflow), 'utf8')
+    assert.match(source, /name: 生成派网 APX 安装包\n\s+if: \(matrix\.target == 'linux-amd64-musl' \|\| matrix\.target == 'linux-arm64-musl'\)/)
+    assert.match(source, /APX_TARGET="\$\{RAW_TARGET%-musl\}"/)
+    assert.match(source, /OUTPUT_APX="dist\/msm-\$\{VERSION\}-\$\{APX_TARGET\}-panabit\.apx"/)
+  }
+
+  // Exercise real build-apx.sh end-to-end on a synthetic tarball.
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'msm-panabit-apx-'))
+  try {
+    const srcDir = path.join(temp, 'src')
+    const outApx = path.join(temp, 'out', 'msm-3.0.1-linux-amd64-panabit.apx')
+    const tarball = path.join(temp, 'msm-3.0.1-linux-amd64-musl.tar.gz')
+    fs.mkdirSync(srcDir, { recursive: true })
+    fs.writeFileSync(path.join(srcDir, 'msm'), '#!/bin/sh\necho fake-msm\n', { mode: 0o755 })
+    fs.writeFileSync(path.join(srcDir, 'THIRD_PARTY_NOTICES.md'), 'notices\n')
+    execFileSync('tar', ['-czf', tarball, '-C', srcDir, 'msm', 'THIRD_PARTY_NOTICES.md'])
+
+    execFileSync('bash', [
+      path.join(root, '.github/panabit/build-apx.sh'),
+      '3.0.1',
+      'linux-amd64-musl',
+      tarball,
+      outApx,
+    ])
+
+    const entries = execFileSync('tar', ['-tzf', outApx], { encoding: 'utf8' }).trim().split('\n')
+    for (const req of [
+      './app.inf',
+      './app.png',
+      './appctrl',
+      './preinstall',
+      './afterinstall',
+      './afteruninstall',
+      './bin/msm.gz',
+      './web/cgi/webmain',
+      './web/cgi/ajax_msm',
+      './web/html/main.html',
+      './web/html/server_config.html',
+      './web/html/server_log.html',
+    ]) {
+      assert.ok(entries.includes(req), `missing required APX entry ${req}`)
+    }
+    assert.ok(!entries.includes('./bin/msm'), 'must not include uncompressed ./bin/msm')
+
+    const appInfGb = execFileSync('tar', ['-xOzf', outApx, './app.inf'])
+    const appInfUtf8 = execFileSync('iconv', ['-f', 'GB18030', '-t', 'UTF-8'], { input: appInfGb, encoding: 'utf8' })
+    assert.match(appInfUtf8, /^app_version="3\.0\.1"$/m)
+    assert.match(appInfUtf8, /^app_target="linux-amd64"$/m)
+    assert.doesNotMatch(appInfUtf8.trimEnd(), /^\s*$/m, 'app.inf must have no blank lines')
+    assert.doesNotMatch(appInfUtf8, /__APP_/)
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true })
+  }
 })
 
 test('custom server uploads keep the mirror installer scripts synchronized', () => {
