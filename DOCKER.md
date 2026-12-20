@@ -1,12 +1,14 @@
 # MSM Docker 部署说明
 
-官方镜像同时提供主控端镜像 `msmbox/msm` 与独立 Docker 子节点镜像 `msmbox/msm-agent`，支持 `linux/amd64`、`linux/arm64` 和 `linux/arm/v7`（Debian 13 / Alpine 3.23 运行基线）。
+官方镜像同时提供主控端镜像 `msmbox/msm`（`linux/amd64`、`linux/arm64`）与独立 Docker 子节点镜像 `msmbox/msm-agent`（额外兼容 `linux/arm/v7`），基于 Debian 13 / Alpine 3.23 运行基线，支持 **Bridge（默认）**、**Macvlan（独立局域网 IP）** 与 **Host（宿主机网络）** 三种模式。
 
-完整图文教程见官方文档：
+完整图文教程（含 Macvlan / Bridge / Host 三模式完整参数与内核转发配置）见官方文档：
 - [Docker 部署教程](https://doc.msmbox.net/zh/guide/docker)
 - [Docker Center 与独立子节点 Agent](https://doc.msmbox.net/zh/guide/docker-center)
 
-## 快速启动（Docker Compose）
+## 快速启动（Host 模式 Docker Compose）
+
+> Docker 禁止 `network_mode: host` 与 `sysctls:` 同用：若未启用 `privileged: true`，请先在宿主机开启 `net.ipv4.ip_forward=1` 与 `net.ipv6.conf.all.forwarding=1`；如需独立局域网 IP（避免占用宿主 53/80/443 端口）或使用默认 Bridge 端口映射，详见 [Docker 部署教程](https://doc.msmbox.net/zh/guide/docker#bridge-macvlan-host)。
 
 ```yaml
 services:

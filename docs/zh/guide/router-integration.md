@@ -41,7 +41,7 @@ MSM 文档默认假设 **MosDNS 与当前活动代理核心（Clash 或 Sing-Box
 - **分体部署**：DHCP DNS 指向 MosDNS 所在主机；FakeIP、Telegram、Netflix 等静态路由指向透明代理所在主机
 
 ::: warning Docker 部署网络边界
-若 MSM 运行在 Docker 中并作为旁路由承接主路由指向的 **FakeIP 静态路由**，容器必须使用 **`network_mode: host`** 或 **`macvlan`**，使 MSM 拥有与局域网直达的二层网络地址。默认 **`bridge` NAT 隔离网络**无法承接来自主路由的 FakeIP 静态路由，仅适用于非 FakeIP 纯 DNS 端口映射（`:53`）。详见 [Docker 安装](/zh/guide/docker#bridge-与-host-网络)。
+若 MSM 运行在 Docker 中并作为旁路由承接主路由指向的 **FakeIP 静态路由**，容器必须使用 **`network_mode: host`** 或 **`macvlan`**，使 MSM 拥有与局域网直达的二层网络地址。默认 **`bridge` NAT 隔离网络**无法承接来自主路由的 FakeIP 静态路由，仅适用于非 FakeIP 纯 DNS 端口映射（`:53`）。详见 [Docker 安装 → 网络模式对比](/zh/guide/docker#bridge-macvlan-host)。
 :::
 
 ## 变量约定

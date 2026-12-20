@@ -1,6 +1,9 @@
 # Docker 安装
 
-MSM 提供多架构 Docker 镜像（`msmbox/msm`）。默认推荐 **Bridge + 显式端口映射**；确实需要直接接管宿主机网络或旁路由透明代理时，也可以使用 Linux Host 网络模式。
+MSM 提供多架构 Docker 镜像（`msmbox/msm`），完整支持 **Bridge（默认桥接）**、**Macvlan（独立局域网 IP）** 与 **Host（宿主机网络）** 三种部署模式：
+
+- 仅使用 Web 面板、显式代理端口、纯 DNS 端口映射、Edge 反代或 Docker 管理时，推荐 **Bridge + 显式端口映射**。
+- 作为旁路由承接全屋 DNS + FakeIP 静态路由时，请使用 **Macvlan**（拥有独立局域网 IP、不占宿主机端口）或 Linux **Host** 模式。
 
 ## 部署前准备
 
@@ -35,6 +38,7 @@ services:
       net.ipv4.ip_forward: "1"
       net.ipv6.conf.all.forwarding: "1"
       net.ipv6.conf.all.accept_ra: "2"
+      net.ipv6.conf.default.accept_ra: "2"
     ports:
       - "${MSM_WEB_PORT:-7777}:7777"
       - "53:53/udp"
@@ -52,10 +56,10 @@ services:
       # - /var/run/docker.sock:/var/run/docker.sock:ro
 ```
 
-创建 `.env`（生产环境推荐固定不可变版本标签，如 `msmbox/msm:2.10.16`）：
+创建 `.env`（生产环境推荐固定不可变版本标签，如 `msmbox/msm:3.0.2`）：
 
 ```dotenv
-MSM_IMAGE=msmbox/msm:2.10.16
+MSM_IMAGE=msmbox/msm:3.0.2
 JWT_SECRET=替换为至少32个随机字符
 MSM_DATA_DIR=./data
 MSM_WEB_PORT=7777
@@ -84,6 +88,7 @@ docker run -d \
   --sysctl net.ipv4.ip_forward=1 \
   --sysctl net.ipv6.conf.all.forwarding=1 \
   --sysctl net.ipv6.conf.all.accept_ra=2 \
+  --sysctl net.ipv6.conf.default.accept_ra=2 \
   -p 7777:7777 \
   -p 53:53/udp \
   -p 53:53/tcp \
@@ -103,21 +108,123 @@ docker run -d \
 如果需要把其他服务器或 NAS 上的 Docker 接入 MSM 统一管理，目标主机无需安装完整 MSM，只需部署轻量独立镜像 **`msmbox/msm-agent`**。详见 [Docker 管理 → 独立 Agent 子节点](/zh/guide/docker-center#独立-agent-子节点)。
 :::
 
-## Bridge 与 Host 网络
+## 网络模式对比（Bridge / Macvlan / Host） {#bridge-macvlan-host}
+
+| 网络模式 | 局域网独立 IP | 承接主路由 FakeIP / 旁路由 | 是否支持 `--sysctl` | 典型适用场景 |
+| --- | --- | --- | --- | --- |
+| **Bridge（默认）** | 否（容器隔离 NAT 网段） | 否（仅支持 Real-IP / 工作流纯 DNS 端口映射） | 支持 | Web 面板、显式代理（`7890-7892`）、Edge 反代、纯 DNS 映射、Docker 管理 |
+| **Macvlan** | 是（局域网二层独立 IP） | 支持 | 支持 | OpenWrt / 群晖 / 飞牛 / NAS 独立局域网 IP 旁路由（不与宿主 `53`/`80`/`443` 冲突） |
+| **Host（仅 Linux）** | 共用宿主机 IP | 支持 | **不支持**（需宿主预设或 `--privileged`） | OpenWrt / Debian / Linux 软路由旁路由零隔离直通 |
 
 ### Bridge（默认）
 
-Bridge 适合大多数部署，端口暴露清晰，也便于限制访问来源。需要注意：
+Bridge 适合大多数非透明旁路由部署，端口暴露清晰，也便于限制访问来源。需要注意：
 
 - 容器中的 `127.0.0.1` 只指向容器自身。
 - Edge 反向代理或 Cloudflare Tunnel 发布宿主机 / LAN 服务时，应填写容器实际可达的宿主机地址、LAN IP 或同网络服务名。
 - MSM 无法自动读取宿主机 LAN 接口时，可用 `MSM_HOST_LAN_HINTS`、`MSM_HOST_LAN_CIDRS` 和 `MSM_HOST_PUBLIC_IP` 提供只读提示。
 - 需要 DNS、代理、远程回家、Edge 反向代理或 L4 端口转发时，必须映射对应 TCP / UDP 端口。
-- **旁路由 FakeIP 限制**：Bridge NAT 隔离网段无法承接主路由指向的 FakeIP 静态路由（仅适合非 FakeIP 纯 DNS 端口映射或显式代理端口访问）；如需作为旁路由对接主路由 FakeIP 静态路由，请改用下方 **Host 模式** 或 **`macvlan`**，让容器直接拥有局域网二层可达地址。
+- **非特权只读 `/proc/sys` 与 IPv6**：按上方示例传入 `--sysctl` 参数即可正常运行（MSM 已自动容错只读 `/proc/sys` 下的 `eth0/accept_ra`）。若旧版 Docker 在 IPv4-only 桥接网络下默认将容器内 `disable_ipv6` 设为 `1`，可追加 `--sysctl net.ipv6.conf.all.disable_ipv6=0`，或在初始化「网络」步骤关闭 IPv6。
+- **旁路由 FakeIP 限制**：Bridge NAT 隔离网段无法承接主路由指向的 FakeIP 静态路由（仅适合非 FakeIP 纯 DNS 端口映射或显式代理端口访问）；如需作为旁路由对接主路由 FakeIP 静态路由，请改用下方 **Macvlan** 或 **Host** 模式，让容器直接拥有局域网二层可达地址。
 
-### Host（可选，仅 Linux）
+### Macvlan（独立局域网 IP，推荐用于 OpenWrt / NAS 旁路由） {#macvlan}
 
-Host 模式直接使用宿主机网络命名空间，适合旁路由 DNS + 透明代理或必须管理宿主机网络的场景：
+Macvlan 让容器直接拥有一个与家庭局域网同网段的独立 IP，**既不会与宿主机已占用的 `53`/`80`/`443` 端口冲突，又能完整支持主路由一键接管与 FakeIP 静态路由**：
+
+```bash
+# 1. 创建 macvlan 网络（将 parent 替换为实际局域网接口，例如 OpenWrt 为 br-lan，Debian/Ubuntu 为 eth0/ens18）
+docker network create -d macvlan \
+  --subnet=192.168.1.0/24 \
+  --gateway=192.168.1.1 \
+  -o parent=br-lan \
+  msm-lan
+
+# 如需同时承接 IPv6，可创建 IPv4 + IPv6 双栈 macvlan（替换为你的局域网 ULA / IPv6 前缀）：
+# docker network create -d macvlan \
+#   --subnet=192.168.1.0/24 --gateway=192.168.1.1 \
+#   --ipv6 --subnet=fd00:1::/64 --gateway=fd00:1::1 \
+#   -o parent=br-lan \
+#   msm-lan
+
+# 2. 启动 MSM 容器并固定静态局域网 IP（无需 -p 端口映射）
+docker run -d \
+  --name msm \
+  --restart unless-stopped \
+  --network msm-lan \
+  --ip 192.168.1.250 \
+  --cap-add NET_ADMIN \
+  --cap-add NET_RAW \
+  --device /dev/net/tun:/dev/net/tun \
+  --sysctl net.ipv4.ip_forward=1 \
+  --sysctl net.ipv6.conf.all.forwarding=1 \
+  --sysctl net.ipv6.conf.all.accept_ra=2 \
+  --sysctl net.ipv6.conf.default.accept_ra=2 \
+  -e JWT_SECRET='替换为至少32个随机字符' \
+  -e MSM_CONFIG_DIR=/opt/msm \
+  -e TZ=Asia/Shanghai \
+  -v /opt/msm:/opt/msm \
+  msmbox/msm:latest
+```
+
+或使用 Docker Compose 接入已创建的 `msm-lan`：
+
+```yaml
+services:
+  msm:
+    image: ${MSM_IMAGE:-msmbox/msm:latest}
+    container_name: msm
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    sysctls:
+      net.ipv4.ip_forward: "1"
+      net.ipv6.conf.all.forwarding: "1"
+      net.ipv6.conf.all.accept_ra: "2"
+      net.ipv6.conf.default.accept_ra: "2"
+    networks:
+      msm-lan:
+        ipv4_address: 192.168.1.250
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?请先在 .env 中设置至少 32 位随机 JWT_SECRET}
+      MSM_CONFIG_DIR: /opt/msm
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - ${MSM_DATA_DIR:-./data}:/opt/msm
+
+networks:
+  msm-lan:
+    external: true
+```
+
+::: tip OpenWrt / NAS 使用 Macvlan 的两个关键提醒
+1. **非特权只读 `/proc/sys` 兼容**：Docker 在未开 `--privileged` 时会把 `/proc/sys` 挂载为只读，MSM 已自动兼容只读容器中的 `eth0/accept_ra=1`，无需强开特权模式。但如果你通过 OpenWrt LuCI Dockerman 等图形界面创建容器、漏填了 `--sysctl net.ipv6.conf.all.forwarding=1`，在开启 IPv6 时会提示只读写入失败——补齐该 sysctl（或开启特权模式），或若仅用 IPv4 可在向导「网络」步骤关闭 IPv6。
+2. **Macvlan 容器无法直接访问父宿主机自身 IP**：这是 Linux 内核 Macvlan 隔离特性。若 MSM 容器就部署在**主路由 OpenWrt 本机**上，建议改用下方 **Host 模式**（或在宿主机增加 macvlan shim 桥接接口）；若主路由是另一台独立路由器（例如爱快 / RouterOS / 另一台 OpenWrt），Macvlan 容器与主路由之间二层直通，可直接一键接管。
+:::
+
+### Host（宿主机网络，仅 Linux） {#host}
+
+Host 模式直接使用宿主机网络命名空间，适合 OpenWrt / Linux 软路由旁路由 DNS + 透明代理或必须管理宿主机网络的场景：
+
+::: warning Host 模式与 `--sysctl` 的重要区别
+Docker 引擎**禁止**将 `network_mode: host` 与 `sysctls:`（`--sysctl`）同时使用；同时在未开启 `privileged: true` 时，容器内 `/proc/sys` 依然是只读的。请按下面任选其一：
+- **最小权限方式（推荐）**：容器保持 `cap_add: [NET_ADMIN, NET_RAW]`，并在**宿主机**预先配置并持久化内核转发参数：
+  ```bash
+  cat <<'EOF' | sudo tee /etc/sysctl.d/99-msm.conf
+  net.ipv4.ip_forward = 1
+  net.ipv4.conf.all.rp_filter = 2
+  net.ipv4.conf.default.rp_filter = 2
+  net.ipv4.conf.all.src_valid_mark = 0
+  net.ipv6.conf.all.forwarding = 1
+  net.ipv6.conf.all.accept_ra = 2
+  net.ipv6.conf.default.accept_ra = 2
+  EOF
+  sudo sysctl --system
+  ```
+- **一键托管方式（适合 OpenWrt 等未预设内核参数的宿主机）**：在 Compose 中启用 `privileged: true`（或 `docker run` 追加 `--privileged`），由 MSM 自动配置所需 sysctl。
+:::
 
 ```yaml
 services:
@@ -140,7 +247,7 @@ services:
       - ${MSM_DATA_DIR:-./data}:/opt/msm
 ```
 
-启用 `network_mode: host` 时必须删除 `ports:` 字段，并在宿主机防火墙中限制 `7777` 等管理端口的访问来源。
+启用 `network_mode: host` 时必须删除 `ports:` 字段，并在宿主机防火墙中限制 `7777` 等管理端口的访问来源。MSM 会自动识别 Host 网络命名空间（不会误判为 Bridge NAT）、在多网卡 OpenWrt 宿主机上按目标主路由自动匹配对应网卡，并在宿主机存在 Docker `DOCKER-USER` 链时自动幂等放行局域网转发流量。
 
 ## 端口与监听
 
@@ -206,9 +313,13 @@ ss -lntup | grep ':53 '
 
 可将宿主端口映射为其他值，或确认网络恢复方案后再调整占用服务。
 
-### 容器能启动，但透明代理或 TUN 不工作
+### 容器能启动，但初始化提示 `/proc/sys/...: read-only file system` 或透明代理 / TUN 不工作
 
-确认 `/dev/net/tun` 存在、容器具有 `NET_ADMIN` / `NET_RAW`，并检查内核 IPv4/IPv6 转发参数与容器日志。部分受限虚拟化环境（如无特权 LXC）需要在宿主机放行 TUN 与 nftables 能力。
+非特权容器默认以只读方式挂载 `/proc/sys`：
+
+- **Bridge / Macvlan 模式**：确认容器具有 `NET_ADMIN` / `NET_RAW`、`/dev/net/tun`，并在启动参数中补齐 `--sysctl net.ipv4.ip_forward=1 --sysctl net.ipv6.conf.all.forwarding=1 --sysctl net.ipv6.conf.all.accept_ra=2 --sysctl net.ipv6.conf.default.accept_ra=2`（旧版 Docker IPv4-only 网络如需开启 IPv6 可再补 `--sysctl net.ipv6.conf.all.disable_ipv6=0`，仅使用 IPv4 可直接在初始化「网络」步骤关闭 IPv6）。
+- **Host 模式**：Docker 禁止 `--network host` 与 `--sysctl` 同用，请在宿主机执行 `sysctl -w`（并写入 `/etc/sysctl.d/99-msm.conf`）预设转发参数，或为容器开启 `--privileged`。
+- 部分受限虚拟化环境（如无特权 LXC）需要在宿主机放行 TUN 与 nftables 能力。
 
 ### 反向代理或 Cloudflare 访问不到宿主机服务
 
