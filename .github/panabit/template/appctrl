@@ -360,6 +360,26 @@ stop_service() {
   rm -f "${PIDFILE}"
 }
 
+running_exe_is_stale() {
+  pid="$1"
+  expected_bin="$2"
+  [ -n "${pid}" ] && [ -n "${expected_bin}" ] || return 1
+  if [ ! -L "/proc/${pid}/exe" ]; then
+    return 1
+  fi
+  live_exe="$(readlink "/proc/${pid}/exe" 2>/dev/null || true)"
+  [ -n "${live_exe}" ] || return 1
+  case "${live_exe}" in
+    *" (deleted)")
+      return 0
+      ;;
+  esac
+  if [ "${live_exe}" != "${expected_bin}" ]; then
+    return 0
+  fi
+  return 1
+}
+
 start_service() {
   ensure_dirs
   bin_path="$(resolve_binary 2>/dev/null || true)"
@@ -371,7 +391,11 @@ start_service() {
   ensure_config "${bin_path}"
 
   if is_running; then
-    return 0
+    if running_exe_is_stale "${RUNNING_PID}" "${bin_path}"; then
+      stop_service
+    else
+      return 0
+    fi
   fi
 
   rotate_log_if_needed

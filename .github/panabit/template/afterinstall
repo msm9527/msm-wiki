@@ -53,8 +53,15 @@ chmod 0755 "${PGAPP}/appctrl" 2>/dev/null || true
 chmod 0755 "${SCRIPT_DIR}/web/cgi/"* 2>/dev/null || true
 chmod 0755 "${PGAPP}/web/cgi/"* 2>/dev/null || true
 
-# Publish Web UI files immediately; ajax_app_store invokes `appctrl start` right after.
+# Publish Web UI files immediately, then restart any pre-upgrade MSM process
+# still running from the unlinked old binary so upgrades take effect immediately
+# even when Panabit's ajax_app_store skips preinstall or calls `appctrl start`.
 "${SCRIPT_DIR}/appctrl" upload_ui >/dev/null 2>&1 || true
+if [ "$("${SCRIPT_DIR}/appctrl" status 2>/dev/null || echo enable)" = "enable" ]; then
+  "${SCRIPT_DIR}/appctrl" restart >/dev/null 2>&1 || true
+else
+  "${SCRIPT_DIR}/appctrl" stop >/dev/null 2>&1 || true
+fi
 
 sync
 exit 0
