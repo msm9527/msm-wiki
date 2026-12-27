@@ -32,7 +32,7 @@ MSM 已内置 **RouterOS v7 REST API** 在线联动能力，无需手写 CLI 命
 - `{MSM主机IPv4}`：MSM 主机的 IPv4 地址
 - `{MSM主机IPv6}`：MSM 主机的 IPv6 地址，推荐使用 ULA 或 GUA，例如 `fd00:20::2`
 - `{MSM当前FakeIPv4网段}`：以 MSM 当前设置页为准（新安装默认规范为 `28.0.0.0/8`）
-- `{MSM当前FakeIPv6网段}`：以 MSM 当前设置页为准（启用代理 IPv6 时，新安装默认 `fd42:4242:4242::/48`）
+- `{MSM当前FakeIPv6网段}`：以 MSM 当前设置页为准（启用代理 IPv6 时，新安装默认 `2001:2::/48`）
 
 ### 示例环境
 

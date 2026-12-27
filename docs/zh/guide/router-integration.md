@@ -49,7 +49,7 @@ MSM 文档默认假设 **MosDNS 与当前活动代理核心（Clash 或 Sing-Box
 - `{MSM主机IPv4}`：MSM 在局域网中的 IPv4 地址
 - `{MSM主机IPv6}`：MSM 在局域网中的 IPv6 地址，推荐使用 ULA 或 GUA，例如 `fd00::2`
 - `{MSM当前FakeIPv4网段}`：MSM 设置页当前显示的 FakeIP IPv4 地址池（新安装默认 `28.0.0.1/8`，写入静态路由时规范为 `28.0.0.0/8`）
-- `{MSM当前FakeIPv6网段}`：MSM 设置页当前显示的 FakeIP IPv6 地址池（启用代理 IPv6 时，新安装默认 `fd42:4242:4242::/48`）
+- `{MSM当前FakeIPv6网段}`：MSM 设置页当前显示的 FakeIP IPv6 地址池（启用代理 IPv6 时，新安装默认 `2001:2::/48`）
 
 ::: tip 重要
 FakeIP 地址池必须和 MSM 中 MosDNS / 当前活动代理核心实际启用的地址池一致。主路由只负责把这些网段送到 MSM，不负责还原域名。
