@@ -38,6 +38,7 @@ test('proxy-core workflows update fixed releases in place without claiming lates
     assert.match(content, /--clobber/, `${workflow} must upload replacement assets with --clobber`)
     assert.match(content, /findReleaseByTag/, `${workflow} must support first-run draft release lookup`)
     assert.match(content, /listReleases/, `${workflow} must fall back to listReleases for draft releases`)
+    assert.match(content, /error\.status !== 404 && error\.status !== 422/, `${workflow} must handle HTTP 422 on missing tag ref before createRef`)
     assert.doesNotMatch(content, /msm9527\/mosdns/, `${workflow} must not reference retired msm9527/mosdns`)
   }
 })
