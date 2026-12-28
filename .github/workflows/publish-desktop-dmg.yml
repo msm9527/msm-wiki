@@ -11,6 +11,14 @@ on:
         description: 'Exact source SHA recorded in the release'
         required: true
         type: string
+      arm64_runner:
+        description: 'Runner for darwin-arm64 (use macos-26-intel cross-compile fallback when macos-26 queue is congested)'
+        required: false
+        default: 'macos-26'
+        type: choice
+        options:
+          - macos-26
+          - macos-26-intel
 
 permissions:
   contents: write
@@ -22,7 +30,7 @@ concurrency:
 jobs:
   desktop:
     name: 补发 macOS 桌面应用（DMG 与更新归档）
-    runs-on: ${{ matrix.runs_on }}
+    runs-on: ${{ matrix.target == 'darwin-arm64' && (inputs.arm64_runner || 'macos-26') || matrix.runs_on }}
     strategy:
       fail-fast: false
       matrix:
@@ -114,7 +122,11 @@ jobs:
           if [ -f "scripts/verify-executable-sha256.sh" ]; then
             bash scripts/verify-executable-sha256.sh dist/msm
           fi
-          dist/msm --version >/dev/null
+          if [ "$(uname -m)" = "${{ matrix.macho_arch }}" ]; then
+            dist/msm --version >/dev/null
+          else
+            echo "跨架构构建 ($(uname -m) -> ${{ matrix.macho_arch }})：跳过宿主机执行 dist/msm --version，已通过 SHA256SUMS、lipo、codesign 与内嵌摘要校验"
+          fi
           if [ -f dist/mdns ]; then
             MDNS_ARCHS="$(lipo -archs dist/mdns)"
             if [ "${MDNS_ARCHS}" != "${{ matrix.macho_arch }}" ]; then
@@ -191,7 +203,11 @@ jobs:
           if [ -f "scripts/verify-executable-sha256.sh" ]; then
             bash scripts/verify-executable-sha256.sh "$BUNDLED_MSM"
           fi
-          "$BUNDLED_MSM" --version >/dev/null
+          if [ "$(uname -m)" = "$EXPECTED_ARCH" ]; then
+            "$BUNDLED_MSM" --version >/dev/null
+          else
+            echo "跨架构构建 ($(uname -m) -> ${EXPECTED_ARCH})：跳过宿主机执行内置 msm --version"
+          fi
           if [ -f "$DIST_ROOT/mdns" ]; then
             BUNDLED_MDNS="$APP_PATH/Contents/Resources/mdns"
             test -x "$BUNDLED_MDNS"
@@ -295,8 +311,12 @@ jobs:
             exit 1
           fi
           codesign --verify --strict --verbose=4 "$DMG_BUNDLED_MSM"
-          "$DMG_BUNDLED_MSM" --version >/dev/null
-          echo "DMG 内置后端签名和可执行性验证通过: ${DMG_BUNDLED_MSM_ARCHS}"
+          if [ "$(uname -m)" = "$EXPECTED_ARCH" ]; then
+            "$DMG_BUNDLED_MSM" --version >/dev/null
+          else
+            echo "跨架构构建 ($(uname -m) -> ${EXPECTED_ARCH})：跳过宿主机执行 DMG 内置 msm --version"
+          fi
+          echo "DMG 内置后端签名和完整性验证通过: ${DMG_BUNDLED_MSM_ARCHS}"
 
           cleanup_dmg_mount
           trap - EXIT
