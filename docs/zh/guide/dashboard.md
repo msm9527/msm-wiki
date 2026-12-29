@@ -30,9 +30,13 @@
 | 主机名 | 设备的主机名（如 `my-server.local`） |
 | 系统平台 | 操作系统与架构的组合（如 `debian · linux/amd64`） |
 | 运行时间 | MSM 服务的连续运行时长 |
-| IPv4 | 本机局域网 IPv4，可点击复制 |
-| IPv6 LAN | 链路本地或局域网 IPv6 |
-| IPv6 WAN | 可独立公网路由的 IPv6（存在时显示） |
+| IPv4 | 本机局域网 IPv4，可点击复制；活跃 HA 主节点持有的共用 IPv4 会在下方标注 `VIP` |
+| IPv6 LAN | 链路本地或局域网 IPv6（含活跃 HA 主节点持有的 ULA `VIP`） |
+| IPv6 WAN | 可独立公网路由的 IPv6（存在时显示；活跃 HA 主节点持有的公网/动态 PD `VIP` 会直接展示并标注 `VIP`，过期的运营商 `deprecated` 前缀仍自动隐藏） |
+
+::: tip 双机主备（HA）网络地址展示说明
+开启[双机主备双栈共用接管地址（VIP）](/zh/guide/ha-standby#how-vip-works)后，**活跃主节点**始终将宿主机固有 IP 排在首位，并在下方直接展示当前持有的 IPv4 / IPv6 `VIP`；**热备节点**不持有 VIP，仅显示自身固有 IP。
+:::
 
 ## 硬件信息卡片
 
