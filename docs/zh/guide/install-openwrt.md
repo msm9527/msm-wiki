@@ -172,7 +172,9 @@ msm service recover-dns -c /etc/msm --wait 40s
 /etc/init.d/msm stop && apk add --allow-untrusted ./msm-*.apk ./luci-app-msm-*.apk
 ```
 
-**更新和卸载都必须先停服成功，再通过 `&&` 执行包操作。** 停服脚本会读取 UCI 中的数据目录并恢复 DNS，无需为自定义目录改写上述命令。APK 即使遇到恢复钩子失败，也可能继续替换或删除程序，不能依赖钩子阻止包操作。若停止失败，请先解决冲突或使用上文的 `recover-dns` 命令恢复，不要继续更新或卸载。
+**更新和卸载都建议先停服成功，再通过 `&&` 执行包操作。** 升级时停服脚本执行 `msm network cleanup`，会在保持已运行的 DNS 与代理数据面零中断的前提下平滑升级并热接管；卸载脚本（`opkg remove` / `apk del`）则会停止全部托管服务并自动恢复 `dnsmasq` 系统 DNS 与网络规则。APK 即使遇到钩子失败也可能继续替换或删除程序，若停止或卸载恢复失败，请先排查冲突或执行 `msm stop` / `msm service recover-dns` 后再操作。
+
+> 若当前从旧版 `beta-3.0.0` ~ `beta-3.1.2`（OPKG 固件）升级到新版时遇到“停止 MSM 服务失败：`mosdns` 仍在运行，保留 DNS 端口接管”，可先执行一次 `msm stop mdns`（或在面板「服务进程」停止 DNS 核心）再点击更新，或通过 SSH 执行 `msm stop && opkg install ./msm_*.ipk ./luci-app-msm_*.ipk && /etc/init.d/msm start` 完成过渡；升级到新版后即可支持一键零中断在线更新。
 
 升级保留 UCI 配置和应用数据；原先启用的服务在升级后恢复运行。
 

@@ -4,7 +4,19 @@
 /etc/init.d/msm stop || exit $?
 case "${1:-}" in
 	upgrade) ;;
-	*) /etc/init.d/msm disable ;;
+	*)
+		/etc/init.d/msm disable
+		if [ -x /usr/bin/msm ]; then
+			config_dir="$(uci -q get msm.main.config_dir 2>/dev/null || true)"
+			[ -n "$config_dir" ] || config_dir=/etc/msm
+			case "$config_dir" in
+				/|*//*|/../*|/..|/./*|/.|/*/../*|/*/..|/*/./*|/*/.) exit 1 ;;
+				/*) ;;
+				*) exit 1 ;;
+			esac
+			/usr/bin/msm network cleanup --stop-services -c "$config_dir" --timeout 40s || exit $?
+		fi
+		;;
 esac
 # Configuration and application data are intentionally retained.
 exit 0

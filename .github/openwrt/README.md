@@ -116,16 +116,21 @@ made while DNS is leased are preserved. Other occupied ports are reported with
 their protocol, address and process when available; unrelated services are not
 terminated automatically.
 
-The service and package hooks request DNS recovery and propagate failures, but
-apk v3 may still remove or replace the executable after a hook fails. Before
-upgrading or removing packages, require a successful stop with `&&`:
+The `service_stopped` hook runs fail-open `msm network cleanup -c <config_dir>`:
+during restarts and upgrades, live data-plane cores (`mdns`/proxy) remain running
+for zero-downtime handover, while stopped/crashed cores trigger safe host DNS
+restoration and orphaned proxy-rule cleanup. During package removal (`msm-prerm`
+when not upgrading), `msm network cleanup --stop-services -c <config_dir> --timeout 40s`
+stops every managed service and restores dnsmasq DNS port 53, propagating errors.
+Because apk v3 may still remove or replace the executable after a hook fails,
+require a successful stop with `&&` before manual package operations:
 
 ```sh
-# Upgrade
+# Upgrade (zero-downtime for live data plane on >= beta-3.1.3)
 /etc/init.d/msm stop && apk add --allow-untrusted ./msm-*.apk ./luci-app-msm-*.apk
 
-# Or remove
-/etc/init.d/msm stop && apk del luci-app-msm msm
+# Or remove (full stop + DNS/network restoration)
+msm stop && apk del luci-app-msm msm
 ```
 
 The init script reads the configured data directory. If stop fails, do not

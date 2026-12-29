@@ -33,6 +33,7 @@ start_service() {
 	procd_open_instance
 	procd_set_param command /usr/bin/msm serve -c "$config_dir" -p "$port"
 	procd_set_param env MSM_DISABLE_CONSOLE_LOG=1
+	procd_set_param limits nofile="65535 65535"
 	procd_set_param respawn 3600 5 5
 	procd_set_param stdout 1
 	procd_set_param stderr 1
@@ -45,8 +46,9 @@ service_triggers() {
 	procd_add_reload_trigger msm
 }
 
-# procd termination is asynchronous. Recover only after the managed processes
-# and their DNS sockets have gone; the CLI verifies persisted ownership.
+# rc.common invokes this after requesting procd termination. Fail-open
+# cleanup preserves live data-plane cores (mdns/proxy) during restarts and
+# upgrades, and restores host DNS / cleans orphaned rules when cores stopped.
 service_stopped() {
 	local config_dir
 	config_load msm
@@ -56,5 +58,5 @@ service_stopped() {
 		/*) ;;
 		*) return 1 ;;
 	esac
-	/usr/bin/msm service recover-dns -c "$config_dir" --wait 40s
+	/usr/bin/msm network cleanup -c "$config_dir"
 }

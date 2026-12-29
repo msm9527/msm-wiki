@@ -1,5 +1,15 @@
 #!/bin/sh
 [ -z "${IPKG_INSTROOT:-}" ] || exit 0
 [ "${IPKG_NO_SCRIPT:-0}" != 1 ] || exit 0
-[ ! -x /etc/init.d/msm ] || /etc/init.d/msm stop || exit $?
+if [ -x /etc/init.d/msm ]; then
+	if grep -q 'service recover-dns' /etc/init.d/msm 2>/dev/null; then
+		# Legacy init scripts (<= beta-3.1.2) invoked `msm service recover-dns`
+		# in service_stopped(), which deadlocks for 40s against MSM 3.0's
+		# zero-downtime data-plane preservation. Stop the procd instance directly
+		# so apk can replace /etc/init.d/msm with the fail-open cleanup script.
+		ubus call service delete '{"name":"msm"}' >/dev/null 2>&1 || true
+	else
+		/etc/init.d/msm stop || exit $?
+	fi
+fi
 exit 0

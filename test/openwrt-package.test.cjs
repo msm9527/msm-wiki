@@ -229,9 +229,13 @@ function lifecycle(t, script, enabled, args = [], env = {}) {
   const dir = scratch(t);
   const log = path.join(dir, 'calls');
   const init = path.join(dir, 'msm-init');
+  const msmBin = path.join(dir, 'msm-bin');
   fs.writeFileSync(init, '#!/bin/sh\nprintf "%s\\n" "$*" >> "$CALLS"\n', { mode: 0o755 });
-  fs.writeFileSync(path.join(dir, 'uci'), '#!/bin/sh\nprintf "%s\\n" "$ENABLED"\n', { mode: 0o755 });
-  const executable = fs.readFileSync(path.join(templates, 'scripts', script), 'utf8').replaceAll('/etc/init.d/msm', init);
+  fs.writeFileSync(msmBin, '#!/bin/sh\nprintf "msm:%s\\n" "$*" >> "$CALLS"\n', { mode: 0o755 });
+  fs.writeFileSync(path.join(dir, 'uci'), '#!/bin/sh\nif [ "$3" = "msm.main.config_dir" ]; then printf "/etc/msm\\n"; else printf "%s\\n" "$ENABLED"; fi\n', { mode: 0o755 });
+  const executable = fs.readFileSync(path.join(templates, 'scripts', script), 'utf8')
+    .replaceAll('/etc/init.d/msm', init)
+    .replaceAll('/usr/bin/msm', msmBin);
   const result = run('sh', ['-s', '--', ...args], { input: executable, env: { ...process.env, PATH: dir + ':' + process.env.PATH, CALLS: log, ENABLED: enabled, ...env } });
   successful(result);
   return fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n') : [];
@@ -242,7 +246,7 @@ test('install and upgrade register reload triggers even when disabled and respec
   assert.deepEqual(lifecycle(t, 'msm-postinst', '1', [], { IPKG_INSTROOT: '/staging' }), []);
   assert.deepEqual(lifecycle(t, 'msm-postinst', '1', [], { IPKG_NO_SCRIPT: '1' }), []);
   assert.deepEqual(lifecycle(t, 'msm-prerm', '1', ['upgrade']), ['stop']);
-  assert.deepEqual(lifecycle(t, 'msm-prerm', '1', ['remove']), ['stop', 'disable']);
+  assert.deepEqual(lifecycle(t, 'msm-prerm', '1', ['remove']), ['stop', 'disable', 'msm:network cleanup --stop-services -c /etc/msm --timeout 40s']);
   assert.deepEqual(lifecycle(t, 'msm-pre-upgrade', '1'), ['stop']);
 });
 
@@ -325,6 +329,7 @@ service_triggers
   assert.equal(fs.existsSync(data), false);
   const output = successful(start());
   assert.ok(output.includes(`<command></usr/bin/msm><serve><-c><${data}><-p><7777>`));
+  assert.ok(output.includes('<limits><nofile=65535 65535>'));
   assert.equal(fs.readlinkSync(path.join(data, 'logs')), path.join(dir, 'tmp/msm/logs'));
   fs.mkdirSync(path.join(data, 'database'));
   fs.writeFileSync(path.join(data, 'database/sentinel'), 'persistent');
