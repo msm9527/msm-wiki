@@ -2,8 +2,8 @@ name: 每日构建 MSM（稳定版）
 
 on:
   schedule:
-    # 每天北京时间凌晨 4 点（UTC 时间 20:00）
-    - cron: '0 20 * * *'
+    # 每天北京时间凌晨 2:13（UTC 时间 18:13，避开整点/半点全局 cron 高峰）
+    - cron: '13 18 * * *'
   workflow_dispatch:
     inputs:
       force_update:
