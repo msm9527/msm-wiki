@@ -13,74 +13,67 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ## 🧪 最新 Beta 版本
 
-<div class="msm-release-hero msm-release-hero--beta" data-version="beta-3.1.6" data-release-date="2026-12-31 23:26:44 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-3.1.6">
+<div class="msm-release-hero msm-release-hero--beta" data-version="beta-3.1.7" data-release-date="2027-01-01 19:59:53 CST" data-release-url="https://github.com/msm9527/msm-wiki/releases/tag/beta-3.1.7">
   <div class="msm-release-hero-copy">
-    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-3.1.6</code></h3>
+    <h3 class="msm-release-version"><span>Beta 版</span> <code>beta-3.1.7</code></h3>
   </div>
   <div class="msm-release-actions">
-    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-3.1.6" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
+    <a class="msm-release-action msm-release-action--primary" href="https://github.com/msm9527/msm-wiki/releases/tag/beta-3.1.7" target="_blank" rel="noreferrer">下载此版本 <span aria-hidden="true">↗</span></a>
     <a class="msm-release-action" href="/zh/guide/releases-beta.html#一键安装">安装指南 <span aria-hidden="true">→</span></a>
   </div>
 </div>
 <div class="msm-release-metrics" aria-label="发布概览">
-  <div class="msm-release-metric"><span>更新</span><strong>17 项</strong></div>
-  <div class="msm-release-metric"><span>亮点</span><strong>5 条</strong></div>
-  <div class="msm-release-metric"><span>源码提交日期</span><strong>2026-12-31 23:26:44 CST</strong></div>
+  <div class="msm-release-metric"><span>更新</span><strong>14 项</strong></div>
+  <div class="msm-release-metric"><span>亮点</span><strong>6 条</strong></div>
+  <div class="msm-release-metric"><span>源码提交日期</span><strong>2027-01-01 19:59:53 CST</strong></div>
 </div>
 
-<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSAqKuWbm+Wkp+WOguWVhuS4u+i3r+eUseWOn+eUn+mdouadv+Wll+S7tuS4iue6vyoq77ya5bqU55So5ZWG5bqX5paw5aKeIE9wZW5XcnTjgIFSb3V0ZXJPU+OAgeeIseW/qyBpS3VhaeOAgea0vue9kSBQYW5hYml0IOWbm+asvuWOn+eUn+S4u+i3r+eUseeuoeeQhumdouadv+W6lOeUqO+8iFByb++8ie+8jOWFseS6q+WNleS4gOWGhee9ruaJmOeuoeWuiOaKpOi/m+eoi++8jOaPkOS+m+eJqeeQhuerr+WPo+WPr+inhuWMluOAgTMwIOWkqeWOhuWPsui2i+WKv+S4juWOguWVhuWOn+eUn+WOhuWPsuaLvOaOpeOAgeS4gOmUruaOpeeuoemXreeOr+WPiue7iOerr+S4jiBETlMg5YiG5rWB6IGU5Yqo44CCIiwiLSAqKuWPjOacuiBIQSDniYjmnKzku6Plt67lr7nmr5TjgIHljZXlkJHlv4Pot7Plm57kvKDkuI7lhajnu4Tku7boh6rliqjmm7TmlrDplIHlrpoqKu+8muaWsOWinuS4u+Wkh+WPjOacuiBNU00g5pys5L2T5Y+K5YWo57uE5Lu26K+t5LmJ54mI5pysL+mAmumBky/lj5jkvZPlr7nmr5Tnn6npmLXkuI7lpIfmnLrkuLvliqjlv4Pot7Plm57kvKDvvIzlj4zmnLrmqKHlvI/kuIvlj4zlkJHplIHlrprml6DkurrlgLzlrojoh6rliqjmm7TmlrDlubbmj5DkvpvjgIzlhYjlpIflkI7kuLvjgI3mu5rliqjljYfnuqfmiqTmoI/vvIzlkIzmraXkv67lpI3lpJrlpIQgSEEg54q25oCB5py657y66Zm344CCIiwiLSAqKuS4u+i3r+eUseWFrOe9kSBJUHY2IOWFpeermemYsueBq+WimeaMieerr+WPo+aUvuihjOS4juWKqOaAgeWJjee8gOiHquWKqOWQjOatpSoq77ya5pSv5oyB6Z2i5ZCRIE9wZW5XcnTjgIFSb3V0ZXJPU+OAgeeIseW/qyBpS3VhaSDkuLvot6/nlLHmjInnm67moIfnu4jnq6/kuI7nq6/lj6PnvJbmjpLlhaznvZEgSVB2NiDlhaXnq5nmlL7ooYzop4TliJnvvIzlubblnKjov5DokKXllYbliqjmgIEgSVB2NiBQRCDliY3nvIDlj5jmm7Tml7boh6rliqjlkIzmraXmm7TmlrDnm67moIflnLDlnYDjgIIiLCItICoq5YWo5qCI5LiJ5rOi5rex5bqm5oCn6IO95LiO5L2O5YaF5a2Y5LyY5YyWKirvvJrph43mnoTlhoXnva4gRE5TIOW8leaTjuWOi+e8qeWtl+WFuOagkeS4juinhOWImembhuaMiemcgOWNlea6kOeJqeWMluOAgeaUr+aMgSBIVFRQIDMwNCDot7Pov4fph43nvJbor5HkuI7ljoblj7Llv6vnhafljovnvKnvvIzlkIzmraXkvJjljJblkI7nq6/pl7Lml7bova7or6LjgIHno4Hnm5jlhpnmlL7lpKfkuI4gU1FMaXRlL+WuoeiuoeiAgeW6k+WinumHj+WbnuaUtu+8jOaYvuiRl+mZjeS9juW4uOmpu+WGheWtmOS4jiBDUFUg5Y2g55So44CCIiwiLSAqKuWFqOermeeVjOmdoumZjeWZquS4jiBIZWxwVGlwIOaegeeugOS6pOS6kuWNh+e6pyoq77ya57K+566A5YWo56uZ5YaX5L2Z5YaF6IGU5o+Q56S644CB5qiq5bmF5LiO5aSa5L2Z56Gu6K6k5by556qX5bm25bCG5b+F6KaB6K+05piO5pS25Y+j6Iez5oKs5rWuL+eCueWHu+WNs+mYheeahOmXruWPt+aPkOekuuawlOazoe+8jOWQjOatpeS/ruWkjeaJi+acuuerr+S7quihqOebmOWNoeeJh+iHqumAguW6lOaIquaWreW5tuaBouWkjeW6lemDqOmrmOW6puiwg+iKguaJi+afhOOAgiJdLCJtYWpvciI6WyItICoq5Zub5aSn5Y6C5ZWG5Li76Lev55Sx5Y6f55Sf6Z2i5p2/5aWX5Lu277yIUHJv77yJKirvvJrlupTnlKjllYblupfmlrDlop4gT3BlbldydOOAgVJvdXRlck9T44CB54ix5b+rIGlLdWFpIOS4jua0vue9kSBQYW5hYml0IOeuoeeQhumdouadv+W6lOeUqO+8jOm7mOiupOS4juOAjOS4gOmUruaOpeWFpeS4u+i3r+eUseOAjeWFseeUqOS4gOWll+mFjee9ruW5tuaUr+aMgeWPjOWQkeWQjOatpeS/ruaUue+8iOWPjOacuuWkh+acuuiHquWKqOWPquivu+S/neaKpO+8ie+8jOS5n+aUr+aMgeaMiemcgOWIh+aNouS4uueLrOeri+i3r+eUseWZqOmFjee9ruOAgiIsIi0gKirot6/nlLEgMzAg5aSp5Y6G5Y+y6LaL5Yq/44CB5Y6C5ZWG5beu5byC5YyW5aSH5Lu95LiO6K6+5aSH5Y+M5ZCR5ZCM5q2lKirvvJrmlK/mjIEgMzAg5aSp5rWB6YeP5LiO57O757uf5Y6G5Y+y5puy57q/5bm25ou85o6l6Lev55Sx5Zmo6Ieq5bim5Y6G5Y+y5pWw5o2u77yb5oyJ5Li76Lev55Sx57O757uf5o+Q5L6b5beu5byC5YyW5aSH5Lu95py65Yi277yIT3BlbldydCDkuIPlpKfmoLjlv4PphY3nva7lv6vnhafjgIFSb3V0ZXJPUyDlj4zmoIjohJrmnKzkuI7mnKzmnLrmlbTmnLrlpIfku73nm7TnrqHjgIHniLHlv6vphY3nva7lv6vnhafkuI7mnKzmnLrmlbTmnLrlpIfku73nm7TnrqHjgIHmtL7nvZHnrZbnlaXot6/nlLHlv6vnhafvvInvvIzmlK/mjIEgMeKAkzUwIOS7veiHquWumuS5ieS/neeVmeS4iumZkO+8iOm7mOiupCAzIOS7ve+8ieWPiuS4gOmUruaOpeeuoeaBouWkjeeCueW/q+eFp+W8gOWFs+S4juaVsOmHj+aOp+WItu+8m+WxgOWfn+e9keiuvuWkh+euoeeQhuaUr+aMgeWujOaVtOWxleekuuW5tue8lui+keWQjeensOOAgeWkh+azqOOAgemdmeaAgSBJUCDnu5HlrprkuI7nvZHnu5zliIbmtYHnrZbnlaXvvIzkuI7kuLvot6/nlLHlj4ogTVNNIEROUyDkv53mjIHlj4zlkJHlkIzmraXjgIIiXSwiYWRkZWQiOlsiLSAqKuS4u+i3r+eUseWFrOe9kSBJUHY2IOWFpeermemYsueBq+WimeaMieerr+WPo+aUvuihjO+8iFByb++8iSoq77ya5Zyo5Li76Lev55Sx5o6l566h6YWN572u5Lit5paw5aKe5oyJ55uu5qCH5YaF572R57uI56uv5LiO56uv5Y+j6YWN572u5YWs572RIElQdjYg5YWl56uZ5pS+6KGM6KeE5YiZ55qE6IO95Yqb77yI6YCC6YWNIE9wZW5XcnTjgIFSb3V0ZXJPU+OAgeeIseW/qyBpS3Vhae+8ie+8jOaUr+aMgeS4gOmUruS4i+WPkeOAgeaJi+WKqOmHjeWQjOatpeOAgeWuieWFqOWbnua7muWPiumaj+WKqOaAgSBJUHY2IFBEIOWJjee8gOWPmOWMluiHquWKqOabtOaWsOWQjue8gOWcsOWdgO+8jOW5tue6s+WFpeWPjOacuiBIQSDlkIzmraXjgIIiLCItICoq5Y+M5py6IEhBIOWFqOe7hOS7tueJiOacrOS7o+W3ruefqemYteS4juWFpeermeW/g+i3s+WbnuS8oCoq77ya5a6e5pe25bGV56S65Li75aSH5Lik56uvIE1TTSDkuI7lupTnlKjllYblupflhajpg6jnu4Tku7bnmoTniYjmnKzjgIHpgJrpgZPjgIHmoLjlv4Plj5jkvZPlj4rlronoo4XmupDlt67lvILlubbor4bliKvjgIzlhYjlpIflkI7kuLvjgI3mu5rliqjljYfnuqfmgIHvvJvmlrDlop7lpIfmnLrkuLvliqjlv4Pot7Plm57kvKDmjqXlj6PkuI7kuLvmnLrlhoXlrZjop4LmtYvnvJPlrZjvvIzlnKjljZXlkJHlpIfmi4nkuLvmi5PmiZHkuIvlj4znq6/lr7nnp7Dlj6/op4HvvIzoh6rliqjlhbzlrrnml6fniYjmnKzoioLngrnlm57pgIDjgIIiLCItICoq5Y+M5py6IEhBIOaXoOS6uuWAvOWuiOiHquWKqOabtOaWsOWPjOWQkemUgeWumuS4jua7muWKqOWNh+e6p+aKpOagjyoq77ya5Y+M5py65qih5byP5LiL5Zyo5o6l5Y+j5bGC44CB6LCD5bqm5bGC5LiO5YmN56uv5Y+M5ZCR6ZSB5a6aIE1TTSDlj4rlupTnlKjllYblupflhajpg6jnu4Tku7bnmoTml6DkurrlgLzlrojoh6rliqjmm7TmlrDvvIjkv53nlZnoh6rliqjmo4Dmn6XkuI7pooTkuIvovb3vvInvvIzliIflm57ljZXoioLngrnlkI7oh6rliqjmgaLlpI3vvJvns7vnu5/mm7TmlrDpobXkuI7lupTnlKjor6bmg4Xmj5DkvpvjgIzlhYjlpIflkI7kuLvjgI3mu5rliqjljYfnuqfpobrluo/mj5DnpLrjgIIiXSwiY2hhbmdlZCI6WyItICoq5YWo56uZ55WM6Z2i6ZmN5Zmq5LiO6YCa5L+X5YyW5paH5qGI5Y2H57qnKirvvJrmuIXnkIblhajnq5nph43lpI3mj5DnpLrmqKrluYXjgIHlhpfplb/lia/moIfpopjkuI7lpJrkvZnkuozmrKHlvLnnqpfvvIzljrvpmaTlupTnlKjllYblupfkuI7kuLvot6/nlLHpnaLmnb/kuK3nmoTlupXlsYLmioDmnK/mnK/or63vvIzlsIblhbPplK7or7TmmI7nu5/kuIDmlLblj6Poh7Povbvph4/nuqfpl67lj7fmj5DnpLrmsJTms6HvvIzlubbkvJjljJblj4zmnLroioLngrnljaHniYfluIPlsYDkuI7mm7TmlrDnrZbnlaXkuIvmi4nmoYblrr3luqbjgIIiLCItICoq5Li76Lev55SxIElQdjYg5LiL5LiA6Lez5LyY5YWI6YCJ5oup5Zu65a6aIFVMQSoq77ya5Li76Lev55SxIElQdjYg5o6l566h5LiO5Yqo5oCB5YmN57yA5ZCM5q2l5LyY5YWI6YCJ55So5Zu65a6aIFVMQSDlnLDlnYDkvZzkuLrkuIvkuIDot7PvvIzpgb/lhY0gU0xBQUMg5Li05pe25Zyw5Z2A5Y+Y5pu05a+86Ie05Luj55CG5Zue56iL5Lit5pat44CCIiwiLSAqKue7j+S4iue6p+e9keWFs+WbnueoiyBJUHY2IFBEIOWJjee8gOiHquWKqOi/vei4quS4juWkmiBWTEFOIOi2hee9keS/neeVmSoq77ya5aKe5by657uP5LiK57qn572R5YWz5Zue56iL5qih5byP5LiL5Yqo5oCBIElQdjYgUEQg5YmN57yA6Ieq5Yqo6L+96Liq44CB5aSaIFZMQU4g6LaF572R6IGa5ZCI5L+d55WZ5LiO5YmN57yA5YiH5o2i6L+H5rih5pyf6Zu256m656qX5L+d5oqk77yM5bm25a6M5ZaE5YmN56uv5Zue56iL572R5q615qCh6aqM5L2T6aqM44CCIl0sInBlcmZvcm1hbmNlIjpbIi0gKirlhoXnva4gRE5TIOW8leaTjuWGheWtmOmpu+eVmeS4juW5tuWPkeeDrei3r+W+hOmHjeaehCoq77ya6YeN5YaZ5YaF572uIGBtZG5zYCDljovnvKnlrZflhbjmoJHkuLrnnJ8gTE9VRFMg5L2N5ZCR6YeP5LiO6Ieq6YCC5bqU5qe95L2N5bm25pSv5oyB56WW5YWI5a2Q5qCR5Ymq5p6d77yMTGludXgg5LiL5ZCI5bm25Y+M5qCI5Lqy5ZKM5q+P5qC4IFVEUCDnur/nqIvjgIHmjInpnIDliIbphY3lubbnqbrpl7LmlLbnvKnmjqXmlLbmp73kvY3jgIHnqbrpl7Lph4rmlL4gTDAg57yT5a2Y5bm25pS25pWb5YiG6YWN5Zmo5Ya36aG177yM5ZCM5q2l5Yml56a7562W55Wl5ZCv55So5pe255qE6buY6K6k6YeN5aSN6KeE5YiZ5pig5bCE5bm257K+566A5L6d6LWW77yM5YWo6Z2i6ZmN5L2O5YaF5a2Y5Y2g55So5LiO5LqM6L+b5Yi25L2T56ev44CCIiwiLSAqKuinhOWImembhuaMiemcgOWNlea6kOeJqeWMluOAgUhUVFAgMzA0IOi3s+i/h+mHjee8luivkeS4juW/q+eFp+WOi+e8qSoq77ya6KeE5YiZ6ZuG5pS55Li65Y2V5rqQ5paH5pys6JC955uY77yM5oyJ5b2T5YmN5rS76LeD5Luj55CG5qC45b+D77yIQ2xhc2ggLyBTaW5nLUJveCAvIENvbmNvcmTvvInmjInpnIDnianljJbkuI7muIXnkIblr7nlupTmoLzlvI/vvJvoh6rliqjkuI7miYvliqjmm7TmlrDlkb3kuK0gSFRUUCAzMDQg5LiU5pys5Zyw5a6M5pW05pe26Lez6L+H6Kej5p6Q5LiO6YeN5YaZ55uY77yM5Y6G5Y+y6ISx56a75byV55So55qE6KeE5YiZ5b+r54Wn6Ieq5Yqo6YeH55SoIGd6aXAg5Y6f5a2Q5Y6L57yp77yM6ICB5a6h6K6h5pWw5o2u5bqT5Zyo56m66Zey56qX5Y+j5a6J5YWo6L+B56e75Li65aKe6YeP56m66Ze05Zue5pS244CCIiwiLSAqKk1TTSDlkI7nq6/kvY7lhpnmlL7lpKfjgIHlhrfpobXlm57mlLbkuI7pl7Lml7bpmY3lmaoqKu+8muWQiOW5tuWQr+WKqOiHquajgOS4uuWNlei2n+a1geW8j+WTiOW4jOW5tuWbnuaUtuWGt+aWh+S7tumhteOAgeWGheW1jOi/kOihjOWMhemHh+eUqCB6c3RkIOmrmOWOi+e8qeW5tua4heeQhuaXp+anveS9jeOAgeaMieaXtumXtOaIs+e8k+WtmCBFTEYg5qOA5rWL5LiO5ouT5omR55uu5b2V5bm26Lez6L+H5peg5Y+Y5pu05YaZ55uY44CB5raI6Zmk56m66K6i6ZiF5aSn5bin5rue55WZ5LiOIERETlMg5peg5Y+Y5pu05pel5b+X6aOO5pq044CB5oyJ6ZyA6ZmN6aKR6Zey5pe255uR5o6n5LiO5oeS5Yi35paw5pel5b+X57yT5Yay77yM5bm25o6o5Yqo5a2Y6YePIFNRTGl0ZSDmlbDmja7lupPov4Hnp7voh7Plop7ph4/lm57mlLbjgIIiXSwiZml4ZWQiOlsiLSAqKuS/ruWkjSBFZGdlIFJEIOe9keWFs+WQjOmap+mBk+WkmumAmumBk+mHjeW7uuS4juaVsOaNruWIhueJh+mXrumimCoq77ya5pSv5oyBIE1TLVRTR1Ug5Y2P6K6u5Zyo5ZCM5LiA6Zqn6YGT5YaF6YeN5bu65aSa5p2h6YCa6YGT77yM5pS257SnIDRLaUIg5pWw5o2u5YiG54mH5bm26KGl5YWF6K6/6Zeu5pel5b+X6YCa6YGT6K+K5pat77yM5o+Q5Y2HIFdpbmRvd3Mg5Y6f55Sf6L+c56iL5qGM6Z2i5a6i5oi356uv57uPIEVkZ2Ug572R5YWz6L+e5o6l55qE6ZW/56iz5Y+v6Z2g5oCn44CCIiwiLSAqKuS/ruWkjeWPjOacuiBIQSDnirbmgIHmnLrlpJrlpITovrnnlYznvLrpmbcqKu+8muS/ruWkjeWkh+acuuWkhOS6juaOkuepuueKtuaAgeS4i+eahOaTjeS9nOatu+mUgeOAgeaJi+WKqOWIh+aNouS4u+Wkh+WvvOiHtOeahOS7u+acn+e8luWPt+WAkuaMguS4juWPjOS4u+WGsueqgeaPkOekuuS4jea4heaZsOOAgeS4iuS4i+aWh+WPlua2iOivr+aKpeS7peWPiuWumuaXtuWQjOatpeWksei0peaXpeW/l+WIt+Wxj+mXrumimOOAgiIsIi0gKirkv67lpI3miYvmnLrnq6/ku6rooajnm5jljaHniYfoh6rpgILlupTmiKrmlq3lubbmgaLlpI3pq5jluqbosIPoioLmiYvmn4QqKu+8mumAmui/h+eLrOeri+eahOaJi+acuuerr+mrmOW6pumUgemalOemu+ahjOmdouW4g+WxgOS4juaXp+eJiOmBl+eVmeihjOmrmO+8jOS/ruWkjeWNoeeJh+mqqOaetuWxj+WKoOi9veWujOaIkOWQjuacqumHjeaWsOa1i+mHj+mrmOW6pumAoOaIkOeahOaIquaWremXrumimO+8jOW5tuaBouWkjeinpuaOp+WPi+WlveeahOW6lemDqOWNleWQkemrmOW6puiwg+iKguaJi+afhOOAgiIsIi0gKirkv67lpI3ns7vnu5/mm7TmlrDpobXnv7vor5HplK7lpJbpnLLkuI7ot6/nlLHmoIfnrb7nsbvlnovmoKHpqozpl67popgqKu+8muS4uuezu+e7n+iuvue9ruabtOaWsOmhteihpem9kOW6lOeUqOWVhuW6l+ivreiogOWfn+mihOWKoOi9ve+8jOa2iOmZpOebtOi+vuabtOaWsOmhteaXtuaPkOekuuaWh+ahiOWOn+Wni+mUruWklumcsu+8jOW5tue7n+S4gOS4u+i3r+eUseagh+etvue/u+ivkeWHveaVsOetvuWQjeS7peWFvOWuueS4peagvOWJjeerr+exu+Wei+agoemqjOOAgiIsIi0gKirkv67lpI3lpJrnvZHlj6PkuLvot6/nlLHnvZHljaHlgaXlurfor6/miqXkuI7kuLvot6/nlLHnrqHnkIblr4bnoIHmmL7mmI7kuI3lj6/nlKgqKu+8muivhuWIqyBPcGVuV3J0IOetieW8gOWQr+i9rOWPkeeahOWkmue9keWPo+S4u+i3r+eUsSBMQU4g572R5qGl77yI5aaCIGBici1sYW5gIOS4jum7mOiupCBXQU4g5Ye65Y+jIGBldGgwYCDliIbnprvvvInkuLrmraPluLjmi5PmiZHvvIzmtojpmaTor6/lr7zmgKfjgIzpu5jorqTlh7rlj6PkuI7pgInlrprnvZHljaHkuI3kuIDoh7TjgI3lkYrorabvvJvkuLrkuLvot6/nlLHmjqXnrqHkuI7lm5vlpKfot6/nlLHpnaLmnb/ooaXpvZDnrqHnkIblkZjmjInpnIDmmL7mmI7lr4bnoIHnq6/ngrnvvIzkv67lpI3lt7Lkv53lrZjlr4bnoIHmoYblsI/nnLznnZvmjInpkq7nva7ngbDml6Dms5Xmn6XnnIvnmoTpl67popjjgIIiLCItICoq5L+u5aSNIElQdjYg5YWl56uZ5pS+6KGM5ZCM5q2l5q276ZSB5Y+KIDIueCDlpIfku73ot6jlpKfniYjmnKzmgaLlpI3liIbmtYHmu57nlZkqKu+8muS/ruWkjeWNleacuuWQjOatpeS4u+i3r+eUseWFrOe9kSBJUHY2IOWFpeermeaUvuihjOinhOWImeaXtueahOWGhemDqOiHquatu+mUgeW5tumBv+WFjeepuuinhOWImeimhuebluW3suacieWfuue6v++8m+S/ruWkjeWcqOS7heWQryBETlMg55qE5paw6KOFIDMueCDoioLngrnkuIrmgaLlpI3lkKvku6PnkIbmoLjlv4PnmoQgMi54IOWkh+S7veaIluWQjue7reWIh+WFpeS7o+eQhuaguOW/g+aXtu+8jOWboOaui+eVmeW3peS9nOa1geaooeW8j+S4juacquWvuem9kOWGhee9ruWIhua1geetlueVpeWvvOiHtOeahOacquiHquWKqOWIh+WFpea3t+WQiOWIhua1geaIluWbveWGheermeeCueivr+i1sOS7o+eQhumXrumimOOAgiJdLCJzZWN1cml0eSI6W10sImRlcHJlY2F0ZWQiOltdLCJub3RlcyI6W119fQ== -->
+<!-- msm-release-data:eyJzY2hlbWEiOjEsInNlY3Rpb25zIjp7ImhpZ2hsaWdodHMiOlsiLSAqKuWGhee9riBETlMg5byV5pOO5LiO6YOo5YiG6K6+5aSH5YiG5rWB5YWo6ZO+6Lev5rex5bqm5L+u5aSNKirvvJrmoLnmsrvlt7LnmbvorrDnu4jnq6/nu5Xov4flvq7np5LnuqfnvJPlrZjjgIHlt6XkvZzmtYHmqKHlvI/ku6PnkIblpLHphY3kuI7lubbooYzkuIrmuLjnhpTmlq3pm6rltKnvvIzkv67lpI3jgIzku4XmjIflrprorr7lpIfliIbmtYHjgI3kuI7lvLrliLbnm7Tov57orr7lpIfnu5Xov4flhajlsYDlub/lkYovUENETi9IVFRQRE5TIOaLpuaIquWPiuWGhee9keS/neaKpOeahOmXrumimO+8jOW5tuaBouWkjemDqOWIhuWIhua1geS4i+eahOWPjOWIhuWfnyBMMCDnvJPlrZjjgIIiLCItICoq5Luj55CG5o6l566h5a6I5Y2r6aG65bqP5LiO56a757q/IERIQ1Ag6Ziy5Liy5oi35Yqg5Zu6KirvvJrph43mjpIgQ2xhc2gg5LiOIFNpbmctQm94IOaOpeeuoeS4reemgee9kS/nm7Tov57orr7lpIfnm7jlr7kgUVVJQyDmipHliLbkuI7mtbflpJblhazlhbEgRE5TIOWuiOWNq+eahOS8mOWFiOe6p++8jOWPjeWQkeinhOWImeiHquWKqOixgeWFjeWuv+S4u+acuuWcsOWdgOW5tuWcqOWIhua1geiuvuWkh+WFqOemu+e6v+aXtuS/neW6leebtOi/nu+8jOaUtue0p+emu+e6v+iuvuWkh+WOhuWPsiBESENQIOaxoOWbnumAgOmBv+WFjeivr+S8pOWFtuWug+e7iOerr+OAgiIsIi0gKirlm5vlpKfkuLvot6/nlLHljp/nlJ/pnaLmnb/ooaXpvZDlrozmlbTlop7liKDmlLnmn6XkuI7nu4jnq6/liIblsYIqKu+8muS/ruWkjSBSb3V0ZXJPUyDpnaLmnb/mpoLop4jluIPlsYDvvIzmuIXmmbDljLrliIblsYDln5/nvZHlnKjnur/lrqLmiLfnq6/jgIFESENQIOenn+e6puS4jiBBUlAg6KGo6aG55bm26ZqU56a75aSW572R5Y+j6YK75bGF77yM6KGl6b2Q5Zub5aSn5Li76Lev55Sx56uv5Y+j6L2s5Y+R44CB6Ziy54Gr5aKZ5LiOIERIQ1Ag6Z2Z5oCB57uR5a6a5a6M5pW05aKe5Yig5pS55p+l6IO95Yqb44CCIiwiLSAqKuWPjOacuiBIQSDlkYrorabmnKzlnLDljJbkuI7ljZXmnLrnirbmgIHlh4DljJYqKu+8mua2iOmZpOWPjOacuuWRiuitpuiLseaWh+aemuS4vuWklumcsuS4jumHjeWkjeWIt+Wxj++8jOS6uuW3peWIh+S4u+W8lei1t+eahOWOn+S4u+mAgOiuqeS4jeWGjeivr+aKpee0p+aApeWRiuitpu+8jOWIh+WbnuWNleiKgueCueWQjuiHquWKqOa4heeQhuaui+eVmeWRiuitpuW5tumakOiXj+emu+e6v+Wvueerr+WNoeeJh+OAgiIsIi0gKirpppbpobXpobbmoI/jgIHljZXpobXljrvph43kuI7lhajnq5nmnK/or63mnoHnroDmiZPno6gqKu+8muWQiOW5tummlumhtemhtumDqOagj+S4jue0p+WHkeWei+S4u+i3r+eUseeKtuaAgeadoe+8jOa2iOmZpOahjOmdouS+p+i+ueagj+WNlemhteaJqeWxleaooeWdl+eahOmHjeWkjeagh+mimOS4juWGl+S9meWOguWVhuW+veeroO+8jOaMgee7rea4heeQhuW6lOeUqOWVhuW6l+S4juWPjOacuumhtemdouW6leWxguaKgOacr+acr+ivreOAgiIsIi0gKirmlrDlop7niLHlv6sgaUt1YWkgNC4wIOW6lOeUqOW4guWcuuWkmuaetuaehCBgLmlwa2dgIOaehOW7uuWll+S7tioq77ya5o+Q5L6b57qvIFB5dGhvbiDpm7blrojmiqTov5vnqIvkvp3otZbnmoTniLHlv6sgNC4wIOWOn+eUn+S4juWuueWZqOWkmuaetuaehO+8iHg4Nl82NCAvIGFhcmNoNjTvvInlupTnlKjljIXmnoTlu7rlt6XlhbfjgIFCdXN5Qm94IOWFvOWuueeUn+WRveWRqOacn+iEmuacrOWPiuWumOaWueaPkOWuoeaMh+WNl+OAgiJdLCJtYWpvciI6W10sImFkZGVkIjpbIi0gKirlm5vlpKfkuLvot6/nlLHpnaLmnb/nq6/lj6Povazlj5HjgIHpmLLngavlopnkuI4gREhDUCDlrozmlbTnrqHnkIbvvIhQcm/vvIkqKu+8muihpem9kCBPcGVuV3J044CBUm91dGVyT1PjgIHniLHlv6sgaUt1YWkg5LiO5rS+572RIFBhbmFiaXQg6Z2i5p2/5Lit56uv5Y+j6L2s5Y+R44CB6Ziy54Gr5aKZ562W55Wl5Y+KIERIQ1Ag6Z2Z5oCB56ef57qm55qE5a6M5pW05paw5aKe44CB57yW6L6R44CB5ZCv5YGc5LiO5Yig6Zmk5pON5L2c77yM5YWo6Z2i6KaG55uW5pel5bi4572R5YWz57u05oqk5Zy65pmv44CCIiwiLSAqKueIseW/qyBpS3VhaSA0LjAg5bqU55So5biC5Zy65aSa5p625p6EIGAuaXBrZ2Ag5omT5YyF5aWX5Lu2KirvvJrmlrDlop7mlK/mjIHlrpjmlrnljp/nlJ/lpJrmnrbmnoQv5Y2V5p625p6E5Lul5Y+K56a757q/L+WcqOe6v+WuueWZqOW9ouaAgeeahCBgLmlwa2dgIOaehOW7uuiEmuacrOOAgeiHquWKqOWPmOabtOaXpeW/l+S4juagoemqjOa4heWNleeUn+aIkOOAgeaMgeS5heWMluWvhumSpeWIneWni+WMluWPiuWumOaWueW6lOeUqOW4guWcuuaPkOWuoeaguOWvuea4heWNleOAgiJdLCJjaGFuZ2VkIjpbIi0gKirkuLvot6/nlLHnu4jnq6/liIblsYLlsZXnpLrkuI7lpJbnvZHpgrvlsYXoh6rliqjpmpTnprsqKu+8mumHjeaehOS4u+i3r+eUseWOn+eUn+mdouadv+e7iOerr+WIl+ihqO+8jOaMieWxgOWfn+e9keWcqOe6v+WuouaIt+err+OAgURIQ1Ag56ef57qm5LiOIEFSUCDpgrvlsYXliIbnsbvlkYjnjrDlubboh6rliqjpmpTnprvlpJbnvZHlj6Pml6DlhbPpgrvlsYXorrDlvZXvvIzlkIzmraXkv67lpI0gUm91dGVyT1Mg6Z2i5p2/5qaC6KeI5Y2h54mH5o6S54mI5biD5bGA44CCIiwiLSAqKummlumhtemhtuagj+aVtOWQiOOAgemHjeWkjeagh+mimOa2iOmZpOS4juacr+ivreaMgee7remAmuS/l+WMlioq77ya5bCG57uP5YW46aaW6aG16aG25qCP5LiO5Li76Lev55Sx54q25oCB5qiq5bmF5ZCI5bm25Li65Y2V6KGM5bm25YeG56Gu5Yy65YiG44CM5bey6YWN572u5pyq5o6l566h44CN54q25oCB77yb5raI6Zmk5qGM6Z2i5L6n6L655qCP5Y2V6aG15omp5bGV5qih5Z2X55qE6YeN5aSN6aG15YaF5qCH6aKY5Y+K6Lev55Sx6Z2i5p2/6YeN5aSN5Y6C5ZWG5b6956ug77yb5riF55CG5bqU55So5ZWG5bqX5LiO5Y+M5py6IEhBIOmhtemdouS4reeahOW6leWxguaKgOacr+acr+ivre+8jOS9v+eKtuaAgeivtOaYjuabtOebtOinguaYk+aHguOAgiJdLCJwZXJmb3JtYW5jZSI6WyItICoq5YaF572uIEROUyDlhbHkuqsgTDAg5YaZ56m/6aKE54Ot5LiO5Y+M5qCI56m65bqU562U6Zu26K+v5Yi3KirvvJrlhrfmn6Xlm57mupDkuI7lkI7lj7DpooTlj5bliLfmlrDlhpnlhaUgTDEg57yT5a2Y5pe25ZCM5q2l6Z2e6Zi75aGe6aKE54Ot6Leo5qC45YWx5LqrIEwwIOW/q+ihqO+8jOS/ruWkjemihOWPluWwvueql+S4juefrSBUVEwg5o+Q5YmN6YCA5ZueIEwxIOS7peWPiua1j+iniOWZqOW5tuWPkSBgQUFBQWAvYEhUVFBTYCDnqbrlupTnrZTor6/lsIblkIzln5/lkI0gYEFgIOiusOW9leWGsuWHuiBMMCDnmoTnk7bpoojvvIzlpKfluYXmj5DljYfnnJ/lrp7mtYHph4/nmoTlvq7np5LnuqcgTDAg57yT5a2Y5ZG95Lit546H44CCIiwiLSAqKuWunuaXtuafpeivouaXpeW/l+etm+mAieS4jue/u+mhteWKoOmAnyoq77ya5Zyo5a6h6K6h5Y+q6K+75a2Y5YKo5bGC5byV5YWl5oyJ5YiG54mH5Luj5qyh5LiO5rC05L2N57K+56Gu57uR5a6a55qE5pyJ55WM6L+H5ruk5rGH5oC757yT5a2Y77yM5bm25Zyo5YmN56uv57+76aG144CB5YiH5o6S5bqP5Y+K6LCD6aG15a656YeP5pe26Lez6L+H6YeN5aSN5YWo6KGo57uf6K6h5omr5o+P77yM5pi+6JGX6ZmN5L2O5aSn5pel5b+X6YeP5LiL55qE562b6YCJ5LiO57+76aG15bu26L+f44CCIl0sImZpeGVkIjpbIi0gKirkv67lpI3lhoXnva4gRE5TIOW3sueZu+iusOiuvuWkh+e8k+WtmOWkseaViOOAgeW3peS9nOa1geS7o+eQhuWksemFjeS4jueGlOaWrembquW0qSoq77ya5L+u5q2j6buY6K6k5YWz6Zet5a6J5YWo5pCc57Si5Y+K5oyJIE1BQyDnu5Hlrprnm7Tov57nmoTnu4jnq6/lnKjlhoXnva4gRE5TIOS4ree7lei/h+S4pOe6p+e8k+WtmOS4juivr+iQveebmOWQiOaIkOWcsOWdgOeahOmXrumimO+8jOaBouWkjeW3sueZu+iusOiuvuWkh+eahOW+ruenkue6p+e8k+WtmOWRveS4re+8m+Wvuem9kOW3peS9nOa1geaooeW8j+S7o+eQhuinhOWImeS4juecn+WuniBJUCDmiafooYzot6/lvoTlubbooaXlhYXmqKHlvI/liIfmjaLmuIXnvJPlrZjpgIDpgb/ph43or5XvvJvkuLrlubbooYznq57pgJ/kuIrmuLjlop7liqDlpIfpgInlr7nlhrLkuI7ljYrlvIDmjqLpkojnn63nrYnlvoXlubbluYLnrYnlpITnkIbph43lpI3lronoo4Xmm7TmlrDor7fmsYLvvIzmmL7okZfmtojpmaTmn6Xor6Lmr5vliLrkuI7pm4bkuK3miqXplJnjgIIiLCItICoq5L+u5aSN6YOo5YiG6K6+5aSH5YiG5rWB5LiO5by65Yi255u06L+e6K6+5aSH57uV6L+H5YWo5bGA5oum5oiq5Y+KIEwwIOe8k+WtmOWkseaViCoq77ya6LCD5pW05pW05py655u06L+eL+S7o+eQhuetlueVpeS4juOAjOS7heaMh+WumuiuvuWkh+WIhua1geOAjeeahOe8luivkeWPiuaPkuWFpeS8mOWFiOe6p++8jOehruS/neWFqOmDqOe7iOerr+Wdh+WPl+WFqOWxgOW5v+WRii9QQ0ROL0hUVFBETlMg5oum5oiq44CB6Ieq5a6a5LmJ5pS55YaZ5LiO5bGA5Z+f572R5pys5Zyw55u06L+e5L+d5oqk77yb5Li65qCH5YeG6YOo5YiG6K6+5aSH5YiG5rWB5ZCv55So5Y+M5YiG5Z+f6ZqU56a7IEwwIOe8k+WtmO+8jOaBouWkjeWFqOWxi+W+ruenkue6p+WRveS4reS4lOadnOe7neebtOi/nuS4jiBGYWtlLUlQIOe8k+WtmOS4suWRs+OAgiIsIi0gKirkv67lpI3ku6PnkIbmjqXnrqHlrojljavpobrluo/jgIHlj43lkJHliIbmtYHkuLvmnLrpu5HmtJ7kuI7nprvnur8gREhDUCDmsaDmsaHmn5MqKu+8muiwg+aVtCBDbGFzaCDkuI4gU2luZy1Cb3gg5o6l566h5Lit56aB572R5LiO5by65Yi255u06L+e6K6+5aSH55u45a+5IFFVSUMg5oqR5Yi25Y+K5rW35aSW5YWs5YWxIEROUyDku6PnkIblrojljavnmoTlhYjlkI7pobrluo/vvJvlnKjpg6jliIborr7lpIfliIbmtYHku6PnkIbop4TliJnkuK3oh6rliqjosYHlhY3mnKzmnLrlm57njq/kuI7lrr/kuLvmnLrlsYDln5/nvZHlnLDlnYDlubblnKjpgInkuK3nu4jnq6/lhajpg6jnprvnur/ml7bkv53mjIHnm7Tov57lhZzlupXvvJvmlLbntKfnprvnur/orr7lpIfmjIHkuYXljJYgSVB2NCDlm57pgIDoh7PljZXmnaEgMjQg5bCP5pe25pyA5paw6K6w5b2V77yM6Ziy5q2i5Y6G5Y+yIERIQ1Ag5Zyw5Z2A5rGg5rGh5p+T5Luj55CG55u06L+e5qe95L2N5byV5Y+R5Liy5oi344CCIiwiLSAqKuS/ruWkjeWPjOacuiBIQSDlkYroraboi7HmlofmnprkuL7lpJbpnLLjgIHkurrlt6XliIfkuLvor6/miqXntKfmgKXlkYrorabkuI7ljZXmnLrmrovnlZkqKu+8muWwhiBIQSDlkYrorabmoIfpopjnu5/kuIDmnKzlnLDljJblubbljrvph43pmZDpopHvvIzkurrlt6XliIfkuLvlvJXotbfnmoTljp/kuLvpgIDorqnmlLnkuLrpnZnpu5jorrDlvZXlubblsIblvILluLjlj4zkuLvpgIDorqnpmY3nuqfkuLrorablkYrvvJvmgaLlpI3mraPluLjmiJbliIflm57ljZXoioLngrnlkI7oh6rliqjmuIXnkIbljoblj7LmrovnlZnlkYrorablubbpmpDol4/nprvnur/lr7nnq6/ljaHniYfkuI7ml6DmlYjmjqLmtYvooYzvvIzlubbmlK/mjIHmiYvliqjlhbPpl63lkIzku7vmnJ/lhoXnmoTlvoXlm57liIfmqKrluYXlj4rlnKjnprvlvIDnspjmgKfnrZbnlaUv6YCA5Y2V5py65pe26Ieq5Yqo5riF6Zmk44CCIiwiLSAqKuS/ruWkjeWIneWni+WMluWQkeWvvOW8seWvhueggeaPkOekuuW8guW4uOS4jue7iOerry/kuLvot6/nlLHpobXpnaLor5Hmlofnu4boioIqKu+8muS/ruato+WIneWni+WMluWQkeWvvOW8leeUqOacquWKoOi9veivjeadoeWvvOiHtOW8seWvhueggeaatOmcsuWOn+Wni+ivkeaWh+mUrueahOmXrumimO+8jOaYjuehruaPkOekuuWkp+Wwj+WGmeWtl+avjeS4juaVsOWtl+imgeaxguW5tuWunuaXtuagh+e6ouagoemqjO+8m+Wwhue7iOerr+iuvuWkh+mhtei3r+eUseWZqOmdmeaAgSBJUCDkuI7ov57mjqXmlbDmoIfnrb7ov4Hnp7voh7Plt7LpooTliqDovb3nmoQgRE5TIOivjeadoeWRveWQjeepuumXtOa2iOmZpOebtOi+vumhtemdouaXtueahOivkeaWh+mUruWklumcsu+8jOW5tue7n+S4gOaJi+WKqOS4u+i3r+eUseiEmuacrOmhteeahOWOguWVhuS4i+aLieivkeaWh+OAgiIsIi0gKirkv67lpI3ot6/nlLHlmajnqbrljaDkvY3lkI3np7Dms4TmvI/kuI7orr7lpIfnvJbovpHkuInmgIHkv53lrZjnvLrpmbcqKu+8muWcqOi3r+eUseWZqOiuvuWkh+WQjOatpeS4juWGhee9riBETlMg6KeG5Zu+5Lit57uf5LiA5riF5rSXIGBOVUxMYCAvIGBudWxsLmxhbmAg562J56m65Y2g5L2N5aSH5rOo5LiO5ZCN56ew77yb5L+u5aSN6K6+5aSH57yW6L6R5oq95bGJ5bCG5pyq5ZCv55So55qE5a6J5YWo5pCc57Si5Zu65YyW5L+d5a2Y5Li65pi+5byP5YWz6Zet55qE6Zeu6aKY44CCIiwiLSAqKuS/ruWkjeeIseW/qyA0LjAg6Ziy54Gr5aKZIEFDTOOAgeacrOacuuWkh+S7veS4juWkmuWJjee8gCBJUHY2IOaOpeeuoemAgumFjSoq77ya5a6M5pW05YW85a6554ix5b+rIDQuMCDnu5PmnoTljJYgQUNMIOWtl+auteS4jumhuuW6j+S8mOWFiOe6p+imgeaxgu+8iOS/ruWkjSBJUHY0IEFDTCDkuI7lhaznvZEgSVB2NiDlhaXnq5nmlL7ooYzkuIvlj5HlpLHotKXlj4rliJfooajmmL7npLrlvILluLjvvInlj4rmnKzmnLogYC5iYWtgIOWkh+S7vea4heWNleivu+WPlu+8m+S/ruWkjeWuv+S4u+acuiBJUHY2IOWPkeeOsOivr+WwhueIseW/qyA0LjAg6buY6K6kIGBmYzAwOjovOGAg5bGA5Z+f572RIFVMQSDlvZPkvZzml6fniYggRmFrZS1JUCDov4fmu6TnmoTpl67popjvvIzlubblnKjlpJrliY3nvIDlsYDln5/nvZHkuIvkvJjlhYjljLnphY3kuLvot6/nlLHmnKznvZHmrrUgSVB2NiDkuIvkuIDot7PjgIIiLCItICoq5Yqg5Zu6IFJvdXRlck9TIElQdjYg5YWl56uZ6KeE5YiZ5Yy56YWN44CBRWRnZSBSRCDnvZHlhbPmj6HmiYvjgIFETlMg6buY6K6k5LiK5ri45LiOIERvY2tlciDmu5rliqjmm7TmlrAqKu+8muWujOWWhCBSb3V0ZXJPUyDlhaznvZEgSVB2NiDlhaXnq5nop4TliJnljLnphY3jgIHpnZnmgIHlhajlsYDlnLDlnYDlj5HnjrDkuI7lkI7lj7DliY3nvIDoh6rmhIjvvJvnp7vpmaQgRWRnZSDov5znqIvmoYzpnaLnvZHlhbMgNDAxIOWNj+WVhuWktOS4reeahCBgTmVnb3RpYXRlYCDotKjor6LkuI7lpJrkvZnmnpflkI3lubbooaXlhYXpgJrpgZPnuqfmjpLpmpzml6Xlv5fvvJvpu5jorqTlvJXlr7zlhoXnva4gRE5TIOWbuuWumuS9v+eUqOWbveWGheWFrOWFseS4iua4uOW5tuS/ruWkjeWkmuerr+eCueW5tuWPkeernumAn+WBpeW6t+eBr+ivr+aKpeWNoee6ou+8m+S/ruWkjSBEb2NrZXIg5Zyo57q/5pu05paw5ZCM5q2l6YCa6YGT5rua5Yqo5qCH562+77yM6Ziy5q2i6YeN5bu65a655Zmo5pe25oSP5aSW5Zue6YCA5pen54mI44CCIl0sInNlY3VyaXR5IjpbXSwiZGVwcmVjYXRlZCI6W10sIm5vdGVzIjpbXX19 -->
 
 ### 🎉 本次亮点 {#release-highlights}
 
 <ol class="msm-release-highlights">
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">01</span>
-    <p><strong>四大厂商主路由原生面板套件上线：</strong>应用商店新增 OpenWrt、RouterOS、爱快 iKuai、派网 Panabit 四款原生主路由管理面板应用（Pro），共享单一内置托管守护进程，提供物理端口可视化、30 天历史趋势与厂商原生历史拼接、一键接管闭环及终端与 DNS 分流联动。</p>
+    <p><strong>内置 DNS 引擎与部分设备分流全链路深度修复：</strong>根治已登记终端绕过微秒级缓存、工作流模式代理失配与并行上游熔断雪崩，修复「仅指定设备分流」与强制直连设备绕过全局广告/PCDN/HTTPDNS 拦截及内网保护的问题，并恢复部分分流下的双分域 L0 缓存。</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">02</span>
-    <p><strong>双机 HA 版本代差对比、单向心跳回传与全组件自动更新锁定：</strong>新增主备双机 MSM 本体及全组件语义版本/通道/变体对比矩阵与备机主动心跳回传，双机模式下双向锁定无人值守自动更新并提供「先备后主」滚动升级护栏，同步修复多处 HA 状态机缺陷。</p>
+    <p><strong>代理接管守卫顺序与离线 DHCP 防串户加固：</strong>重排 Clash 与 Sing-Box 接管中禁网/直连设备相对 QUIC 抑制与海外公共 DNS 守卫的优先级，反向规则自动豁免宿主机地址并在分流设备全离线时保底直连，收紧离线设备历史 DHCP 池回退避免误伤其它终端。</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">03</span>
-    <p><strong>主路由公网 IPv6 入站防火墙按端口放行与动态前缀自动同步：</strong>支持面向 OpenWrt、RouterOS、爱快 iKuai 主路由按目标终端与端口编排公网 IPv6 入站放行规则，并在运营商动态 IPv6 PD 前缀变更时自动同步更新目标地址。</p>
+    <p><strong>四大主路由原生面板补齐完整增删改查与终端分层：</strong>修复 RouterOS 面板概览布局，清晰区分局域网在线客户端、DHCP 租约与 ARP 表项并隔离外网口邻居，补齐四大主路由端口转发、防火墙与 DHCP 静态绑定完整增删改查能力。</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">04</span>
-    <p><strong>全栈三波深度性能与低内存优化：</strong>重构内置 DNS 引擎压缩字典树与规则集按需单源物化、支持 HTTP 304 跳过重编译与历史快照压缩，同步优化后端闲时轮询、磁盘写放大与 SQLite/审计老库增量回收，显著降低常驻内存与 CPU 占用。</p>
+    <p><strong>双机 HA 告警本地化与单机状态净化：</strong>消除双机告警英文枚举外露与重复刷屏，人工切主引起的原主退让不再误报紧急告警，切回单节点后自动清理残留告警并隐藏离线对端卡片。</p>
   </li>
   <li class="msm-release-highlight">
     <span class="msm-release-highlight-index" aria-hidden="true">05</span>
-    <p><strong>全站界面降噪与 HelpTip 极简交互升级：</strong>精简全站冗余内联提示、横幅与多余确认弹窗并将必要说明收口至悬浮/点击即阅的问号提示气泡，同步修复手机端仪表盘卡片自适应截断并恢复底部高度调节手柄。</p>
+    <p><strong>首页顶栏、单页去重与全站术语极简打磨：</strong>合并首页顶部栏与紧凑型主路由状态条，消除桌面侧边栏单页扩展模块的重复标题与冗余厂商徽章，持续清理应用商店与双机页面底层技术术语。</p>
+  </li>
+  <li class="msm-release-highlight">
+    <span class="msm-release-highlight-index" aria-hidden="true">06</span>
+    <p><strong>新增爱快 iKuai 4.0 应用市场多架构 <code>.ipkg</code> 构建套件：</strong>提供纯 Python 零守护进程依赖的爱快 4.0 原生与容器多架构（x86_64 / aarch64）应用包构建工具、BusyBox 兼容生命周期脚本及官方提审指南。</p>
   </li>
 </ol>
 
 ### 📋 完整更新 {#release-details}
 
 <nav class="msm-release-summary-nav" aria-label="更新分类">
-  <a href="#release-major">🎉 重磅功能 <span>2</span></a>
-  <a href="#release-added">🆕 新增功能 <span>3</span></a>
-  <a href="#release-changed">✨ 功能增强 <span>3</span></a>
-  <a href="#release-performance">⚡ 性能优化 <span>3</span></a>
-  <a href="#release-fixed">🐛 问题修复 <span>6</span></a>
+  <a href="#release-added">🆕 新增功能 <span>2</span></a>
+  <a href="#release-changed">✨ 功能增强 <span>2</span></a>
+  <a href="#release-performance">⚡ 性能优化 <span>2</span></a>
+  <a href="#release-fixed">🐛 问题修复 <span>8</span></a>
 </nav>
-
-<section class="msm-release-section msm-release-section--major">
-
-### 🎉 重磅功能 {#release-major}
-
-- **四大厂商主路由原生面板套件（Pro）**：应用商店新增 OpenWrt、RouterOS、爱快 iKuai 与派网 Panabit 管理面板应用，默认与「一键接入主路由」共用一套配置并支持双向同步修改（双机备机自动只读保护），也支持按需切换为独立路由器配置。
-- **路由 30 天历史趋势、厂商差异化备份与设备双向同步**：支持 30 天流量与系统历史曲线并拼接路由器自带历史数据；按主路由系统提供差异化备份机制（OpenWrt 七大核心配置快照、RouterOS 双栈脚本与本机整机备份直管、爱快配置快照与本机整机备份直管、派网策略路由快照），支持 1–50 份自定义保留上限（默认 3 份）及一键接管恢复点快照开关与数量控制；局域网设备管理支持完整展示并编辑名称、备注、静态 IP 绑定与网络分流策略，与主路由及 MSM DNS 保持双向同步。
-
-</section>
 
 <section class="msm-release-section msm-release-section--added">
 
 ### 🆕 新增功能 {#release-added}
 
-- **主路由公网 IPv6 入站防火墙按端口放行（Pro）**：在主路由接管配置中新增按目标内网终端与端口配置公网 IPv6 入站放行规则的能力（适配 OpenWrt、RouterOS、爱快 iKuai），支持一键下发、手动重同步、安全回滚及随动态 IPv6 PD 前缀变化自动更新后缀地址，并纳入双机 HA 同步。
-- **双机 HA 全组件版本代差矩阵与入站心跳回传**：实时展示主备两端 MSM 与应用商店全部组件的版本、通道、核心变体及安装源差异并识别「先备后主」滚动升级态；新增备机主动心跳回传接口与主机内存观测缓存，在单向备拉主拓扑下双端对称可见，自动兼容旧版本节点回退。
-- **双机 HA 无人值守自动更新双向锁定与滚动升级护栏**：双机模式下在接口层、调度层与前端双向锁定 MSM 及应用商店全部组件的无人值守自动更新（保留自动检查与预下载），切回单节点后自动恢复；系统更新页与应用详情提供「先备后主」滚动升级顺序提示。
+- **四大主路由面板端口转发、防火墙与 DHCP 完整管理（Pro）**：补齐 OpenWrt、RouterOS、爱快 iKuai 与派网 Panabit 面板中端口转发、防火墙策略及 DHCP 静态租约的完整新增、编辑、启停与删除操作，全面覆盖日常网关维护场景。
+- **爱快 iKuai 4.0 应用市场多架构 `.ipkg` 打包套件**：新增支持官方原生多架构/单架构以及离线/在线容器形态的 `.ipkg` 构建脚本、自动变更日志与校验清单生成、持久化密钥初始化及官方应用市场提审核对清单。
 
 </section>
 
@@ -88,9 +81,8 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### ✨ 功能增强 {#release-changed}
 
-- **全站界面降噪与通俗化文案升级**：清理全站重复提示横幅、冗长副标题与多余二次弹窗，去除应用商店与主路由面板中的底层技术术语，将关键说明统一收口至轻量级问号提示气泡，并优化双机节点卡片布局与更新策略下拉框宽度。
-- **主路由 IPv6 下一跳优先选择固定 ULA**：主路由 IPv6 接管与动态前缀同步优先选用固定 ULA 地址作为下一跳，避免 SLAAC 临时地址变更导致代理回程中断。
-- **经上级网关回程 IPv6 PD 前缀自动追踪与多 VLAN 超网保留**：增强经上级网关回程模式下动态 IPv6 PD 前缀自动追踪、多 VLAN 超网聚合保留与前缀切换过渡期零空窗保护，并完善前端回程网段校验体验。
+- **主路由终端分层展示与外网邻居自动隔离**：重构主路由原生面板终端列表，按局域网在线客户端、DHCP 租约与 ARP 邻居分类呈现并自动隔离外网口无关邻居记录，同步修复 RouterOS 面板概览卡片排版布局。
+- **首页顶栏整合、重复标题消除与术语持续通俗化**：将经典首页顶栏与主路由状态横幅合并为单行并准确区分「已配置未接管」状态；消除桌面侧边栏单页扩展模块的重复页内标题及路由面板重复厂商徽章；清理应用商店与双机 HA 页面中的底层技术术语，使状态说明更直观易懂。
 
 </section>
 
@@ -98,9 +90,8 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### ⚡ 性能优化 {#release-performance}
 
-- **内置 DNS 引擎内存驻留与并发热路径重构**：重写内置 `mdns` 压缩字典树为真 LOUDS 位向量与自适应槽位并支持祖先子树剪枝，Linux 下合并双栈亲和每核 UDP 线程、按需分配并空闲收缩接收槽位、空闲释放 L0 缓存并收敛分配器冷页，同步剥离策略启用时的默认重复规则映射并精简依赖，全面降低内存占用与二进制体积。
-- **规则集按需单源物化、HTTP 304 跳过重编译与快照压缩**：规则集改为单源文本落盘，按当前活跃代理核心（Clash / Sing-Box / Concord）按需物化与清理对应格式；自动与手动更新命中 HTTP 304 且本地完整时跳过解析与重写盘，历史脱离引用的规则快照自动采用 gzip 原子压缩，老审计数据库在空闲窗口安全迁移为增量空间回收。
-- **MSM 后端低写放大、冷页回收与闲时降噪**：合并启动自检为单趟流式哈希并回收冷文件页、内嵌运行包采用 zstd 高压缩并清理旧槽位、按时间戳缓存 ELF 检测与拓扑目录并跳过无变更写盘、消除空订阅大帧滞留与 DDNS 无变更日志风暴、按需降频闲时监控与懒刷新日志缓冲，并推动存量 SQLite 数据库迁移至增量回收。
+- **内置 DNS 共享 L0 写穿预热与双栈空应答零误刷**：冷查回源与后台预取刷新写入 L1 缓存时同步非阻塞预热跨核共享 L0 快表，修复预取尾窗与短 TTL 提前退回 L1 以及浏览器并发 `AAAA`/`HTTPS` 空应答误将同域名 `A` 记录冲出 L0 的瓶颈，大幅提升真实流量的微秒级 L0 缓存命中率。
+- **实时查询日志筛选与翻页加速**：在审计只读存储层引入按分片代次与水位精确绑定的有界过滤汇总缓存，并在前端翻页、切排序及调页容量时跳过重复全表统计扫描，显著降低大日志量下的筛选与翻页延迟。
 
 </section>
 
@@ -108,21 +99,23 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 
 ### 🐛 问题修复 {#release-fixed}
 
-- **修复 Edge RD 网关同隧道多通道重建与数据分片问题**：支持 MS-TSGU 协议在同一隧道内重建多条通道，收紧 4KiB 数据分片并补充访问日志通道诊断，提升 Windows 原生远程桌面客户端经 Edge 网关连接的长稳可靠性。
-- **修复双机 HA 状态机多处边界缺陷**：修复备机处于排空状态下的操作死锁、手动切换主备导致的任期编号倒挂与双主冲突提示不清晰、上下文取消误报以及定时同步失败日志刷屏问题。
-- **修复手机端仪表盘卡片自适应截断并恢复高度调节手柄**：通过独立的手机端高度锁隔离桌面布局与旧版遗留行高，修复卡片骨架屏加载完成后未重新测量高度造成的截断问题，并恢复触控友好的底部单向高度调节手柄。
-- **修复系统更新页翻译键外露与路由标签类型校验问题**：为系统设置更新页补齐应用商店语言域预加载，消除直达更新页时提示文案原始键外露，并统一主路由标签翻译函数签名以兼容严格前端类型校验。
-- **修复多网口主路由网卡健康误报与主路由管理密码显明不可用**：识别 OpenWrt 等开启转发的多网口主路由 LAN 网桥（如 `br-lan` 与默认 WAN 出口 `eth0` 分离）为正常拓扑，消除误导性「默认出口与选定网卡不一致」告警；为主路由接管与四大路由面板补齐管理员按需显明密码端点，修复已保存密码框小眼睛按钮置灰无法查看的问题。
-- **修复 IPv6 入站放行同步死锁及 2.x 备份跨大版本恢复分流滞留**：修复单机同步主路由公网 IPv6 入站放行规则时的内部自死锁并避免空规则覆盖已有基线；修复在仅启 DNS 的新装 3.x 节点上恢复含代理核心的 2.x 备份或后续切入代理核心时，因残留工作流模式与未对齐内置分流策略导致的未自动切入混合分流或国内站点误走代理问题。
+- **修复内置 DNS 已登记设备缓存失效、工作流代理失配与熔断雪崩**：修正默认关闭安全搜索及按 MAC 绑定直连的终端在内置 DNS 中绕过两级缓存与误落盘合成地址的问题，恢复已登记设备的微秒级缓存命中；对齐工作流模式代理规则与真实 IP 执行路径并补充模式切换清缓存退避重试；为并行竞速上游增加备选对冲与半开探针短等待并幂等处理重复安装更新请求，显著消除查询毛刺与集中报错。
+- **修复部分设备分流与强制直连设备绕过全局拦截及 L0 缓存失效**：调整整机直连/代理策略与「仅指定设备分流」的编译及插入优先级，确保全部终端均受全局广告/PCDN/HTTPDNS 拦截、自定义改写与局域网本地直连保护；为标准部分设备分流启用双分域隔离 L0 缓存，恢复全屋微秒级命中且杜绝直连与 Fake-IP 缓存串味。
+- **修复代理接管守卫顺序、反向分流主机黑洞与离线 DHCP 池污染**：调整 Clash 与 Sing-Box 接管中禁网与强制直连设备相对 QUIC 抑制及海外公共 DNS 代理守卫的先后顺序；在部分设备分流代理规则中自动豁免本机回环与宿主机局域网地址并在选中终端全部离线时保持直连兜底；收紧离线设备持久化 IPv4 回退至单条 24 小时最新记录，防止历史 DHCP 地址池污染代理直连槽位引发串户。
+- **修复双机 HA 告警英文枚举外露、人工切主误报紧急告警与单机残留**：将 HA 告警标题统一本地化并去重限频，人工切主引起的原主退让改为静默记录并将异常双主退让降级为警告；恢复正常或切回单节点后自动清理历史残留告警并隐藏离线对端卡片与无效探测行，并支持手动关闭同任期内的待回切横幅及在离开粘性策略/退单机时自动清除。
+- **修复初始化向导弱密码提示异常与终端/主路由页面译文细节**：修正初始化向导引用未加载词条导致弱密码暴露原始译文键的问题，明确提示大小写字母与数字要求并实时标红校验；将终端设备页路由器静态 IP 与连接数标签迁移至已预加载的 DNS 词条命名空间消除直达页面时的译文键外露，并统一手动主路由脚本页的厂商下拉译文。
+- **修复路由器空占位名称泄漏与设备编辑三态保存缺陷**：在路由器设备同步与内置 DNS 视图中统一清洗 `NULL` / `null.lan` 等空占位备注与名称；修复设备编辑抽屉将未启用的安全搜索固化保存为显式关闭的问题。
+- **修复爱快 4.0 防火墙 ACL、本机备份与多前缀 IPv6 接管适配**：完整兼容爱快 4.0 结构化 ACL 字段与顺序优先级要求（修复 IPv4 ACL 与公网 IPv6 入站放行下发失败及列表显示异常）及本机 `.bak` 备份清单读取；修复宿主机 IPv6 发现误将爱快 4.0 默认 `fc00::/8` 局域网 ULA 当作旧版 Fake-IP 过滤的问题，并在多前缀局域网下优先匹配主路由本网段 IPv6 下一跳。
+- **加固 RouterOS IPv6 入站规则匹配、Edge RD 网关握手、DNS 默认上游与 Docker 滚动更新**：完善 RouterOS 公网 IPv6 入站规则匹配、静态全局地址发现与后台前缀自愈；移除 Edge 远程桌面网关 401 协商头中的 `Negotiate` 质询与多余林名并补充通道级排障日志；默认引导内置 DNS 固定使用国内公共上游并修复多端点并发竞速健康灯误报卡红；修复 Docker 在线更新同步通道滚动标签，防止重建容器时意外回退旧版。
 
 </section>
 
 ::: details 📋 构建信息
 - **发布通道**：beta（Beta 版）
-- **源提交**： [`d61458d`](https://github.com/msm9527/msm/commit/d61458d1e288464d755d2c446834c9e11d176aac)
-- **提交信息**：feat(release,router,backup,ui): 发布准备 v3.1.6、完善主路由面板与设备双向同步、去除术语并修复 2.x 跨大版本备份恢复分流滞留 / Prepare v3.1.6 release, enhance vendor router panels & bidirectional DNS device sync, declutter UI jargon, and fix 2.x backup restore DNS cutover
+- **源提交**： [`646e7e5`](https://github.com/msm9527/msm/commit/646e7e59ca2be6fe629cea2dc295f7783f90a6bd)
+- **提交信息**：chore(release),fix(router,ui),perf(dns,audit): 升级版本至 v3.1.7、修复爱快 4.0 与前端译文缺陷并优化 L0 写穿预热及查询日志汇总缓存 / Bump version to v3.1.7, fix iKuai 4.0 & frontend i18n issues, and optimize shared L0 write-through & audit summary cache
 - **提交作者**：msm
-- **提交时间**：2026-12-31 23:26:44 CST
+- **提交时间**：2027-01-01 19:59:53 CST
 - **下载说明**：同一发布页内提供各平台二进制、OpenWrt IPK/APK、LuCI 插件、RouterOS 容器包、派网 APX 与 SHA256 校验清单
 :::
 
@@ -131,6 +124,52 @@ description: MSM Beta 版本亮点、完整更新、升级提醒与历史发布�
 ## 📚 历史 Beta 版本
 
 > 下面仅列出最近几个 Beta 版本的主要变更，完整变更记录以 GitHub Release 为准。
+
+::: details beta-3.1.6 · 2026-12-31 23:26 · Beta 版
+
+<div class="msm-release-history-link"><a href="https://github.com/msm9527/msm-wiki/releases/tag/beta-3.1.6" target="_blank" rel="noreferrer">查看 GitHub Release <span aria-hidden="true">↗</span></a></div>
+
+**🎉 本次亮点**
+
+- **四大厂商主路由原生面板套件上线**：应用商店新增 OpenWrt、RouterOS、爱快 iKuai、派网 Panabit 四款原生主路由管理面板应用（Pro），共享单一内置托管守护进程，提供物理端口可视化、30 天历史趋势与厂商原生历史拼接、一键接管闭环及终端与 DNS 分流联动。
+- **双机 HA 版本代差对比、单向心跳回传与全组件自动更新锁定**：新增主备双机 MSM 本体及全组件语义版本/通道/变体对比矩阵与备机主动心跳回传，双机模式下双向锁定无人值守自动更新并提供「先备后主」滚动升级护栏，同步修复多处 HA 状态机缺陷。
+- **主路由公网 IPv6 入站防火墙按端口放行与动态前缀自动同步**：支持面向 OpenWrt、RouterOS、爱快 iKuai 主路由按目标终端与端口编排公网 IPv6 入站放行规则，并在运营商动态 IPv6 PD 前缀变更时自动同步更新目标地址。
+- **全栈三波深度性能与低内存优化**：重构内置 DNS 引擎压缩字典树与规则集按需单源物化、支持 HTTP 304 跳过重编译与历史快照压缩，同步优化后端闲时轮询、磁盘写放大与 SQLite/审计老库增量回收，显著降低常驻内存与 CPU 占用。
+- **全站界面降噪与 HelpTip 极简交互升级**：精简全站冗余内联提示、横幅与多余确认弹窗并将必要说明收口至悬浮/点击即阅的问号提示气泡，同步修复手机端仪表盘卡片自适应截断并恢复底部高度调节手柄。
+
+**🎉 重磅功能**
+
+- **四大厂商主路由原生面板套件（Pro）**：应用商店新增 OpenWrt、RouterOS、爱快 iKuai 与派网 Panabit 管理面板应用，默认与「一键接入主路由」共用一套配置并支持双向同步修改（双机备机自动只读保护），也支持按需切换为独立路由器配置。
+- **路由 30 天历史趋势、厂商差异化备份与设备双向同步**：支持 30 天流量与系统历史曲线并拼接路由器自带历史数据；按主路由系统提供差异化备份机制（OpenWrt 七大核心配置快照、RouterOS 双栈脚本与本机整机备份直管、爱快配置快照与本机整机备份直管、派网策略路由快照），支持 1–50 份自定义保留上限（默认 3 份）及一键接管恢复点快照开关与数量控制；局域网设备管理支持完整展示并编辑名称、备注、静态 IP 绑定与网络分流策略，与主路由及 MSM DNS 保持双向同步。
+
+**🆕 新增功能**
+
+- **主路由公网 IPv6 入站防火墙按端口放行（Pro）**：在主路由接管配置中新增按目标内网终端与端口配置公网 IPv6 入站放行规则的能力（适配 OpenWrt、RouterOS、爱快 iKuai），支持一键下发、手动重同步、安全回滚及随动态 IPv6 PD 前缀变化自动更新后缀地址，并纳入双机 HA 同步。
+- **双机 HA 全组件版本代差矩阵与入站心跳回传**：实时展示主备两端 MSM 与应用商店全部组件的版本、通道、核心变体及安装源差异并识别「先备后主」滚动升级态；新增备机主动心跳回传接口与主机内存观测缓存，在单向备拉主拓扑下双端对称可见，自动兼容旧版本节点回退。
+- **双机 HA 无人值守自动更新双向锁定与滚动升级护栏**：双机模式下在接口层、调度层与前端双向锁定 MSM 及应用商店全部组件的无人值守自动更新（保留自动检查与预下载），切回单节点后自动恢复；系统更新页与应用详情提供「先备后主」滚动升级顺序提示。
+
+**✨ 功能增强**
+
+- **全站界面降噪与通俗化文案升级**：清理全站重复提示横幅、冗长副标题与多余二次弹窗，去除应用商店与主路由面板中的底层技术术语，将关键说明统一收口至轻量级问号提示气泡，并优化双机节点卡片布局与更新策略下拉框宽度。
+- **主路由 IPv6 下一跳优先选择固定 ULA**：主路由 IPv6 接管与动态前缀同步优先选用固定 ULA 地址作为下一跳，避免 SLAAC 临时地址变更导致代理回程中断。
+- **经上级网关回程 IPv6 PD 前缀自动追踪与多 VLAN 超网保留**：增强经上级网关回程模式下动态 IPv6 PD 前缀自动追踪、多 VLAN 超网聚合保留与前缀切换过渡期零空窗保护，并完善前端回程网段校验体验。
+
+**⚡ 性能优化**
+
+- **内置 DNS 引擎内存驻留与并发热路径重构**：重写内置 `mdns` 压缩字典树为真 LOUDS 位向量与自适应槽位并支持祖先子树剪枝，Linux 下合并双栈亲和每核 UDP 线程、按需分配并空闲收缩接收槽位、空闲释放 L0 缓存并收敛分配器冷页，同步剥离策略启用时的默认重复规则映射并精简依赖，全面降低内存占用与二进制体积。
+- **规则集按需单源物化、HTTP 304 跳过重编译与快照压缩**：规则集改为单源文本落盘，按当前活跃代理核心（Clash / Sing-Box / Concord）按需物化与清理对应格式；自动与手动更新命中 HTTP 304 且本地完整时跳过解析与重写盘，历史脱离引用的规则快照自动采用 gzip 原子压缩，老审计数据库在空闲窗口安全迁移为增量空间回收。
+- **MSM 后端低写放大、冷页回收与闲时降噪**：合并启动自检为单趟流式哈希并回收冷文件页、内嵌运行包采用 zstd 高压缩并清理旧槽位、按时间戳缓存 ELF 检测与拓扑目录并跳过无变更写盘、消除空订阅大帧滞留与 DDNS 无变更日志风暴、按需降频闲时监控与懒刷新日志缓冲，并推动存量 SQLite 数据库迁移至增量回收。
+
+**🐛 问题修复**
+
+- **修复 Edge RD 网关同隧道多通道重建与数据分片问题**：支持 MS-TSGU 协议在同一隧道内重建多条通道，收紧 4KiB 数据分片并补充访问日志通道诊断，提升 Windows 原生远程桌面客户端经 Edge 网关连接的长稳可靠性。
+- **修复双机 HA 状态机多处边界缺陷**：修复备机处于排空状态下的操作死锁、手动切换主备导致的任期编号倒挂与双主冲突提示不清晰、上下文取消误报以及定时同步失败日志刷屏问题。
+- **修复手机端仪表盘卡片自适应截断并恢复高度调节手柄**：通过独立的手机端高度锁隔离桌面布局与旧版遗留行高，修复卡片骨架屏加载完成后未重新测量高度造成的截断问题，并恢复触控友好的底部单向高度调节手柄。
+- **修复系统更新页翻译键外露与路由标签类型校验问题**：为系统设置更新页补齐应用商店语言域预加载，消除直达更新页时提示文案原始键外露，并统一主路由标签翻译函数签名以兼容严格前端类型校验。
+- **修复多网口主路由网卡健康误报与主路由管理密码显明不可用**：识别 OpenWrt 等开启转发的多网口主路由 LAN 网桥（如 `br-lan` 与默认 WAN 出口 `eth0` 分离）为正常拓扑，消除误导性「默认出口与选定网卡不一致」告警；为主路由接管与四大路由面板补齐管理员按需显明密码端点，修复已保存密码框小眼睛按钮置灰无法查看的问题。
+- **修复 IPv6 入站放行同步死锁及 2.x 备份跨大版本恢复分流滞留**：修复单机同步主路由公网 IPv6 入站放行规则时的内部自死锁并避免空规则覆盖已有基线；修复在仅启 DNS 的新装 3.x 节点上恢复含代理核心的 2.x 备份或后续切入代理核心时，因残留工作流模式与未对齐内置分流策略导致的未自动切入混合分流或国内站点误走代理问题。
+
+:::
 
 ::: details beta-3.1.5 · 2026-12-30 23:36 · Beta 版
 
